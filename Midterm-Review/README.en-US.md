@@ -1,0 +1,19 @@
+# CS305 midterm review materials
+
+The default chapters use the [exam-focused explanation](exam-focus.en-US.md). Each chapter links to its complete review; the previous full material set is preserved in a verified snapshot.
+
+The latest notice schedules the midterm on Monday of Week 9 during course time and sets coverage up to and including section 3.4, Principles of Reliable Data Transfer. Week 7 physical PDF page 49 concludes GBN/SR, page 50 is the chapter roadmap, and page 51 starts section 3.5. This specific notice supersedes the earlier, broader transport-layer wording. The exam format, formula sheet, permitted tools, and assessment of lab operations have not been confirmed.
+
+Detailed TCP mechanisms in section 3.5, congestion control in sections 3.6–3.7 and later chapters are outside the required review. Basic TCP services, HTTP's use of TCP and socket demultiplexing that occur in the application layer and section 3.2 remain relevant. Assignment 2 Q1 and the GBN/SR parts of Q2 are in scope; the TCP part of Q2 and Q3–Q6 are outside the cutoff.
+
+Start with the [outline](outline.en-US.md), then use the [core notes](core.en-US.md), [full review](full.en-US.md), [compact practice](practice-compact.en-US.md), and [complete practice](practice-complete.en-US.md) as needed. Questions and solutions are separated; the complete practice covers the in-scope questions in the two available written assignments.
+
+Open [interactive/index.html](interactive/index.html) for the English-only chapter pages, or [interactive/index.zh-CN.html](interactive/index.zh-CN.html) for the Chinese version. Both versions provide chapter-level language links. They show original lecture pages and expandable assignment images; the Q2 original image contains out-of-scope parts that are explicitly identified. See [interactive/README.md](interactive/README.md) for offline rebuilding.
+
+For independent exercises, open [complete practice](interactive/practice.html) or [compact practice](interactive/practice-compact.html). Questions and solutions are separate, with original question images and worked steps. The complete set covers 11 in-scope assignment groups and 26 additional chapter checks; the compact set selects nine assignment groups. Chinese counterparts are available through each page's language link.
+
+The two supplied midterm editions now have a separate [question bank](interactive/historical-midterms.html), with the [recalled edition](interactive/midterm-recalled.html) and [21fall-based edition](interactive/midterm-21fall.html) organized by original question number. All 58 numbered prompts are retained: 46 in scope, two partly in scope and ten beyond the cutoff. Each includes an enlarged source-page entry, conditions, a separate solution and its scope classification. The [Markdown version](historical-midterms.en-US.md) provides the same questions and answers offline. Q8 includes the complete GBN/SR timelines.
+
+The [question-to-explanation index](historical-teaching-map.en-US.md) links all 46 in-scope and two mixed-scope prompts to their specific teaching sections. The online bank provides the same direct links. The application chapter now has a separate [CDN placement section](interactive/application.html#cdn-placement), comparing enter deep and bring home with the historical question, its answer and the original lecture slide. Core and full notes include the same distinction and the other concise concept statements identified during this audit.
+
+Evidence and uncertainties are recorded in the [lecture index](source-notes/lectures.md), [assignment audit](source-notes/assignments.md), and [lab and historical-material notes](source-notes/labs-and-historical-sources.en-US.md). The reconstructed and adapted historical practice papers are supplementary exercises, not independently authenticated original papers or evidence of this term's exam rules.

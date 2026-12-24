@@ -1,0 +1,232 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,array,accsupp}
+\newcommand{\eqcopy}[2]{\BeginAccSupp{method=escape,ActualText={#1}}#2\EndAccSupp{}}
+\input{madrid-clean.tex}
+\usetikzlibrary{arrows.meta}
+\setbeamertemplate{title page}[madrid-clean]
+\definecolor{Confirm}{RGB}{15,117,75}
+\definecolor{Prior}{RGB}{112,134,165}
+\definecolor{Caution}{RGB}{158,81,0}
+\definecolor{Fine}{RGB}{204,216,237}
+\setbeamertemplate{footline}{\hfill\usebeamerfont{page number in head/foot}\textcolor{SoftGray}{\insertframenumber\,/\,\inserttotalframenumber}\hspace{.62cm}\vspace{.20cm}}
+\newcommand{\blue}[1]{\textcolor{DeepBlue}{\textbf{#1}}}
+\newcommand{\green}[1]{\textcolor{Confirm}{\textbf{#1}}}
+\newcommand{\enote}[1]{\par\textcolor{SoftGray}{#1}\par}
+\newcommand{\pairrow}[2]{\noindent\parbox[c]{.255\linewidth}{\blue{#1}}\hfill\parbox[c]{.726\linewidth}{\raggedright #2}\par}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\setlength{\tabcolsep}{3pt}
+\title{Adaptive Multi-CDN Content Delivery}
+\subtitle{How to switch servers without restarting a download}
+\author{\texorpdfstring{***\qquad ***\qquad ***}{***, ***, ***}}
+\institute{}
+\date{Group 18 \quad / \quad CS305 Computer Networks \quad / \quad Fall 2026}
+\hypersetup{pdftitle={Adaptive Multi-CDN Content Delivery},pdfauthor={***, ***, ***},pdfsubject={Group 18, CS305 Computer Networks, Fall 2026}}
+\begin{document}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{System architecture}
+\vspace{.10cm}
+\claim{The client checks every chunk against one trusted manifest.}
+\enote{A content delivery network (CDN) uses edge servers to deliver copies of a file.}
+\vfill
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  host/.style={inner sep=0pt,draw=DeepBlue!55,fill=SoftBlue!55,rounded corners=2pt,minimum width=2.94cm,minimum height=1.36cm,align=center},
+  edge/.style={host,minimum width=2.86cm,minimum height=1.04cm,fill=white},
+  flow/.style={-{Stealth[length=2.3mm,width=1.65mm]},line width=1pt,DeepBlue},
+  lab/.style={font=\small,text=SoftGray,fill=white,inner sep=2pt}]
+\node[host] (o) at (1.49,1.42) {\blue{Origin}\\[3pt]Original file};
+\node[host] (c) at (12.91,1.42) {\blue{Client}\\[3pt]Checks chunks};
+\node[edge] (a) at (7.2,2.27) {\blue{Edge A}\\[1pt]Chunk cache};
+\node[edge] (b) at (7.2,.57) {\blue{Edge B}\\[1pt]Chunk cache};
+\draw[flow,Confirm,rounded corners=3pt] (o.north) -- (1.49,3.71) -- (12.91,3.71) -- (c.north);
+\node[lab,font=\normalsize] at (7.2,3.71) {\green{Manifest} with sizes and SHA-256 hashes};
+\draw[flow,Prior,dashed] (o.east) ++(0,.30) -- (a.west);
+\draw[flow,Prior,dashed] (o.east) ++(0,-.30) -- (b.west);
+\node[lab] at (4.37,1.42) {On a cache miss};
+\draw[flow] (a.east) -- ([yshift=.30cm]c.west);
+\draw[flow] (b.east) -- ([yshift=-.30cm]c.west);
+\node[lab,text=DeepBlue] at (10.07,1.42) {File chunks};
+\end{tikzpicture}\par
+\vfill
+\raggedright
+\enote{The course provides the origin. We built the edge servers and the client.}
+\vspace{.25cm}
+\end{frame}
+
+\begin{frame}[t]{CDN and cache}
+\vspace{.10cm}
+\claim{Each cache hit updates the eviction order.}
+\enote{Each edge server has one cache for all files. Capacity is measured in chunks.}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.465\textwidth}
+\sectionhead{Least recently used (LRU)}
+\smallskip
+\begingroup
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\blue{Operation} & \blue{Change in order}\\
+\midrule
+Hit & Move to the newest position.\\
+Write & Insert or refresh as newest.\\
+Overflow & Evict the least recently used.\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\end{column}
+\begin{column}{.48\textwidth}
+\sectionhead{Concurrent requests}
+\medskip
+\blue{Hit}\par
+Use the file and chunk identifiers as a key. One lock protects lookup and reordering.\par
+\vspace{.20cm}
+\blue{Miss}\par
+Fetch from the origin outside the lock. Verify length and hash, then lock to insert and evict on overflow.
+\end{column}
+\end{columns}
+\vfill
+\enote{Hits can proceed during a fetch, but two misses can trigger duplicate requests to the origin.}
+\vspace{.25cm}
+\end{frame}
+
+\begin{frame}[t]{Measurement and load}
+\vspace{.10cm}
+\claim{A server can answer quickly but send data slowly.}
+\blue{Probe time \(d\)} includes the network round trip, connection setup and server work.\par
+\enote{For probes and chunks, we time each request from connection start to the last reply byte.}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.492\textwidth}
+\sectionhead{Goodput in megabits per second}
+\eqcopy{G_t = 0.008 S / delta_t}{\(G_t=0.008\,S/\Delta t\)} for \(S\) verified bytes in \(\Delta t\) milliseconds. Waiting for the origin on a cache miss lowers the rate.\par
+\vspace{.27cm}
+{\small \blue{Exponentially weighted moving average (EWMA)}\par}
+\vspace{.13cm}
+{\large \eqcopy{Ghat_t = (1 - alpha) Ghat_(t-1) + alpha G_t}{\(\widehat G_t=(1-\alpha)\,\widehat G_{t-1}+\textcolor{DeepBlue}{\alpha\,G_t}\)}}\par
+\vspace{.14cm}
+\enote{The first sample sets the initial estimate.}
+\end{column}
+\begin{column}{.46\textwidth}
+\sectionhead{External load}
+\(u\) is the smoothed fraction of busy slots. We use \(N\) of \(K\) slots, so we subtract our share to avoid counting it twice.\par
+\vspace{.27cm}
+{\small \blue{External share}\quad \eqcopy{L = max(0, u - N/K)}{\(L=\max(0,u-N/K)\)}\par}
+\vspace{.13cm}
+{\large \eqcopy{P(L) = 1 + 4L^2 + 6 max(0, L - 0.5)}{\(P(L)=1+4L^2+\textcolor{DeepBlue}{6\max(0,L-0.5)}\)}}\par
+\vspace{.14cm}
+\enote{The penalty rises faster \green{above 50\%.}}
+\end{column}
+\end{columns}
+\vfill
+{\color{Fine}\hrule height .6pt}
+\vspace{.20cm}
+\blue{Default weight \(\alpha\) for \(G_t\)}\hfill
+\(0.75\) if \eqcopy{G_t < Ghat_(t-1)}{\(G_t<\widehat G_{t-1}\)}\hfill
+\(0.65\) if \eqcopy{G_t > 1.5 Ghat_(t-1)}{\(G_t>1.5\,\widehat G_{t-1}\)}\hfill
+\(0.25\) otherwise\par
+\vspace{.26cm}
+\end{frame}
+
+\begin{frame}[t]{Scheduling and concurrency}
+\vspace{.10cm}
+\claim{For each chunk, we choose the lowest-cost eligible server.}
+\enote{Each request needs a global slot and a per-server slot. Only one active request per chunk.}
+\vfill
+{\centering
+\eqcopy{C = [T + 0.55 N (T - D)] P(L) R. Base time, our concurrency cost, external load, probe penalty.}{%
+{\Large\(\displaystyle
+ C=\Bigl[\;
+ \underbrace{\vphantom{(D)}\quad T\quad}_{\text{\normalsize\blue{Base time}}}
+ +\underbrace{\,0.55\,N(T-D)\,}_{\text{\normalsize\blue{Our concurrency cost}}}
+ \;\Bigr]
+ \times\underbrace{\;P(L)\;}_{\text{\normalsize\blue{External load}}}
+ \times\underbrace{\vphantom{(D)}\quad R\quad}_{\text{\normalsize\blue{Probe penalty}}}
+\)}}\par}
+\vfill
+\blue{Time}\enspace \eqcopy{T = 0.008 S / Ghat}{\(T=0.008\,S/\widehat G\)} ms\hfill
+\blue{Fixed part}\enspace \eqcopy{D = min(d, T/2)}{\(D=\min(d,T/2)\)}\hfill
+\blue{Probe}\enspace \(R=1.35\) on failure, \(1\) otherwise.\par
+\vspace{.14cm}
+\enote{Each of our \(N\) active transfers adds 55\% of the transfer time \(T-D\), leaving \(D\) unchanged.}
+\vfill
+{\color{Fine}\hrule height .6pt}
+\vspace{.38cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.538\textwidth}
+\sectionhead{Exploration and adaptation}
+\small
+Periodically try idle servers with real chunks. Fresh rates can shift traffic back after recovery.\par
+\vspace{.12cm}
+With \blue{one global slot} and at least two chunks left, try another server early if \eqcopy{G_t < 0.65 Ghat_(t-1)}{\(G_t<0.65\,\widehat G_{t-1}\)}.
+\end{column}
+\begin{column}{.424\textwidth}
+\sectionhead{Shared bottleneck}
+\centering
+\begin{tikzpicture}[x=1cm,y=.59cm,font=\small,
+  pathlink/.style={line width=1pt,DeepBlue,-{Stealth[length=2mm]}},
+  site/.style={font=\small\bfseries,text=DeepBlue,inner sep=1pt}]
+\path[use as bounding box] (0,0) rectangle (6.18,1.88);
+\node[site] (ea) at (.61,1.53) {Edge A};
+\node[site] (eb) at (.61,.31) {Edge B};
+\node[site] (end) at (5.60,.92) {Client};
+\draw[pathlink] (ea.east) -- (2.33,.96);
+\draw[pathlink] (eb.east) -- (2.33,.88);
+\fill[DeepBlue] (2.39,.92) circle (2pt);
+\draw[pathlink,Confirm,line width=1.6pt] (2.39,.92) -- (end.west);
+\node[text=Confirm,font=\small\bfseries] at (3.73,1.37) {Shared link};
+\end{tikzpicture}\par
+\raggedright
+\small
+Independent links can add bandwidth. A shared link caps the combined rate.
+\end{column}
+\end{columns}
+\vspace{.15cm}
+\end{frame}
+
+\begin{frame}[t]{Integrity and recovery}
+\vspace{.10cm}
+\claim{We retry failed chunks and keep verified data.}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.422\textwidth}
+\sectionhead{Four time limits}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.43}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\blue{Connect timeout} & Opening a connection\\
+\blue{Read idle timeout} & Wait for more bytes\\
+\blue{Body deadline} & Entire response body\\
+\blue{Download deadline} & All attempts and checks\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\vspace{.16cm}
+\enote{\small A slow trickle can avoid the idle timeout but still hit the body deadline.}
+\end{column}
+\begin{column}{.54\textwidth}
+\sectionhead{When to switch servers}
+\small
+\blue{Cooldown.} For HTTP 503 (busy) or 429 (rate limit), honor \texttt{Retry-After} on that server alone. After the wait, verify one trial chunk before normal use.\par
+\vspace{.15cm}
+\blue{Retry.} After a stall or truncation, back off and retry the whole chunk. Prefer an untried server.\par
+\vspace{.15cm}
+\blue{Quarantine.} If a complete reply fails the length or hash check, exclude that server for this download.
+\end{column}
+\end{columns}
+\vfill
+{\color{Fine}\hrule height .6pt}
+\vspace{.15cm}
+\blue{Out-of-order reassembly}\quad \(\text{byte offset}=\text{chunk number}\times\text{standard chunk size}\)\par
+\vspace{.15cm}
+\green{Atomic replacement.} Check the full length and hash of the temporary file to catch misplaced chunks. Replace only on success. If time or attempts run out, the old file stays intact.\par
+\vspace{.20cm}
+\end{frame}
+\end{document}

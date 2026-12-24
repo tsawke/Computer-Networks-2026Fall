@@ -1,0 +1,18 @@
+{
+  "CS305 Midterm Review": "CS305 期中复习",
+  "Computer Networks · Midterm Review": "计算机网络 · 期中复习",
+  "Computer Networks": "计算机网络",
+  "Midterm Review.": "期中复习。",
+  "Follow the course from foundations through reliable data transfer. Read each concept, explore the original slides, and check your understanding.": "从网络基础复习到可靠数据传输。按知识点阅读讲解，展开查看原始课件，并通过自测检查理解。",
+  "Through section 3.4": "截止并包含第 3.4 节",
+  "Latest notice: Monday of Week 9 during course time. The detailed TCP chapter and congestion control are beyond this cutoff.": "最新通知：第 9 周周一上课时间考试。详细 TCP 专题和拥塞控制位于本次范围之外。",
+  "Choose a chapter.": "选择复习章节。",
+  "Introduction": "绪论",
+  "5 guided topics · original slides · worked examples and self-checks": "5 个复习主题 · 课件原图 · 例题讲解与自测",
+  "Open chapter →": "进入章节 →",
+  "Application layer": "应用层",
+  "9 guided topics · original slides · worked examples and self-checks": "9 个复习主题 · 课件原图 · 例题讲解与自测",
+  "Transport layer": "传输层",
+  "10 guided topics · original slides · worked examples and self-checks": "10 个复习主题 · 课件原图 · 例题讲解与自测",
+  "Source page numbers refer to PDF physical pages. Printed slide numbers are provided when verified. Assignment screenshots open at full size.": "资料页码采用 PDF 物理页码；印刷页码在核实后另行标注。作业原题截图可点击放大。"
+}

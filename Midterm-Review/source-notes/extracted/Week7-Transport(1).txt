@@ -1,0 +1,1462 @@
+CS 305: Computer Networks
+                     Fall 2026
+            Lecture 7： Transport Layer
+
+
+                      Ming Tang
+
+    Department of Computer Science and Engineering
+Southern University of Science and Technology (SUSTech)
+Chapter 3 outline
+3.1 transport-layer services
+3.2 multiplexing and demultiplexing
+3.3 connectionless transport: UDP
+3.4 principles of reliable data transfer
+3.5 connection-oriented transport: TCP
+     segment structure
+     reliable data transfer
+     flow control
+     connection management
+3.6 principles of congestion control
+3.7 TCP congestion control
+UDP Transfer
+ UDP cannot guarantee reliable data transfer
+ But, it’s faster!
+
+
+               Are you getting              Who cares!
+             all of this correctly?      Just send it faster!
+
+
+
+
+         Sender          Live Video on UDP transfer             receiver
+TCP Transfer
+ TCP can guarantee reliable data transfer
+ But, it’s slower and more complex!
+
+
+
+              Are you getting            No! Please send it
+            all of this correctly?         to me again!
+
+
+
+
+        Sender                                                receiver
+                            Email on TCP transfer
+Principles of reliable data transfer
+
+ In top-10 list of important networking topics!
+ Reliable data transfer over unreliable channel：
+        Bit flip, lost, out-of-order
+        In this section, assume unreliable channel not reorder packets
+
+
+         sending                        receivin
+         process                            g
+application    dat                      process
+                                        dat
+ transport     a                        a
+                     reliable channel
+
+              reliable service
+              abstraction
+     Principles of reliable data transfer
+
+      In top-10 list of important networking topics!
+      Reliable data transfer over unreliable channel：
+               Bit flip, lost, out-of-order
+               In this section, assume unreliable channel not reorder packets
+
+         sending                        receivin             sending                            receivin
+         process                            g                process                               g
+application    dat                      process
+                                        dat        application      dat                        process
+                                                                                               dat
+ transport     a                        a           transport       a                          a
+                     reliable channel
+                                                         sender-side of                    receiver-side
+              reliable service                            reliable data                   of reliable data
+                                                       transfer protocol                 transfer protocol
+              abstraction
+                                                    transport
+                                                     network
+                                                                          unreliable channel
+
+                                                                 reliable service implementation
+Principles of reliable data transfer
+
+ In top-10 list of important networking topics!
+ Reliable data transfer over unreliable channel：
+    Bit flip, lost, out-of-order
+    In this section, assume unreliable channel not reorder packets
+
+
+                                                sending                            receivin
+                                                process                               g
+                                      application      dat                        process
+                                                                                  dat
+                                       transport       a                          a
+
+
+                                            sender-side of                    receiver-side
+   Complexity of reliable data               reliable data
+                                          transfer protocol
+                                                                             of reliable data
+                                                                            transfer protocol
+        transfer protocol will
+         depend (strongly) on          transport
+
+  characteristics of unreliable
+                                        network
+                                                             unreliable channel
+       channel (lose, corrupt,
+                                                    reliable service implementation
+                reorder data?)
+Principles of reliable data transfer
+
+ In top-10 list of important networking topics!
+ Reliable data transfer over unreliable channel：
+    Bit flip, lost, out-of-order
+    In this section, assume unreliable channel not reorder packets
+
+
+                                                sending                            receivin
+                                                process                               g
+                                      application      dat                        process
+                                                                                  dat
+                                       transport       a                          a
+
+
+                                            sender-side of                    receiver-side
+                                             reliable data                   of reliable data
+ Sender, receiver do not                  transfer protocol                 transfer protocol
+ know the “state” of each
+ other, e.g., was a message            transport
+                                        network
+ received?                                                   unreliable channel
+
+  unless communicated                              reliable service implementation
+     via a message
+  Reliable data transfer protocol (rdt): interfaces
+
+
+rdt_send(): called from                                                                 deliver_data(): called by
+above, (e.g., by app.).                                                                 rdt to deliver data to
+Passed data to deliver to                                                               upper layer
+receiver upper layer                 sending                          receiving
+                                     process                           process
+                    rdt_send()           dat                          dat
+                                         a                            a     deliver_data()
+
+                                sender-side                        receiver-side
+                            implementation of                   implementation of
+                             rdt reliable data                   rdt reliable data
+                             transfer protocol                   transfer protocol
+                        udt_send()        Head   dat          Head    dat   rdt_rcv()
+                                          er     a            er      a
+                                                 unreliable channel
+  udt_send(): called by rdt                                                         rdt_rcv(): called when
+  to transfer packet over                Bi-directional communication over          packet arrives on receiver
+  unreliable channel to receiver                 unreliable channel                 side of channel
+  Reliable data transfer: getting started
+    We’ll:
+     Incrementally develop sender, receiver sides of
+      reliable data transfer protocol (rdt)
+     Consider only unidirectional data transfer
+          but control info will flow on both directions!
+     Use finite state machines (FSM)                 to specify sender,
+       receiver
+                                        event causing state transition
+                                       actions taken on state transition
+state: when in this “state”
+         next state uniquely   state                                       state
+         determined by next      1        event
+                       event                                                 2
+                                          actions
+Overview
+
+
+Roadmap:                              Summary of Techniques
+ Perfectly reliable channel：rdt1.0   • Checksum
+ Channel with bit error:             • Sequence number
+      bit error in packet: rdt 2.0   • ACK packets
+      bit error in ACK: 2.1          • Retransmission
+      NAK-free: 2.2
+                                      • Timeout
+   Lossy channel: rdt 3.0
+rdt1.0: reliable transfer over a reliable channel
+ Underlying channel perfectly reliable
+    no bit errors                                 Trust me!
+
+    no loss of packets
+ Rdt 1.0:
+    sender sends data into underlying channel
+    receiver reads data from underlying channel
+    Reliable channel, no need for feedback （no control
+     message）
+
+  Wait for    Data call from above   Wait for       Recv a pkt from below
+  call from   Make packet(data),     call from      Extract data
+   above        Send packet           below         Deliver data
+
+              sender                             receiver
+rdt2.0: channel with bit errors
+   Underlying channel may flip bits (0  1) in packet
+
+How do humans recover from “errors” during conversation?
+
+            Alice                                    Bob
+
+                       Bla Bla Bla
+
+                                       OK
+
+                       Bla Bla Bla
+
+                                       OK
+
+                     Bla Bla XXX Bla
+
+                                Pardon? Again?
+rdt2.0: channel with bit errors
+   Underlying channel may flip bits (0  1) in packet
+
+How do humans recover from “errors” during conversation?
+
+   The question: how to recover from errors?
+      acknowledgements (ACKs): receiver explicitly tells sender
+       that pkt received OK
+      negative acknowledgements (NAKs): receiver explicitly tells
+       sender that pkt had errors
+      sender retransmits pkt on receipt of NAK
+
+   new mechanisms in rdt2.0 (beyond rdt1.0):
+      error detection
+      receiver feedback: control msgs (ACK,NAK) rcvr->sender
+      retransmission
+rdt2.0: channel with bit errors
+ Key mechanisms:
+    error detection
+    feedback: control msgs (ACK, NAK) from receiver to
+     sender
+    retransmission
+
+ Error detection: checksum
+ Feedback messages:
+
+    acknowledgements (ACKs): receiver explicitly tells
+     sender that pkt received OK
+    negative acknowledgements (NAKs): receiver explicitly
+     tells sender that pkt had errors
+    sender retransmits pkt on receipt of NAK
+rdt2.0: FSM specification
+    rdt_send(data)
+    sndpkt = make_pkt(data, checksum)                     receiver
+    udt_send(sndpkt)
+                              rdt_rcv(rcvpkt) &&
+                                isNAK(rcvpkt)
+Wait for           Wait for                           rdt_rcv(rcvpkt) &&
+call from          ACK or     udt_send(sndpkt)         corrupt(rcvpkt)
+ above              NAK
+                                                      udt_send(NAK)
+
+   rdt_rcv(rcvpkt) && isACK(rcvpkt)
+                                                        Wait for
+                                                       call from
+                                                         below
+ sender
+                                                   rdt_rcv(rcvpkt) &&
+  Stop and wait                                      notcorrupt(rcvpkt)
+ Sender sends one packet,                          extract(rcvpkt,data)
+ then waits for receiver                           deliver_data(data)
+ response                                          udt_send(ACK)
+rdt2.0: FSM specification
+    rdt_send(data)
+    sndpkt = make_pkt(data, checksum)                     receiver
+    udt_send(sndpkt)
+                              rdt_rcv(rcvpkt) &&
+                                isNAK(rcvpkt)
+Wait for           Wait for                           rdt_rcv(rcvpkt) &&
+call from          ACK or     udt_send(sndpkt)         corrupt(rcvpkt)
+ above              NAK
+                                                      udt_send(NAK)
+
+   rdt_rcv(rcvpkt) && isACK(rcvpkt)
+                                                        Wait for
+                                                       call from
+                                                         below
+ sender
+                                                   rdt_rcv(rcvpkt) &&
+  Stop and wait                                      notcorrupt(rcvpkt)
+ Sender sends one packet,                          extract(rcvpkt,data)
+ then waits for receiver                           deliver_data(data)
+ response                                          udt_send(ACK)
+rdt2.0: operation with no errors
+     rdt_send(data)
+     snkpkt = make_pkt(data, checksum)                     receiver
+     udt_send(sndpkt)
+                               rdt_rcv(rcvpkt) &&
+                                 isNAK(rcvpkt)
+ Wait for           Wait for                           rdt_rcv(rcvpkt) &&
+ call from          ACK or      udt_send(sndpkt)        corrupt(rcvpkt)
+  above              NAK
+                                                       udt_send(NAK)
+
+    rdt_rcv(rcvpkt) && isACK(rcvpkt)
+                                                         Wait for
+                                                        call from
+                                                          below
+  sender
+                                                    rdt_rcv(rcvpkt) &&
+                                                      notcorrupt(rcvpkt)
+                                                    extract(rcvpkt,data)
+                                                    deliver_data(data)
+                                                    udt_send(ACK)
+rdt2.0: error scenario
+     rdt_send(data)
+     snkpkt = make_pkt(data, checksum)                     receiver
+     udt_send(sndpkt)
+                               rdt_rcv(rcvpkt) &&
+                                 isNAK(rcvpkt)
+ Wait for           Wait for                           rdt_rcv(rcvpkt) &&
+ call from          ACK or      udt_send(sndpkt)        corrupt(rcvpkt)
+  above              NAK
+                                                       udt_send(NAK)
+
+    rdt_rcv(rcvpkt) && isACK(rcvpkt)
+                                                         Wait for
+                                                        call from
+                                                          below
+  sender
+                                                    rdt_rcv(rcvpkt) &&
+                                                      notcorrupt(rcvpkt)
+                                                    extract(rcvpkt,data)
+                                                    deliver_data(data)
+                                                    udt_send(ACK)
+rdt2.0 has a fatal flaw!
+The possibility that ACK or NAK packet could be corrupted:
+ Checksum bits
+Handling corrupted ACKs or NAKs:
+ Option 1: “blabla…”, “OK”, “What did you say?”， “OK”
+     “What did you say?”， “What did you say?”，…
+ Option 2: add enough checksum to recover
+ Option 3: when garbled ACK or NAK, retransmit
+
+
+              Alice                                Bob
+                        Bla Bla Bla
+
+                                        OK
+
+                      Bla Bla XXX Bla
+
+                                        xxx
+rdt2.0 has a fatal flaw!
+The possibility that ACK or NAK packet could be corrupted:
+ Checksum bits
+Handling corrupted ACKs or NAKs:
+ Option 1: “blabla…”, “OK”, “What did you say?”， “OK”
+     “What did you say?”， “What did you say?”，…
+ Option 2: add enough checksum to recover
+ Option 3: when garbled ACK or NAK, retransmit
+
+
+Problem: can’t just retransmit: new data or retransmission?
+possible duplicate
+
+Handling duplicates:
+ sender retransmits current pkt if ACK/NAK corrupted
+ sender adds sequence number to each pkt
+ receiver discards (doesn’t deliver up) duplicate pkt
+rdt2.1: sender, handles garbled ACK/NAKs
+                            rdt_send(data)
+ sender                     sndpkt = make_pkt(0, data, checksum)
+                            udt_send(sndpkt)             rdt_rcv(rcvpkt) &&
+                                                                   ( corrupt(rcvpkt) ||
+                         Wait for                   Wait for
+                                                    ACK or
+                                                                   isNAK(rcvpkt) )
+                        call 0 from
+                                                    NAK 0           udt_send(sndpkt)
+                          above
+rdt_rcv(rcvpkt)
+&& notcorrupt(rcvpkt)                                          rdt_rcv(rcvpkt)
+&& isACK(rcvpkt)                                               && notcorrupt(rcvpkt)
+                                                               && isACK(rcvpkt)
+        
+                                                                       
+                        Wait for                      Wait for
+                        ACK or                       call 1 from
+rdt_rcv(rcvpkt) &&      NAK 1                          above
+( corrupt(rcvpkt) ||
+isNAK(rcvpkt) )                    rdt_send(data)
+
+udt_send(sndpkt)               sndpkt = make_pkt(1, data, checksum)
+                               udt_send(sndpkt)
+                                                                        Stop and wait
+                                                                       Sender sends one packet, then
+                                                                       waits for receiver response
+   rdt2.1: receiver, handles garbled ACK/NAKs
+      receiver                          rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)
+                                         && has_seq0(rcvpkt)
+                                        extract(rcvpkt,data)         No sequence number in ACK
+                                        deliver_data(data)
+                                        sndpkt = make_pkt(ACK, chksum)
+                                        udt_send(sndpkt)
+rdt_rcv(rcvpkt) && (corrupt(rcvpkt)                                    rdt_rcv(rcvpkt) && (corrupt(rcvpkt)
+ sndpkt = make_pkt(NAK, chksum)                                                 sndpkt = make_pkt(NAK, chksum)
+ udt_send(sndpkt)                                                               udt_send(sndpkt)
+                                       Wait for              Wait for
+ rdt_rcv(rcvpkt) &&                    0 from                1 from             rdt_rcv(rcvpkt) &&
+   not corrupt(rcvpkt) &&              below                 below                not corrupt(rcvpkt) &&
+   has_seq1(rcvpkt)                                                               has_seq0(rcvpkt)
+ sndpkt = make_pkt(ACK, chksum)                                                 sndpkt = make_pkt(ACK, chksum)
+ udt_send(sndpkt)                                                               udt_send(sndpkt)
+                                      rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)
+                                       && has_seq1(rcvpkt)
+
+Saying seq1 has been                  extract(rcvpkt,data)
+                                      deliver_data(data)
+received, please send the             sndpkt = make_pkt(ACK, chksum)
+next one                              udt_send(sndpkt)
+rdt2.1: discussion
+sender:                      receiver:
+ seq # added to pkt          must check if received
+ must check if received       packet is duplicate
+  ACK/NAK corrupted              state indicates whether
+                                  0 or 1 is expected pkt
+ twice as many states
+                                  seq #
+    state must
+                              note: receiver can not
+     “remember” whether
+     “expected” pkt should     know if its last
+     have seq # of 0 or 1      ACK/NAK received
+                               OK at sender
+
+Two seq. #’s (0,1) will suffice. Why?
+rdt2.2: a NAK-free protocol
+ same functionality as rdt2.1, using ACKs only
+ instead of NAK, receiver sends ACK for last pkt
+  received OK
+    receiver must explicitly include seq # of pkt being ACKed
+ duplicate ACK at sender results in same action as
+  NAK: retransmit current pkt
+    rdt2.2: sender, receiver fragments
+                              rdt_send(data)
+           sender             sndpkt = make_pkt(0, data, checksum)
+                              udt_send(sndpkt)                  rdt_rcv(rcvpkt) &&
+                                                                      ( corrupt(rcvpkt) ||
+                           Wait for                   Wait for
+                                                       ACK              isACK(rcvpkt,1) )
+                          call 0 from
+                            above                       0               udt_send(sndpkt)
+                                        sender FSM
+                                         fragment                rdt_rcv(rcvpkt)
+                                                                 && notcorrupt(rcvpkt)
+rdt_rcv(rcvpkt) &&                                               && isACK(rcvpkt,0)
+  (corrupt(rcvpkt) ||                                                        
+   has_seq1(rcvpkt))    Wait for    receiver FSM
+                        0 from
+udt_send(sndpkt)        below         fragment
+                              rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)
+                               && has_seq1(rcvpkt)
+                             extract(rcvpkt,data)
+                             deliver_data(data)
+                             sndpkt = make_pkt(ACK，1, chksum)
+                                                                                 receiver
+                             udt_send(sndpkt)
+rdt3.0: channels with errors and loss
+New assumption: underlying channel can also lose packets (data,
+  ACKs)
+    checksum, seq. #, ACKs, retransmissions will be of help … but
+     not enough
+
+Approach: sender waits “reasonable” amount of time for ACK
+ retransmits if no ACK received in this time
+ if pkt (or ACK) just delayed (not lost):
+    retransmission will be duplicate, but seq. #’s already handles
+      this
+    receiver must specify seq # of pkt being ACKed
+ requires countdown timer                                      timeout
+    start timer, timer interrupt, stop timer
+
+         How long should the sender wait?
+rdt3.0 sender
+
+
+                                  rdt_send(data)
+                                  sndpkt = make_pkt(0, data, checksum)
+                                  udt_send(sndpkt)
+                                  start_timer
+
+                            Wait for                              Wait
+                           call 0 from                             for
+                             above                                ACK0
+      rdt_rcv(rcvpkt)
+      &&                                                                    rdt_rcv(rcvpkt)
+      notcorrupt(rcvpkt)                                                    && notcorrupt(rcvpkt)
+      && isACK(rcvpkt,1)
+      stop_timer                                                            && isACK(rcvpkt,0)
+                                                                            stop_timer
+                              Wait                                 Wait for
+                               for                                call 1 from
+                              ACK1                                  above
+
+                                         rdt_send(data)
+                                         sndpkt = make_pkt(1, data, checksum)
+                                         udt_send(sndpkt)
+                                         start_timer
+rdt3.0 sender
+
+
+                                     rdt_send(data)
+                                                                                   rdt_rcv(rcvpkt) &&
+                                     sndpkt = make_pkt(0, data, checksum)          ( corrupt(rcvpkt) ||
+                                     udt_send(sndpkt)                              isACK(rcvpkt,1) )
+          rdt_rcv(rcvpkt)            start_timer                                           
+                              Wait for                              Wait
+                                                                      for           timeout
+                              call 0 from
+                                                                     ACK0           udt_send(sndpkt)
+                                above
+                                                                                    start_timer
+         rdt_rcv(rcvpkt)
+         &&                                                                    rdt_rcv(rcvpkt)
+         notcorrupt(rcvpkt)                                                    && notcorrupt(rcvpkt)
+         && isACK(rcvpkt,1)
+         stop_timer                                                            && isACK(rcvpkt,0)
+                                                                               stop_timer
+                                   Wait                               Wait for
+      timeout                       for                              call 1 from
+      udt_send(sndpkt)             ACK1                                above
+      start_timer                                                                     rdt_rcv(rcvpkt)
+                                            rdt_send(data)                                   
+             rdt_rcv(rcvpkt)
+             &&                             sndpkt = make_pkt(1, data, checksum)
+             ( corrupt(rcvpkt)              udt_send(sndpkt)
+             ||                             start_timer
+                    
+             isACK(rcvpkt,0)   )
+  rdt3.0 in action
+  sender                  receiver       sender                   receiver
+send pkt0    pkt0                      send pkt0       pkt0
+                          rcv pkt0                                rcv pkt0
+            ack0          send ack0                    ack0       send ack0
+ rcv ack0                               rcv ack0
+send pkt1    pkt1                      send pkt1       pkt1
+                          rcv pkt1                        X
+             ack1         send ack1                      loss
+ rcv ack1
+send pkt0    pkt0
+                          rcv pkt0        timeout
+            ack0          send ack0   resend pkt1      pkt1
+                                                                  rcv pkt1
+                                                       ack1       send ack1
+                                        rcv ack1
+                                       send pkt0       pkt0
+            (a) no loss                                           rcv pkt0
+                                                       ack0       send ack0
+
+
+                                                    (b) packet loss
+   rdt3.0 in action
+                                                     sender                receiver
+   sender                   receiver              send pkt0       pkt0
+ send pkt0         pkt0                                                    rcv pkt0
+                                                                  ack0     send ack0
+                            rcv pkt0
+                            send ack0               rcv ack0
+                  ack0                             send pkt1      pkt1
+  rcv ack0                                                                 rcv pkt1
+ send pkt1         pkt1
+                            rcv pkt1                                       send ack1
+                   ack1                                           ack1
+                            send ack1
+                  X
+                 loss                                 timeout
+                                                 resend pkt1      pkt1
+    timeout                                                                rcv pkt1
+resend pkt1        pkt1                              rcv ack1     pkt0    (detect duplicate)
+                            rcv pkt1               send pkt0               send ack1
+                            (detect duplicate)                  ack1
+                   ack1     send ack1               rcv ack1               rcv pkt0
+  rcv ack1                                                         ack0    send ack0
+ send pkt0         pkt0
+                            rcv pkt0
+                  ack0      send ack0
+
+                                                  (d) premature timeout/ delayed ACK
+             (c) ACK loss
+Summary
+Roadmap:                                      Summary of Techniques
+ Perfectly reliable channel： rdt1.0          • Checksum
+ Channel with bit error:                     • Sequence number
+      bit error in packet: rdt 2.0           • ACK packets
+      bit error in ACK: 2.1                  • Retransmission
+      NAK-free: 2.2
+                                              • Timeout
+   Lossy channel: rdt 3.0
+
+                                      Alice
+     Stop and wait
+    Sender sends one packet,                     Bla Bla Bla
+
+    then waits for receiver                                      OK
+    response
+                                               Bla Bla XXX Bla
+Limitations?
+                                                          Pardon? Again?
+    Performance of rdt3.0
+     rdt3.0 is correct, but performance is bad
+     e.g.: link rate R=1 Gbps, prop. delay Tpd=15 ms,
+         packet length L=8000 bit
+                                    sender   receiver
+    first packet bit transmitted, t = 0
+last packet bit transmitted, t = L / R
+
+
+                                                   first packet bit arrives
+                                   RTT             last packet bit arrives, send
+                                                   ACK
+
+             ACK arrives, send next
+             packet, t = RTT + L / R
+
+
+
+   Calculate utilization Usender: fraction of time sender busy sending
+Performance of rdt3.0
+ link rate R=1 Gbps, prop. delay Tpd=15 ms, packet
+  length L=8000 bit
+                 L    8000 bits
+    Dtrans = t = R = 9                              = 8 microsecs
+                    10 bits/sec
+
+    utilization U sender： fraction of time sender busy sending
+
+          U                 L/R             .008
+              sender =                 =              = 0.00027
+                         RTT + L / R       30.008
+
+    RTT=30 msec, 1KB pkt every 30 msec:
+     33kB/sec throughput over 1 Gbps link
+ network protocol limits use of physical resources!
+Pipelined protocols
+pipelining: sender allows multiple, “in-flight”,
+  yet-to-be-acknowledged pkts
+    range of sequence numbers must be increased
+    buffering at sender and/or receiver
+
+
+
+
+ two generic forms of pipelined protocols: go-Back-N,
+  selective repeat
+     Pipelining: increased utilization
+                                       sender             receiver
+first packet bit transmitted, t = 0
+     last bit transmitted, t = L / R
+
+
+                                                              first packet bit arrives
+                                RTT                           last packet bit arrives, send ACK
+                                                              last bit of 2nd packet arrives, send ACK
+                                                              last bit of 3rd packet arrives, send ACK
+          ACK arrives, send next
+          packet, t = RTT + L / R
+                                                                   3-packet pipelining increases
+                                                                    utilization by a factor of 3!
+
+
+                   U                    3L / R            .0.024
+                                                           0024
+                       sender =                      =               = 0.00081
+                                       RTT + L / R       30.008
+Pipelined Protocols
+ Go-Back-N
+    Timer for the oldest unACKed packet
+    Cumulative ACK
+    Retransmit all packets in the window
+ Selective repeat
+    Timer for each packet in window
+    Individual ACK for each correctly received packets
+    Retransmit only those packets that might be lost or
+     corrupted
+Go-Back-N: Sender
+
+
+
+
+Sender: When rdt_send() is called from above,
+• window is not full: a packet is sent, variables are updated.
+• window is full: simply returns the data back to the upper layer
+
+A timer for the oldest transmitted but not yet ACKed packet
+Go-Back-N: Receiver and Timeout
+Receiver: Receipt of an ACK.
+• Cumulative acknowledgment (ACK)
+• ACK(n): all packets with a sequence # up to and including n
+  have been correctly received at the receiver
+• Expect n and receive n: ACK(n)
+• Expect n and receive others: previous ACK; discard packet
+
+
+Sender:
+• timeout occurs: resends all packets in the window;
+• ACK(n): slide window; restart timer
+   GBN: sender extended FSM
+                       rdt_send(data)
+                       if (nextseqnum < base+N) {
+                           sndpkt[nextseqnum] = make_pkt(nextseqnum,data,chksum)
+                           udt_send(sndpkt[nextseqnum])
+                           if (base == nextseqnum)
+                              start_timer
+                           nextseqnum++
+                           }
+                      else
+                         refuse_data(data)
+  base=0
+  nextseqnum=0
+                                          timeout
+                                          start_timer
+                          Wait
+                                          udt_send(sndpkt[base])
+rdt_rcv(rcvpkt)                           udt_send(sndpkt[base+1])
+  && corrupt(rcvpkt)                      …
+                                          udt_send(sndpkt[nextseqnum-
+                                         1])
+                        rdt_rcv(rcvpkt) &&
+                          notcorrupt(rcvpkt)
+                        base = getacknum(rcvpkt)+1
+                        If (base == nextseqnum)
+                            stop_timer
+                          else
+                            start_timer
+GBN: receiver extended FSM
+                    default
+                   udt_send(sndpkt)    rdt_rcv(rcvpkt)
+                                        && notcurrupt(rcvpkt)
+                                       && hasseqnum(rcvpkt,expectedseqnum)
+expectedseqnum=0         Wait          extract(rcvpkt,data)
+sndpkt =                               deliver_data(data)
+ make_pkt(expectedseqnum,ACK,chksum)   sndpkt = make_pkt(expectedseqnum,ACK,chksum)
+                                       udt_send(sndpkt)
+                                       expectedseqnum++
+
+
+Cumulative ACK: always send ACK for correctly-received pkt
+with highest in-order seq #
+    may generate duplicate ACKs
+
+Out-of-order pkt:
+    discard (don’t buffer): no receiver buffering!
+    re-ACK pkt with highest in-order seq #
+   Go-Back-N Recall
+sender window (N=4)         sender               receiver No buffer,
+012345678                send pkt0                         Cumulative ACK
+012345678                send pkt1
+012345678                send pkt2               receive pkt0, send ack0
+012345678                send pkt3       Xloss   receive pkt1, send ack1
+                             (wait)
+                                                   receive pkt3, discard,
+012345678      rcv ack0, send pkt4                         (re)send ack1
+012345678      rcv ack1, send pkt5               receive pkt4, discard,
+                                                         (re)send ack1
+                  ignore duplicate ACK           receive pkt5, discard,
+                                                         (re)send ack1
+                      pkt 2 timeout
+012345678                send pkt2
+012345678                send pkt3
+012345678                send pkt4               rcv pkt2, deliver, send ack2
+012345678                send pkt5               rcv pkt3, deliver, send ack3
+                                                 rcv pkt4, deliver, send ack4
+          Retransmit all pkts                    rcv pkt5, deliver, send ack5
+          upon pkt loss or error
+          (GBN)
+Pipelined Protocols
+ Go-Back-N
+    Timer for the oldest unACKed packet
+    Cumulative ACK
+    Retransmit all packets in the window
+ Selective repeat
+    Timer for each packet in window
+    Individual ACK for each correctly received packets
+    Retransmit only those packets that might be lost or
+     corrupted
+Selective repeat
+ receiver individually acknowledges all correctly
+  received pkts
+    buffers pkts, as needed, for eventual in-order delivery
+     to upper layer
+    Receiver needs to keep track of the out-of-packets
+ sender only resends pkts for which ACK not
+  received
+    sender timer for each unACKed pkt
+Selective repeat: sender, receiver windows
+Selective repeat
+ sender            receiver
+
+ Selective repeat
+sender window (N=4)             sender                   receiver have buffer,
+                                                                   individual ACK
+012345678                   send pkt0
+012345678                   send pkt1
+012345678                   send pkt2                    receive pkt0, send ack0
+012345678                   send pkt3        Xloss       receive pkt1, send ack1
+                                (wait)
+                                                         receive pkt3, buffer,
+012345678       rcv ack0, send pkt4                              send ack3
+012345678       rcv ack1, send pkt5                      receive pkt4, buffer,
+                                                                 send ack4
+                      record ack3 arrived                receive pkt5, buffer,
+                                                                 send ack5
+                        pkt 2 timeout
+012345678                  send pkt2
+012345678              record ack4 arrived
+012345678                                                rcv pkt2; deliver pkt2,
+                       record ack5 arrived
+012345678                                                pkt3, pkt4, pkt5; send ack2
+
+Only retransmit the Q: what happens when ack2 arrives?
+unacked pkt (SR)
+  Selective repeat:
+                                            sender window                  receiver window
+                                            (after receipt)                (after receipt)
+
+  dilemma                                    0123012          pkt0
+                                              0123012         pkt1            0123012
+                                              0123012         pkt2            0123012
+  Example:                                                                    0123012
+   seq #’s: 0, 1, 2, 3                       0123012          pkt3
+                                                                      X
+   window size=3
+                                              0123012
+                                                               pkt0          will accept packet
+   receiver sees no                         (a) no problem
+                                                                             with seq number 0
+    difference in two
+    scenarios!                                  receiver can’t see sender side.
+                                                receiver behavior identical in both cases!
+   duplicate data accepted
+                                                something’s (very) wrong!
+    as new in (b)
+                                             0123012          pkt0
+                                                              pkt1
+Q: what relationship between                 0123012                          0123012
+                                                              pkt2
+seq # size and window size to                0123012                          0123012
+                                                             X
+avoid problem in (b)?                                                         0123012
+                                                             X
+                                             timeout
+The window size must be less than            retransmit pkt0 X
+                                             0123012          pkt0
+or equal to half the size of the sequence                                    will accept packet
+number space for SR protocols.               (b) oops!
+                                                                             with seq number 0
+GBN and SR comparison
+            
+Chapter 3 outline
+3.1 transport-layer services
+3.2 multiplexing and demultiplexing
+3.3 connectionless transport: UDP
+3.4 principles of reliable data transfer
+3.5 connection-oriented transport: TCP
+     segment structure, RTT measurement
+     reliable data transfer
+     flow control
+     connection management
+3.6 principles of congestion control
+3.7 TCP congestion control
+TCP: Overview RFCs: 793,1122,1323, 2018, 2581
+ point-to-point:                 full duplex data:
+    one sender, one receiver        bi-directional data flow in
+    No buffers or variables          same connection
+     are allocated to network        MSS: maximum segment
+     elements between hosts           size
+ reliable, in-order byte         connection-oriented:
+  stream:                            handshaking (exchange of
+    no “message                      control msgs) initiates
+     boundaries”                      sender and receiver state
+    Seq # and Ack # are in           before data exchange
+     unit of byte, rather than    flow controlled:
+     pkt
+                                     sender will not
+ pipelined:                          overwhelm receiver
+    TCP congestion and flow
+     control set window size
+TCP: Overview RFCs: 793,1122,1323, 2018, 2581
+
+
+
+
+• TCP connection
+• TCP grab chunks of data from the sender buffer
+   • MSS: maximum segment size, typically 1460 bytes
+   • MTU: maximum transmission unit (link-layer frame), typically 1500 bytes
+        • Application data + TCP/IP header (typically 40 bytes)
+• TCP receives a segment at the other end, place it in receiver buffer
+• application reads the stream from the receive buffer
+TCP Reliable Data Transfer
+   Segment structure
+     Segment format
+     Seq. number and ACKs
+     An example
+ Round-trip time estimation
+ Reliable data transfer
+ Flow control
+ Control management
+      TCP segment structure
+
+                                                   32 bits
+
+                                  source port #   dest port #                 segment seq #:
+        ACK: seq # of next                                                    counting bytes of data
+                                       sequence number
+   expected byte; A bit: this                                                 into bytestream (not
+                 is an ACK           acknowledgement number                   segments!)
+     length (of TCP header)     head not
+                                 len usedC E U A P R S F   receive window     flow control: # bytes
+       Internet checksum              checksum             Urg data pointer   receiver willing to
+                                                                              accept
+                                        options (variable length)
+C, E: congestion notification
+               TCP options
+                                                 application                    data sent by
+          RST, SYN, FIN:                            data                        application
+    connection management                     (variable length)                 into TCP
+                                                                                socket
+TCP seq. numbers, ACKs
+TCP views data as an unstructured, but ordered, stream of bytes.
+• Sequence numbers are over the stream of transmitted bytes and
+  not over the series of transmitted segments
+sequence numbers:
+   byte stream “number” of first byte in segment’s data
+
+
+
+
+acknowledgements:
+   seq # of next byte expected from other side
+      • E.g., receiver has received bytes numbered 0 through 535 and 900
+        through 1000; then, acknowledgement number is 536.
+   cumulative ACK                                 Initial sequence
+Q: how receiver handles out-of-order segments      number is randomly
+   A: TCP spec doesn’t say, - up to implementor chosen
+TCP Example
+ Host A                                              Host B
+           SendBase=92
+                          Seq=92, 8 bytes of data
+
+
+                                  ACK=100
+          SendBase=100
+                         Seq=100, 20 bytes of data
+
+
+                                  ACK=120
+
+          SendBase=120
+                         Seq=120, 40 bytes of data
+
+
+
+                                 ACK=160
+  Telnet Case Study
+  • User types a character at host A, and host A sends the character to host B
+  • Host B sends back a copy of the character
+  • Host A displays the character on user’s screen
+
+
+                             Host A                      Host B
+   Initial Seq number=42
+                                                                  Initial Seq number=79
+
+                            User
+                           types
+ACK # is the next byte
+                           ‘C’     Seq=42, ACK=79, data = ‘C’
+expected from other
+side                                                         host ACKs
+                                                             receipt of
+                                                             ‘C’, echoes
+                                   Seq=79, ACK=43, data = ‘C’back ‘C’
+                      host ACKs
+                         receipt
+                      of echoed                                   bi-directional data flow
+                           ‘C’          Seq=43, ACK=80            in same connection
+TCP Reliable Data Transfer
+ Segment structure
+ Round-trip time estimation
+ Reliable data transfer
+ Flow control
+ Control management
+TCP round trip time, timeout
+Q: How to set TCP timeout value?
+ longer than RTT
+
+    but RTT varies
+ too short: premature timeout, unnecessary retransmissions
+
+ too long: slow reaction to segment loss
+
+
+Q: How to estimate RTT?
+ SampleRTT: measured time from segment transmission until
+   ACK receipt
+     ignore retransmissions
+ SampleRTT will vary, want estimated RTT “smoother”
+     average several recent measurements, not just current
+      SampleRTT
+TCP round trip time, timeout
+EstimatedRTT = (1 - )*EstimatedRTT + *SampleRTT
+ exponential weighted moving average
+ influence of past sample decreases exponentially fast
+ typical value:  = 0.125
+
+ Example:
+ Suppose  = 0.5
+ EstimatedRTT = 3
+TCP round trip time, timeout
+                                                                   RTT: gaia.cs.umass.edu to fantasia.eurecom.fr
+
+                                    350
+
+                                              RTT: gaia.cs.umass.edu to fantasia.eurecom.fr
+ RTT (milliseconds)
+
+
+
+
+                                    300
+
+
+
+
+                                    250
+               RTT (milliseconds)
+
+
+
+
+                                    200
+
+
+
+
+                                                                                                                         sampleRTT
+                                    150
+
+                                                                                                                         EstimatedRTT
+
+                                    100
+                                          1     8   15   22   29     36      43      50       57        64     71   78    85   92   99   106
+                                                                                      time (seconnds)
+                                                                          time (seconds)
+                                                                               SampleRTT           Estimated RTT
+TCP round trip time, timeout
+Variability of the RTT： how much SampleRTT deviates from
+EstimatedRTT:
+
+   DevRTT = (1-)*DevRTT +
+                *|SampleRTT-EstimatedRTT|
+  (typically,  = 0.25)
+
+TCP timeout interval: EstimatedRTT plus “safety margin”
+  large variation in EstimatedRTT -> larger safety margin
+
+TimeoutInterval = EstimatedRTT + 4*DevRTT
+
+                          estimated RTT     “safety margin”
+TCP Reliable Data Transfer
+ Segment structure
+ Round-trip time estimation
+ Reliable data transfer
+ Flow control
+ Control management
+TCP reliable data transfer
+ TCP creates rdt service on top of IP’s unreliable
+  service
+    pipelined segments: window size, SendBase
+    cumulative acks
+    single retransmission timer
+ retransmissions triggered by:
+    timeout events
+    duplicate acks
+
+Let’s initially consider simplified TCP sender:
+    ignore duplicate acks
+    ignore flow control, congestion control
+TCP sender events:
+data rcvd from app:           timeout:
+ create segment with          retransmit segment
+  seq #                          that caused timeout
+ seq # is byte-stream         restart timer
+  number of first data         ack rcvd:
+  byte in segment              if ack acknowledges
+ start timer if not             previously unacked
+  already running                segments
+    think of timer as for        update what is known
+     oldest unacked segment        to be ACKed
+    expiration interval:         start timer if there are
+    TimeoutInterval                still unacked segments
+TCP sender events:
+TCP: retransmission scenarios
+Host A                         Host B             Host A                          Host B
+
+
+
+                                        SendBase=92
+          Seq=92, 8 bytes of data                            Seq=92, 8 bytes of data
+
+                                                            Seq=100, 20 bytes of data
+timeout
+
+
+
+
+                                                  timeout
+                      ACK=100
+                  X
+                                                                      ACK=100
+                                                                        ACK=120
+
+          Seq=92, 8 bytes of data                                     Seq=92, 8
+                                        SendBase=100                  bytes of data
+                                        SendBase=120
+                 ACK=100
+                                                                    ACK=120
+
+                                        SendBase=120
+           lost ACK scenario                                 premature timeout
+TCP: retransmission scenarios
+ Host A                          Host B
+
+
+
+
+            Seq=92, 8 bytes of data
+
+           Seq=100, 20 bytes of data
+                      ACK=100
+ timeout
+
+
+
+
+                  X
+                  ACK=120
+
+
+
+           Seq=120, 15 bytes of data
+
+
+
+
+              cumulative ACK
+TCP receiver [RFC 1122, RFC 2581]
+
+ event at receiver                   TCP receiver action
+ arrival of in-order segment with    delayed ACK. Wait up to 500ms
+ expected seq #. All data up to      for next segment. If no next segment,
+ expected seq # already ACKed        send ACK
+
+ arrival of in-order segment with    immediately send single cumulative
+ expected seq #. One other           ACK, ACKing both in-order segments
+ segment has ACK pending
+
+ arrival of out-of-order segment     immediately send duplicate ACK,
+ higher-than-expect seq. # .         indicating seq. # of next expected byte
+ Gap detected
+
+ arrival of segment that             immediate send ACK, provided that
+ partially or completely fills gap   segment starts at lower end of gap
+Double Timeout Interval
+Each time TCP retransmits, it sets the next timeout interval to twice
+the previous value
+ Suppose TimeoutInterval associated with the oldest not yet
+   acknowledged segment is 0.75 sec.
+ when the timer first expires, TCP will then retransmit this segment
+   and set the new expiration time to 1.5 sec.
+ If the timer expires again, TCP will again retransmit this segment,
+   now setting the expiration time to 3.0 sec.
+
+When the timer is started after either of the two other events (that is,
+data received from application above, and ACK received):
+ the TimeoutInterval is derived from the most recent values of
+   EstimatedRTT and DevRTT .
+
+
+                                      Part of congestion control: being polite
+TCP fast retransmit
+ time-out period often
+  relatively long:               TCP fast retransmit
+    long delay before           if sender receives 3
+     resending lost packet       duplicate ACKs for
+ detect lost segments           same data
+  via duplicate ACKs.            (“triple duplicate
+    sender often sends          ACKs”), resend
+     many segments back-         unacked segment with
+     to-back                     smallest seq #
+    if segment is lost, there     likely that unacked
+     will likely be many            segment lost, so don’t
+     duplicate ACKs.                wait for timeout
+TCP fast retransmit
+TCP fast retransmit
+           Host A                        Host B
+
+
+
+
+                  Seq=92, 8 bytes of data
+                  Seq=100, 20 bytes of data
+                                    X
+
+                  ACK=100
+        timeout
+
+
+
+
+                  ACK=100
+                  ACK=100
+
+
+                  Seq=100, 20 bytes of data
+
+
+
+
+            fast retransmit after sender
+            receipt of triple duplicate ACK
+TCP Reliable Data Transfer
+ Segment structure
+ Round-trip time estimation
+ Reliable data transfer
+ Flow control
+ Control management
+TCP: Overview
+
+
+
+
+•   TCP connection
+•   TCP grab chunks of data from the sender buffer
+•   TCP receives a segment at the other end, place it in receiver buffer
+•   application reads the stream from the receive buffer
+TCP flow control
+                                                              application
+                                application may               process
+                              remove data from                                 application
+                          TCP socket buffers ….
+                                                                               OS
+                                                          TCP socket
+                                                          receiver buffers
+                             … slower than TCP
+                            receiver is delivering
+                              (sender is sending)
+                                                                     TCP
+                                                                     code
+
+
+
+                                                                     IP
+    flow control                                                     code
+Receiver controls sender, so
+sender won’t overflow
+receiver’s buffer by
+                                                     from sender
+transmitting too much, too fast
+                                                     receiver protocol stack
+TCP flow control
+Receiver “advertises” free                              to application process
+buffer space by including rwnd
+value in TCP header of receiver-
+                                            RcvBuffer     buffered data
+to-sender segments
+   RcvBuffer size set via socket options
+    (typical default is 4096 bytes)          rwnd       free buffer space
+   many operating systems autoadjust
+    RcvBuffer
+                                                        TCP segment payloads
+rwnd=RcvBuffer−[LastByteRcvd−LastByteRead]
+                                                        receiver-side buffering
+TCP flow control
+Sender limits amount of
+unacked (“in-flight”) data to
+receiver’s rwnd value
+LastByteSent−LastByteAcked≤                   to application process
+rwnd
+Guarantees receive buffer will
+                               RcvBuffer        buffered data
+not overflow
+                                  rwnd        free buffer space
+
+
+                                              TCP segment payloads
+
+
+                                           receiver-side buffering
+TCP Reliable Data Transfer
+ Segment structure
+ Round-trip time estimation
+ Reliable data transfer
+ Flow control
+ Control management
+  Connection Management
+    before exchanging data, sender/receiver “handshake”:
+     agree to establish connection (each knowing the other willing to
+      establish connection)
+     agree on connection parameters
+
+
+
+         application                                  application
+
+          connection state: ESTAB                      connection state: ESTAB
+          connection variables:                        connection Variables:
+             seq # client-to-server                       seq # client-to-server
+                   server-to-client                              server-to-client
+             rcvBuffer size                               rcvBuffer size
+               at server,client                             at server,client
+
+         network                                      network
+
+
+
+clientSocket = socket(AF_INET, SOCK_STREAM);
+clientSocket.connect((hostname,port number));   connectionSocket = welcomeSocket.accept();
+Agreeing to establish a connection
+
+3-way handshake:
+                                 T1： B knows A’s transmitter
+  A                       B
+                                  and B’s receiver is OK
+
+         Let’s meet at 2pm!
+                                 T2: A knows A’s transceiver
+                                  and B’s transceiver is OK, B has
+ T2
+           OK           T1        no more information than T1
+         Got it!
+                        T3
+                                 T3: Both A and B know their
+                                  transceiver are OK, they can
+                                  start the communication!
+   TCP segment structure
+                                     32 bits
+
+                        source port #          dest port #
+                              sequence number
+                           acknowledgement number
+                       head not
+                       len used
+                                UAP R S F   receive window
+                          checksum          Urg data pointer
+
+     RST, SYN, FIN:         options (variable length)
+    connection estab
+(setup and teardown)
+                                 application
+                                 data
+                                 (variable length)
+    TCP 3-way handshake
+client state                                                                                 server state
+LISTEN                                                                                           LISTEN
+               choose init seq num, x
+                 send TCP SYN msg
+SYNSENT                                      SYNbit=1, Seq=x
+                                                                   choose init seq num, y
+                                                                   send TCP SYNACK
+                                                                   msg, acking SYN            SYN RCVD
+                                           SYNbit=1, Seq=y
+                                           ACKbit=1; ACKnum=x+1
+              received SYNACK(x)
+ESTAB         indicates server is live;
+           send ACK for SYNACK;           SYNbit=0, Seq = x+1
+          this segment may contain
+                 client-to-server data    ACKbit=1, ACKnum=y+1
+                                                                  received ACK(y)
+                                                                  indicates client is live
+                                                                                                 ESTAB
+
+
+
+ Once these three steps have been completed, the client and server hosts can send
+ segments containing data to each other.
+ • In each of these future segments, SYNbit=0
+TCP: closing a connection
+client state                                                                         server state
+ ESTAB                                                                                   ESTAB
+         clientSocket.close()
+ FIN_WAIT_1            can no longer        FINbit=1, seq=x
+                        send but can
+                         receive data                                                CLOSE_WAIT
+                                         ACKbit=1; ACKnum=x+1
+                                                                     can still
+ FIN_WAIT_2            wait for server                               send data
+                                 close
+
+                                                                                       LAST_ACK
+                                            FINbit=1, seq=y
+ TIMED_WAIT                                                          can no longer
+                                                                     send data
+                                         ACKbit=1; ACKnum=y+1
+                          timed wait
+                                                                                        CLOSED
+
+
+
+  CLOSED
+                                               The TIME_WAIT state lets the TCP client resend the final
+                                               acknowledgment in case the ACK is lost.
+TCP: closing a connection
+  Four-way handshaking
+     Either of the two processes participating in a TCP
+      connection can end the connection.
+
+  client, server each close their side of connection
+     send TCP segment with FIN bit = 1
+  respond to received FIN with ACK
+
+
+  Why FIN and ACK can not be sent in one msg as
+   SYNACK in connection establishment?
+     The other side may still have packets need to be sent. It
+      can not send FIN until the transmission is finished.
+TCP States
+
+
+                 Server Side
+
+
+
+
+   Client Side
+Reset Segment
+
+When a host receives a TCP segment whose port numbers or
+source IP address do not match with any of the ongoing sockets.
+
+   Then the host will send a special reset segment to the source.
+    RST flag bit is set to 1.
+
+   “I don’t have a socket for that segment. Please do not resend
+    the segment.”
+Chapter 3 outline
+3.1 transport-layer services
+3.2 multiplexing and demultiplexing
+3.3 connectionless transport: UDP
+3.4 principles of reliable data transfer
+3.5 connection-oriented transport: TCP
+     segment structure
+     reliable data transfer
+     flow control
+     connection management
+3.6 principles of congestion control
+3.7 TCP congestion control
+

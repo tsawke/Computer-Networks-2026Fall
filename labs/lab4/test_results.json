@@ -1,0 +1,336 @@
+{
+  "original": [
+    {
+      "case": "full",
+      "range": null,
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "unknown_unit",
+      "range": "x=0-1",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "unknown_unit_oob",
+      "range": "x=11-",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */10",
+      "declared_length": null,
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "capital_unit",
+      "range": "Bytes=0-1",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "two_bytes",
+      "range": "bytes=0-1",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "unsatisfiable",
+      "range": "bytes=11-",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */10",
+      "declared_length": null,
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "clamp_end",
+      "range": "bytes=0-99",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */10",
+      "declared_length": null,
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "suffix",
+      "range": "bytes=-3",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-3/10",
+      "declared_length": "4",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "open_end",
+      "range": "bytes=7-",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 7-9/10",
+      "declared_length": "3",
+      "actual_body_length": 3,
+      "body": "789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "reversed",
+      "range": "bytes=5-2",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 5-2/10",
+      "declared_length": "-2",
+      "actual_body_length": 5,
+      "body": "56789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "zero_suffix",
+      "range": "bytes=-0",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-0/10",
+      "declared_length": "1",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": false
+    },
+    {
+      "case": "empty_file",
+      "range": "bytes=0-1",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */0",
+      "declared_length": null,
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "multiple_ignored",
+      "range": "bytes=0-1,4-5",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "malformed_ignored",
+      "range": "bytes=abc",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "head_ignores_range",
+      "range": "bytes=0-1",
+      "method": "HEAD",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": false
+    }
+  ],
+  "fixed": [
+    {
+      "case": "full",
+      "range": null,
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "unknown_unit",
+      "range": "x=0-1",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "unknown_unit_oob",
+      "range": "x=11-",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "capital_unit",
+      "range": "Bytes=0-1",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 2,
+      "body": "01",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "two_bytes",
+      "range": "bytes=0-1",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-1/10",
+      "declared_length": "2",
+      "actual_body_length": 2,
+      "body": "01",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "unsatisfiable",
+      "range": "bytes=11-",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */10",
+      "declared_length": "0",
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "clamp_end",
+      "range": "bytes=0-99",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 0-9/10",
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "suffix",
+      "range": "bytes=-3",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 7-9/10",
+      "declared_length": "3",
+      "actual_body_length": 3,
+      "body": "789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "open_end",
+      "range": "bytes=7-",
+      "method": "GET",
+      "status": 206,
+      "content_range": "bytes 7-9/10",
+      "declared_length": "3",
+      "actual_body_length": 3,
+      "body": "789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "reversed",
+      "range": "bytes=5-2",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "zero_suffix",
+      "range": "bytes=-0",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */10",
+      "declared_length": "0",
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "empty_file",
+      "range": "bytes=0-1",
+      "method": "GET",
+      "status": 416,
+      "content_range": "bytes */0",
+      "declared_length": "0",
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "multiple_ignored",
+      "range": "bytes=0-1,4-5",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "malformed_ignored",
+      "range": "bytes=abc",
+      "method": "GET",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 10,
+      "body": "0123456789",
+      "matches_fixed_policy": true
+    },
+    {
+      "case": "head_ignores_range",
+      "range": "bytes=0-1",
+      "method": "HEAD",
+      "status": 200,
+      "content_range": null,
+      "declared_length": "10",
+      "actual_body_length": 0,
+      "body": "",
+      "matches_fixed_policy": true
+    }
+  ]
+}

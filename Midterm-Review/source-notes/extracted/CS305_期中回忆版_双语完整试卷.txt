@@ -1,0 +1,693 @@
+CS305 / QUESTIONS                                                                           RECALLED / ENGLISH
+
+
+                                   CS305 Computer Networking
+                                   Recalled Midterm: Completed Practice
+                                                   English paper
+
+Name:                                                                       Student ID:
+ 100-point practice edition. This complete English paper is followed by the complete Chinese paper. ⋆ marks completed
+ or adapted content. Use decimal units and the conditions stated in each question.
+
+1 True or false                                                                                               6 points
+
+Write T or F. Use the space below for brief corrections of false statements.
+
+ 1) □ UDP provides timing guarantees to applications.
+
+ 2) □ SMTP is a pull protocol.
+
+ 3) □ The Internet is a network of networks.
+
+
+
+
+English paper / 26 October 2026                                                                         Page 1 of 20
+CS305 / QUESTIONS                                                                      RECALLED / ENGLISH
+
+
+2    Multiple choice                                                                                     18 points
+
+Choose one answer for each item.
+
+ 1) ⋆ Which of the following is an overhead associated with packet switching?
+
+     A. It always has very low link utilization.
+     B. Packet headers and per-packet processing consume resources.
+     C. Its propagation delay is determined by the packet length.
+     D. It cannot connect heterogeneous end systems.
+
+     Answer:
+
+ 2) ⋆ Which statement is incorrect? Count the five Internet layers upward from the physical layer.
+
+     A. The transport layer is the fourth layer.
+     B. The transport layer provides host-to-host, rather than process-to-process, logical communication.
+     C. TCP is connection-oriented; UDP is connectionless.
+     D. TCP implements flow and congestion control; UDP itself implements neither.
+
+     Answer:
+
+ 3) ⋆ A sender uses stop-and-wait over a loss-free link with transmission rate R = 800 kbps and one-way propa-
+     gation delay d = 3 ms. The receiver immediately ACKs each packet; the sender always has data and sends
+     its next packet as soon as the ACK arrives. Ignore ACK transmission time, processing delay and queueing
+     delay. Which packet length in bytes gives a sender utilization of 40%?
+
+     A. 240 bytes
+     B. 400 bytes
+     C. 480 bytes
+     D. 800 bytes
+
+     Answer:
+
+
+
+
+English paper / 26 October 2026                                                                      Page 2 of 20
+CS305 / QUESTIONS                                                                      RECALLED / ENGLISH
+
+
+3    Fill in the blanks                                                                               25 points
+
+
+ 1) State the two main parts of the definition of a protocol given in the lectures.
+
+
+
+
+ 2) Which application-layer protocols are used for (a) submitting a message from the sender’s user agent to the
+     sender’s mail service and (b) accessing messages at the recipient’s mail service? Include both traditional
+     email clients and webmail, as shown in the lectures.
+
+
+
+
+ 3) Name the usual transport for a small conventional DNS query and the transport for SMTP, in that order.
+
+
+
+
+ 4) Name the two CDN server-placement strategies taught in the lectures.
+
+
+
+
+ 5) Whose sending rate does congestion control reduce when the network is overloaded? For flow control, whose
+     transmission is limited, and whose receive buffer is protected?
+
+
+
+
+English paper / 26 October 2026                                                                   Page 3 of 20
+CS305 / QUESTIONS                                                                         RECALLED / ENGLISH
+
+
+3    Fill in the blanks (continued)
+
+ 6) Using the generic terms in the lecture’s encapsulation diagram, name the protocol data units at the application,
+     transport, network and link layers, in that order.
+
+
+
+
+ 7) In the lecture’s reliable-data-transfer protocols, which mechanisms (a) detect bit errors, (b) tell the sender
+     that a packet was received correctly, and (c) recover from a lost data packet or ACK in rdt3.0?
+
+
+
+
+ 8) Which HTTP-based adaptive streaming technique lets clients select among encoding rates as available band-
+     width changes?
+
+
+
+
+ 9) ⋆ Which four fields does TCP use to demultiplex an incoming segment to the socket for an established con-
+     nection?
+
+
+
+
+English paper / 26 October 2026                                                                        Page 4 of 20
+CS305 / QUESTIONS                                                                          RECALLED / ENGLISH
+
+
+4 Store-and-forward delay                                                                                 10 points
+
+ Completed units and processing model; the recalled 3 ms propagation delay is retained.
+
+A sends a 6 kB file to B in four equal 1500 B packets over three links. Each link has propagation delay 3 ms. The
+link rates are:
+
+
+                                   R1 = 500 kbps,    R2 = 1 Mbps,      R3 = 2 Mbps.
+
+                                  R1                      R2                          R3
+                  A                       Switch 1                   Switch 2                   B
+
+
+Use store-and-forward switches: each switch receives the entire packet, processes it, and then transmits it on the
+next link. Packets may be pipelined; ignore headers and other traffic. Different links can transmit simultaneously,
+and processing one packet can overlap transmission of an earlier packet. Measure from A’s first transmitted bit
+to B’s last received bit.
+
+ 1) Ignore processing delay. Find the file’s total delivery time.
+
+ 2) Set R2 = 250 kbps. Each of the two switches now processes every packet for 3 ms. Find the new total time.
+
+
+
+
+English paper / 26 October 2026                                                                      Page 5 of 20
+CS305 / QUESTIONS                                                                       RECALLED / ENGLISH
+
+
+5    Client-server and P2P distribution                                                               10 points
+
+ The file unit and upload/download directions are normalized using the lecture model.
+
+Distribute one F = 30 Gbit file to N = 1000 peers. The server upload rate is us = 30 Mbps. Each peer has
+download rate di = 2 Mbps and upload rate ui = 300 kbps.
+Use the ideal fluid model: all peers remain online and may redistribute data as soon as it arrives. The network
+core is not a bottleneck. Ignore overhead and propagation delays.
+
+ 1) Find the minimum distribution time for client-server distribution.
+
+ 2) Find the minimum distribution time for P2P distribution. Show all lower bounds before taking their maxi-
+     mum.
+
+
+
+
+English paper / 26 October 2026                                                                   Page 6 of 20
+CS305 / QUESTIONS                                                                       RECALLED / ENGLISH
+
+
+6    DNS and HTTP response time                                                                        8 points
+
+Host H requests http://www.abc.com/index.html. H asks its local resolver recursively; the resolver makes
+three sequential iterative queries to the root, .com TLD and abc.com authoritative DNS servers.
+All relevant caches are initially empty. Each external DNS query has RTT 10 ms. The RTT from H to the web
+server is also 10 ms. Use a new TCP connection and HTTP/1.1. Fetch one HTML object with no embedded
+objects. Ignore local-LAN, processing and transmission delays; do not include TLS or TCP closing.
+
+
+                                                                             Root DNS
+                                                                1
+
+                                                                2
+                        Host H           Local resolver                    .com TLD DNS
+
+                     HTTP                                   3
+                                                                      abc.com authoritative DNS
+                      Web server
+
+
+
+How much time elapses from the initial click until H receives the object? Show the DNS and HTTP components
+separately.
+
+
+
+
+English paper / 26 October 2026                                                                   Page 7 of 20
+CS305 / QUESTIONS                                                                              RECALLED / ENGLISH
+
+
+7 TCP Reno growth model⋆                                                                                          8 points
+
+ Historical-topic extension: TCP congestion control is in the course plan (W1 p.21), but the Reno algorithm is not devel-
+ oped in the supplied Week 1–7 slides. Use the complete model below.
+Use this simplified round-based model. The plot gives cwnd at the start of each round in units of MSS; each
+round lasts one RTT. Initially ssthresh=32. For cwnd below ssthresh, slow start doubles cwnd up to the threshold.
+At or above the threshold, congestion avoidance adds 1 MSS per round. Three duplicate ACKs halve cwnd and
+set ssthresh to that half. A timeout sets ssthresh to half the pre-loss window and resets cwnd to 1. Assume a full
+flight of data and ignore fast-recovery transients.
+
+                       45
+                       40
+                       35
+          cwnd (MSS)
+
+
+
+
+                       30
+                       25
+                       20
+                       15
+                       10
+                        5
+                        0
+                            0   2   4   6    8     10     12      14    16     18     20     22     24     26
+                                                               Round
+
+
+ 1) Identify the slow-start growth intervals (include their endpoint rounds).
+
+ 2) Identify the congestion-avoidance growth intervals.
+
+ 3) What loss signal occurs at the end of round 16?
+
+ 4) What is ssthresh during round 18?
+
+
+
+
+English paper / 26 October 2026                                                                            Page 8 of 20
+CS305 / QUESTIONS                                                                              RECALLED / ENGLISH
+
+
+8    Go-Back-N and Selective Repeat⋆                                                                          15 points
+
+A sends exactly packets 0–6 to B. Compare GBN and SR under the following complete conditions.
+
+ 1) Both protocols use sender window size N = 4; the SR receiver window also has size 4. Sequence numbers
+     have 4 bits. A sends packet 0 at t = 0.
+
+ 2) Every data transmission succeeds. Successful data and ACK transmissions each take one time unit. B
+     immediately ACKs each received packet.
+
+ 3) ACKs sent by B at t = 0, 3, 6, 9, . . . are lost; all other ACKs succeed. Loss depends on the ACK’s sending
+     time, not arrival time.
+
+ 4) A timer expires 5 units after its last start: a timer started at t = 2 expires at t = 7.
+
+ 5) At each integer time, A first handles timeouts, then arriving ACKs. If it retransmits at that time, it sends
+     no new data; otherwise it sends at most one new packet if the window allows. Simultaneous arrivals are
+     processed in sequence-number order.
+
+ 6) GBN starts one timer when its first outstanding packet is sent. An advancing ACK restarts the timer if
+     outstanding packets remain; otherwise it stops. On timeout, GBN retransmits all outstanding packets and
+     restarts the timer. SR starts or restarts a separate timer whenever a packet is sent or retransmitted.
+
+ 7) Here ACK k confirms packets through k cumulatively in GBN, but only packet k in SR. Duplicate SR data
+     must be re-ACKed without duplicate application delivery.
+
+Draw both timelines, labeling data, ACKs, losses and retransmissions. For each protocol, stop only when A has
+confirmation for all packets 0–6. Use the next page.
+
+
+
+
+English paper / 26 October 2026                                                                        Page 9 of 20
+CS305 / QUESTIONS                                                RECALLED / ENGLISH
+
+
+8    Timeline workspace
+
+
+
+                              GBN                           SR
+
+          A                            B                A                      B
+     Sender                         Receiver       Sender                   Receiver
+
+    t=0                                         t=0
+
+
+    t=1                                         t=1
+
+
+    t=2                                         t=2
+
+
+    t=3                                         t=3
+
+
+    t=4                                         t=4
+
+
+    t=5                                         t=5
+
+
+    t=6                                         t=6
+
+
+    t=7                                         t=7
+
+
+    t=8                                         t=8
+
+
+    t=9                                         t=9
+
+
+ t = 10                                        t = 10
+
+
+ t = 11                                        t = 11
+
+
+ t = 12                                        t = 12
+
+
+
+
+Completion times and explanation:
+
+
+
+
+English paper / 26 October 2026                                         Page 10 of 20
+CS305 / 题目册                                   期中回忆版 / 中文版
+
+
+                          CS305 计算机网络
+                          期中回忆卷完整练习版
+                             中文试卷
+
+姓名：                                     学号：
+ 本卷满分 100 分，与前面的完整英文卷逐题对应。⋆ 标记补全或改编内容。采用十进制单位，并按各题列明条
+ 件作答。
+
+1   判断题                                                  6分
+
+填写 T 或 F，可在下方留白简要改正错误说法。
+
+ 1) □ UDP 向应用提供时延保证。
+
+ 2) □ SMTP 是拉取式协议。
+
+ 3) □ 互联网是由多个网络互联构成的网络。
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                       第 11 页 / 共 20 页
+CS305 / 题目册                                      期中回忆版 / 中文版
+
+
+2   单项选择题                                                   18 分
+
+每题选择一个答案。
+
+ 1) ⋆ 以下哪一项属于分组交换本身会引入的开销？
+
+    A. 链路利用率总是很低。
+    B. 分组首部和逐包处理消耗资源。
+    C. 传播时延由分组长度决定。
+    D. 无法连接异构端系统。
+
+    答案：
+
+ 2) ⋆ 下列哪一项错误？五层模型从物理层向上计数。
+
+    A. 传输层是第 4 层。
+    B. 传输层提供主机到主机、而非进程到进程的逻辑通信。
+    C. TCP 面向连接，UDP 无连接。
+    D. TCP 实现流量控制和拥塞控制；UDP 本身都不实现。
+
+    答案：
+
+ 3) ⋆ 发送方在无丢包链路上使用停等协议，传输速率 R = 800 kbps，单程传播时延 d = 3 ms。接收方
+    收到每个分组后立即确认；发送方始终有数据，并在收到 ACK 后立即发送下一包。忽略 ACK 传输
+    时间、处理时延和排队时延。以下哪个分组长度（字节）使发送方利用率为 40%？
+
+    A. 240 字节
+    B. 400 字节
+    C. 480 字节
+    D. 800 字节
+
+    答案：
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                           第 12 页 / 共 20 页
+CS305 / 题目册                                 期中回忆版 / 中文版
+
+
+3   填空题                                               25 分
+
+
+ 1) 写出课件中协议定义的两个主要部分。
+
+
+
+
+ 2) 哪些应用层协议用于：(a) 发件用户代理向发件邮件服务提交邮件；(b) 收件用户代理访问收件邮件
+    服务中的邮件？请按课件同时考虑传统邮件客户端与网页邮件。
+
+
+
+
+ 3) 依次写出普通小型 DNS 查询通常使用的传输协议，以及 SMTP 使用的传输协议。
+
+
+
+
+ 4) 写出课件中的两种 CDN 服务器部署策略。
+
+
+
+
+ 5) 网络过载时，拥塞控制降低谁的发送速率？对于流量控制，谁的发送受到限制，保护的是谁的接收
+    缓冲区？
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                     第 13 页 / 共 20 页
+CS305 / 题目册                                    期中回忆版 / 中文版
+
+
+3   填空题（续）
+
+ 6) 使用课件封装图中的通用术语，依次写出应用层、传输层、网络层、链路层的协议数据单元名称。
+
+
+
+
+ 7) 在课件的可靠数据传输协议中，哪些机制用于：(a) 检测比特错误；(b) 告诉发送方分组已正确接收；
+    (c) 在 rdt3.0 中从数据包或 ACK 丢失中恢复？
+
+
+
+
+ 8) 哪种基于 HTTP 的自适应流媒体技术，允许客户端随可用带宽变化选择编码码率？
+
+
+
+
+ 9) ⋆ TCP 使用哪四个字段，将收到的报文段分解到已建立连接对应的 socket？
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                        第 14 页 / 共 20 页
+CS305 / 题目册                                                                 期中回忆版 / 中文版
+
+
+4   存储转发的端到端时延                                                                        10 分
+
+ 已补全单位及处理模型；保留回忆版每段 3 ms 的传播时延。
+A 将一个 6 kB 文件分成四个等长的 1500 B 分组，经三段链路发往 B。每条链路传播时延为 3 ms，链路
+速率为：
+
+
+                           R1 = 500 kbps,   R2 = 1 Mbps,    R3 = 2 Mbps.
+
+                          R1                    R2                     R3
+              A                   交换机 1                    交换机 2             B
+
+
+交换机采用存储转发：收齐整个分组后，先处理，再向下一条链路传输。允许分组流水传输，忽略首部
+与其他流量。不同链路可同时传输，处理一个分组可与传输更早的分组重叠。从 A 发出首比特计时，到
+B 收到最后比特结束。
+
+ 1) 忽略处理时延，求整个文件的到达时间。
+
+ 2) 将 R2 改为 250 kbps，两台交换机现在各需 3 ms 处理每个分组，求新的总时间。
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                                                     第 15 页 / 共 20 页
+CS305 / 题目册                                         期中回忆版 / 中文版
+
+
+5   客户端服务器与 P2P 分发                                             10 分
+
+ 按照课件模型明确文件单位及上传、下载方向。
+将一个 F = 30 Gbit 文件分发给 N = 1000 个对等节点。服务器上传速率 us = 30 Mbps；各节点下载速
+率 di = 2 Mbps，上传速率 ui = 300 kbps。
+采用理想流体模型：所有节点持续在线，数据到达即可转发；网络核心不构成瓶颈，忽略协议开销和传
+播时延。
+
+ 1) 求客户端服务器模式的最小分发时间。
+
+ 2) 求 P2P 模式的最小分发时间。先列出全部下界，再取最大值。
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                              第 16 页 / 共 20 页
+CS305 / 题目册                                                 期中回忆版 / 中文版
+
+
+6   DNS 与 HTTP 响应时间                                                        8分
+
+主机 H 请求 http://www.abc.com/index.html。H 向本地解析器递归查询；解析器依次向根、.com 顶
+级域和 abc.com 权威 DNS 进行三次迭代查询。
+相关缓存初始为空。每次外部 DNS 查询 RTT 均为 10 ms，H 到网页服务器的 RTT 也为 10 ms。新建 TCP
+连接，使用 HTTP/1.1，仅取一个无嵌入对象的 HTML 文件。忽略局域网、处理、发送时延，不计 TLS
+和 TCP 关闭过程。
+
+                                                   根服务器
+                                            1
+
+                                        2
+                    主机 H   本地解析器                .com 顶级域服务器
+
+                 HTTP               3
+                                                abc.com 权威服务器
+                  网页服务器
+
+
+
+从首次点击到 H 收到对象需要多久？分别写出 DNS 与 HTTP 部分。
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                                         第 17 页 / 共 20 页
+CS305 / 题目册                                                                      期中回忆版 / 中文版
+
+
+7 TCP Reno 增长模型（补充拓展）⋆                                                                      8分
+
+ 历史题拓展：课程计划 W1 第 21 页包含 TCP 拥塞控制，但现有第 1–7 周课件尚未展开 Reno 算法；按以下完
+ 整模型作答。
+
+          图中 cwnd 为每轮开始时的窗口，
+采用以下简化逐轮模型：                      每轮持续一个 RTT；
+                           单位 MSS，         初始 ssthresh=32。
+cwnd 小于 ssthresh 时采用慢启动，每轮倍增至阈值；达到或超过阈值后，拥塞避免每轮增加 1 MSS。三
+个重复 ACK 使窗口和阈值减为丢包前窗口的一半；超时将阈值设为丢包前窗口的一半、窗口重置为 1。
+假定发送窗口已用满，并忽略快速恢复瞬态。
+
+                    45
+                    40
+        拥塞窗口（MSS）
+
+
+
+
+                    35
+                    30
+                    25
+                    20
+                    15
+                    10
+                     5
+                     0
+                         0   2   4   6   8   10   12    14   16   18   20   22   24   26
+                                                       轮次
+
+
+                      。
+ 1) 列出慢启动增长区间（包含区间端点轮次）
+
+ 2) 列出拥塞避免增长区间。
+
+ 3) 第 16 轮末出现了哪种丢包信号？
+
+ 4) 第 18 轮的 ssthresh 是多少？
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                                                          第 18 页 / 共 20 页
+CS305 / 题目册                                               期中回忆版 / 中文版
+
+
+8   回退 N 步与选择重传（条件补全）⋆                                               15 分
+
+A 只向 B 发送分组 0–6。按以下完整条件比较 GBN 与 SR。
+
+ 1) 两种协议的发送窗口均为 N = 4；SR 接收窗口也为 4。序号为 4 位；A 在 t = 0 发送分组 0。
+
+ 2) 所有数据发送均成功；成功的数据和 ACK 单程各耗时 1 个单位。B 收到分组立即回复 ACK。
+
+ 3) B 在 t = 0, 3, 6, 9, . . . 发出的 ACK 丢失，其余 ACK 成功；按 ACK 的发送时刻判定丢失，不按到达
+    时刻。
+
+ 4) 定时器从最近一次启动起 5 个单位后到期；在 t = 2 启动则于 t = 7 到期。
+
+ 5) 每个整数时刻，A 先处理超时，再处理到达的 ACK；若本时刻重传，则不发新数据，否则窗口允许
+    时至多发一个新包。同时到达的事件按序号升序处理。
+
+ 6) GBN 在发送首个未确认包时启动一个定时器。推进窗口的 ACK 到达后，若仍有未确认包则重启，
+    否则停止；超时时重传全部未确认包并重启定时器。SR 每次发送或重传一个包时，启动或重启该
+    包独立的定时器。
+
+ 7) 此处 ACK k 在 GBN 中累积确认到 k，在 SR 中只确认 k。SR 收到重复数据时需再次确认，但不能
+    向应用层重复交付。
+
+画出两种协议的时序图，标明数据、ACK、丢失和重传。两种协议均须等到 A 确认分组 0–6 全部成功
+后才结束。请使用下一页。
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                                    第 19 页 / 共 20 页
+CS305 / 题目册                                             期中回忆版 / 中文版
+
+
+8    时序图答题区
+
+
+
+                          GBN                      SR
+          A                      B             A                  B
+     发送方                        接收方       发送方                   接收方
+
+    t=0                                t=0
+
+
+    t=1                                t=1
+
+
+    t=2                                t=2
+
+
+    t=3                                t=3
+
+
+    t=4                                t=4
+
+
+    t=5                                t=5
+
+
+    t=6                                t=6
+
+
+    t=7                                t=7
+
+
+    t=8                                t=8
+
+
+    t=9                                t=9
+
+
+t = 10                                t = 10
+
+
+t = 11                                t = 11
+
+
+t = 12                                t = 12
+
+
+
+
+完成时刻与说明：
+
+
+
+
+中文试卷 / 2026 年 10 月 26 日                                 第 20 页 / 共 20 页
+

@@ -1,0 +1,6 @@
+Server:  UnKnown
+Address:  198.18.0.2
+
+Name:    www.sina.com.cn
+Address:  198.18.0.135
+

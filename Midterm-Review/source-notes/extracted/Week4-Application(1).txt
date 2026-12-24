@@ -1,0 +1,1156 @@
+CS 305: Computer Networks
+                     Fall 2026
+            Lecture 4： Application Layer
+
+
+                      Ming Tang
+
+    Department of Computer Science and Engineering
+Southern University of Science and Technology (SUSTech)
+HTTP Outline
+ HTTP Overview
+  • HTTP runs over TCP
+  • HTTP is stateless
+  • Persistent and non-persistent connection
+ Request and response messages
+ Cookies
+ Web caching
+ Web caches: proxy （代理） server
+goal: satisfy client request without involving origin server
+
+Browser sends all HTTP            TCP connection                          TCP connection
+requests to cache
+                                                                  proxy
+ object in cache: cache                 HT
+                                               TP
+                                                                  server             u e st
+                                                     req                         req
+   returns object                    H
+                               client TTP
+                                                            ues
+                                                                  t       HT
+                                                                             T P
+                                                                                        o nse
+                                               res                                    p       origin
+                                                                                  res
+ else cache requests object                         pon
+                                                             se           HT
+                                                                             T P              server
+   from origin server, then                            u   es
+                                                              t
+                                                  eq
+   returns object to client              TT
+                                              P r
+                                                           p   on
+                                                                  s   e
+                                     H                es
+                                               T   Pr
+                                         HT
+
+                                client                                                      origin
+                                                                                            server
+More about Web caching
+ Cache (Proxy server) acts      Why Web caching?
+  as both client and server       reduce response time for
+   • server for original           client request (bottleneck
+     requesting client             bandwidth)
+   • client to origin server      reduce traffic on an
+ typically cache is installed     institution’s access link
+  by ISP (university,             Internet dense with caches:
+  company, residential ISP)        enables “poor” content
+                                   providers to effectively
+                                   deliver content (so too does
+                                   P2P file sharing)
+Caching example:
+Assumptions:
+ avg object size: 1M bits                                                   origin
+ avg request rate from browsers to origin                                 servers
+  servers:15 requests/sec                                public
+ avg data rate to all browsers: 15 Mbps                Internet
+ RTT from router A to any origin server: 2
+  sec  “Internet delay”                                            router A
+ access link rate: 15.4 Mbps            problem!            15.4 Mbps
+                                                             access link
+Consequences:               Traffic intensity
+ LAN utilization: 15Mbps/100Mbps=0.15 institutional
+                                              network
+ access link utilization =15/15.4= 0.974                          100 Mbps LAN
+ total delay = Internet delay + access delay +
+  LAN delay
+  = 2 sec + minutes + milliseconds
+Caching example: fatter access link
+assumptions:
+ avg object size: 1M bits                                                      origin
+ avg request rate from browsers to                                           servers
+  origin servers:15/sec                                      public
+ avg data rate to browsers: 15 Mbps                        Internet
+ RTT from router A to any origin
+  server: 2 sec                                                         router A
+ access link rate: 15.4 Mbps                                    15.4 Mbps
+                                                                             150 Mbps
+                                                                 access link
+consequences:
+   LAN utilization: 0.15                   institutional
+   access link utilization = 0.974 0.1       network
+                                                                       100 Mbps LAN
+   total delay = Internet delay + access
+    delay + LAN delay
+    = 2 sec + minutes + milliseconds
+                        milliseconds
+
+    Cost: increased access link speed (not cheap!)
+Caching example: install local cache
+assumptions:
+ avg object size: 1M bits                                                           origin
+ avg request rate from browsers to                                                servers
+  origin servers:15/sec                                          public
+ avg data rate to browsers: 15 Mbps                            Internet
+ RTT from router A to any origin
+  server: 2 sec                                                             router A
+ access link rate: 15.4 Mbps                                        15.4 Mbps
+                                                                     access link
+consequences:
+   LAN utilization: 0.15                       institutional
+                                                  network
+                             ?
+    access link utilization = 100%                                         100 Mbps LAN
+                    ?
+    total delay = Internet  delay + access
+    delay + LAN delay                                                         local web
+       How to compute link
+    = 2 sec + minutes + usecs                                                   cache
+           utilization, delay?
+                                             Hit rates: the fraction of requests
+    Cost: web cache (cheap!)                 that are satisfied by a cache.
+                                             Typically, 0.2—0.7.
+Caching example: install local cache
+Calculating access link utilization,
+  delay with cache:
+ suppose cache hit rate is 0.4                                                     origin
+                                                                                  servers
+   • 40% requests satisfied at cache,                           public
+     60% requests satisfied at origin                          Internet
+
+ access link utilization:                                                 router A
+   60% of requests use access link
+                                                                    15.4 Mbps
+ data rate to browsers over access link                            access link
+  = 0.6*15 Mbps = 9 Mbps
+                                               institutional
+   utilization = 9/15.4 = 0.58
+                                                 network
+                                                                          100Mbps LAN
+ Average delay
+   = 0.6 * (delay from origin servers) +0.4                                 local web
+    * (delay when satisfied at cache)                                          cache
+   = 0.6 (2.01) + 0.4 (~msecs) = ~ 1.2 secs    Typically, a traffic intensity less than 0.8
+   less than with 150 Mbps link (and           corresponds to a small delay, say, tens of
+    cheaper too!)                               milliseconds
+Conditional GET
+
+                                                          The copy of an object residing in the
+                  proxy
+      HT
+           TP                                est
+                                                          cache may be out-of-date:
+    H         req server              re q u
+clientTTP r         ues           T P        o n se
+                         t    H T          p origin
+              esp
+                 ons                P res
+                      t       HT
+                                  T              server   Conditional GET
+                 u es e
+           r eq        n se                               • GET method
+       T P         p o
+    HT        r es
+                                                          • If-Modified-Since
+         TP
+     HT
+ client                                       origin
+                                              server
+
+
+
+Goal: allows a cache to verify that its objects are up to date
+• don’t send object if cache has up-to-date cached version
+• no object transmission delay
+• lower link utilization
+ Conditional GET
+When a browser requests an    Proxy                               server
+object via proxy cache:       cache
+
+
+ Proxy cache: specify date of          HTTP request msg
+                                      If-modified-since: <date>       object
+  cached copy in HTTP request                                          not
+   If-modified-since: <date>             HTTP response
+                                                                     modified
+                                                                       after
+ Server: response contains no               HTTP/1.0
+                                                                     <date>
+  object if cached copy is up-to-        304 Not Modified
+  date:
+   HTTP/1.0 304 Not Modified
+                                        HTTP request msg
+                                      If-modified-since: <date>        object
+                                                                      modified
+                                          HTTP response                 after
+                                          HTTP/1.0 200 OK             <date>
+                                              <data>
+HTTP Summary
+ HTTP Overview
+  • HTTP runs over TCP
+  • HTTP is stateless
+  • Persistent and non-persistent connection
+ Request and response messages
+ Cookies
+ Web caching
+ HTTP/2
+ QUIC and HTTP/3
+HTTP/2
+
+Key goal: decreased delay in multi-object HTTP requests
+
+HTTP1.1: introduced multiple, pipelined GETs over single
+TCP connection
+ server responds in-order (FCFS: first-come-first-served
+  scheduling) to GET requests
+ with FCFS, small object may have to wait for transmission
+  (head-of-line (HOL) blocking) behind large object(s)
+ loss recovery (retransmitting lost TCP segments) stalls object
+  transmission
+HTTP/2
+
+Key goal: decreased delay in multi-object HTTP requests
+
+
+ HTTP/2: [RFC 7540, 2015] increased flexibility at server in
+ sending objects to client:
+  methods, status codes, most header fields unchanged from
+   HTTP 1.1
+  divide objects into frames, schedule frames to mitigate
+   HOL blocking
+  transmission order of requested objects based on client-
+   specified object priority (not necessarily FCFS)
+  push unrequested objects to client
+HTTP/2: mitigating HOL blocking
+
+HTTP 1.1: client requests 1 large object (e.g., video file) and 3
+smaller objects
+                                                         server
+
+                                 GET   GET   GET   GET            object data requested
+                                 O4    O3    O2
+                        client                     O1
+
+
+
+
+                                                                              O1
+
+                                                                               O2
+        O
+        1   O                                                                  O3
+            2   O
+                    O
+                                                                               O4
+                3
+                    4
+
+
+
+
+     objects delivered in order requested: O2, O3, O4 wait behind O1
+HTTP/2: mitigating HOL blocking
+
+HTTP/2: objects divided into frames, frame transmission
+interleaved
+                                                   server
+
+                          GET   GET   GET   GET              object data requested
+                          O4    O3    O2
+                 client                     O1
+                 O1
+       O2
+ O3
+            O4
+                                                                          O1
+
+                                                                          O2
+                                                                          O3
+                                                                          O4
+
+
+
+                      O2, O3, O4 delivered quickly, O1 slightly delayed
+HTTP Summary
+ HTTP Overview
+  • HTTP runs over TCP
+  • HTTP is stateless
+  • Persistent and non-persistent connection
+ Request and response messages
+ Cookies
+ Web caching
+ HTTP/2
+ QUIC and HTTP/3
+HTTP/2 to HTTP/3
+
+HTTP/2 over single TCP connection means:
+ recovery from packet loss still stalls all object
+  transmissions
+  • as in HTTP 1.1, browsers have incentive to open multiple
+    parallel TCP connections to reduce stalling, increase
+    overall throughput
+ no security over vanilla TCP connection
+ HTTP/3: adds security, per object error- and
+  congestion-control (more pipelining) over UDP
+ HTTP/3 run the Web over QUIC
+HTTP/2: HOL blocking Remain
+
+
+                                                 server
+
+                         GET   GET   GET   GET            object data requested
+                         O4    O3    O2
+                client                     O1
+                O1
+      O2
+ O3
+           O4
+                                                                      O1
+
+                                                                      O2
+                                                                      O3
+                                                                      O4
+QUIC: Quick UDP Internet Connections
+
+ application-layer protocol, on top of UDP
+   •   increase performance of HTTP
+   •   deployed on many Google servers, apps (Chrome, mobile YouTube app)
+
+
+
+
+                        HTTP/2          HTTP/2 (slimmed)
+       Application                                         HTTP/3
+                          TLS               QUIC
+
+        Transport         TCP                UDP
+
+         Network          IP                  IP
+
+                     HTTP/2 over TCP   HTTP/2 over QUIC over UDP
+QUIC: Key Feature
+
+
+• Built-in Encryption
+• Independent data streams - Address HOL Blocking
+   • Multiple streams to be sent simultaneously over a single
+     QUIC connection.
+   • These streams are independent: packet loss in one stream
+     doesn't affect others; to prioritize different types of data,
+     such as video, text, or control messages.
+
+• Quick connection and 0-RTT handshakes
+• Connection Migration
+QUIC: Quick UDP Internet Connections
+
+
+adopts approaches we’ll study in chapter for connection
+establishment, error control, congestion control
+  • error and congestion control: “Readers familiar with TCP’s
+    loss detection and congestion control will find algorithms here
+    that parallel well-known TCP ones.” [from QUIC specification]
+  • connection establishment: reliability, congestion control,
+    authentication, encryption, state established in one RTT
+QUIC: Connection establishment
+
+
+
+   TCP handshake
+                                       QUIC
+  (transport layer)
+                                   1RTT handshake
+                                                    data
+  TLS handshake
+    (security)
+                      data
+
+  TCP (reliability, congestion      QUIC: reliability, congestion
+  control state) + TLS              control, authentication, crypto
+  (authentication, crypto state)    state
+    2 serial handshakes              1 handshake
+  QUIC: 0-RTT Connection establishment
+
+
+
+
+                      TLS session ticket sent by
+                       server, cached at client
+                                                   data
+
+                           end of first QUIC
+                               connection
+Client uses last session   start of second QUIC
+ticket for encryption,
+authentication for new           connection
+connection                                         data
+    0 RTT handshake
+     delay
+HTTP/1，HTTP/2，HTTP/3
+
+
+
+
+https://www.youtube.com/watch?v=UMwQjFzTQXw
+HTTP Summary
+ HTTP Overview
+  • HTTP runs over TCP
+  • HTTP is stateless
+  • Persistent and non-persistent connection
+ Request and response messages
+ Cookies
+ Web caching
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+Electronic Mail Overview
+ Overview
+  • Main components
+  • Alice sends an email to Bob
+ SMTP
+ Mail Message Format
+ Mail Access Protocol
+  • POP3
+  • IMAP
+  • HTTP: Web-based Email
+Electronic mail                                                            outgoing
+                                                                      message queue
+                                                                        user mailbox
+                                      Server 1         user
+Three major components:                               agent
+ user agents
+ mail servers                                mail                             user
+                                             server              Server 3     agent
+ simple mail transfer protocol
+  (SMTP): use TCP                                       SMTP          mail        user
+                                                                     server      agent
+                                      SMTP
+                                  Server 2
+                                                         SMTP                   user
+                                                                                agent
+                                              mail
+                                             server
+                                                          user
+                                                         agent
+                                                user
+                                               agent
+Electronic mail: User Agent
+User Agent
+ a.k.a. “mail reader”
+ Allow users to read, reply to,
+  forward, save and compose
+  messages
+ e.g., Outlook, iPhone mail client
+ Electronic mail: mail servers                                       outgoing
+                                                                message queue
+                                                                   user mailbox
+Mail servers:                            Server 1    user
+                                                    agent
+ Always-on hosts
+ User mailbox contains outgoing,           mail                      user
+  incoming messages                        server         Server 3 agent
+ Message queue of outgoing (to be sent)
+  mail messages                                    SMTP mail              user
+ Simple Mail Transfer Protocol (SMTP)                         server    agent
+  between mail servers to send email     SMTP
+  messages                                  Server 2
+   • client process: sending mail server           SMTP                 user
+                                                                       agent
+   • server process: receiving mail server  mail
+                                           server
+   Both client and server sides of SMTP              user
+   run on mail server.                              agent
+                                                user
+                                               agent
+  Scenario: Alice sends message to Bob
+                  1) Alice uses user agent to              4) SMTP client sends Alice’s
+                     compose message “to”                     message over the TCP
+                     bob@hamburger.edu                        connection
+                  2) Alice’s user agent sends              5) Bob’s mail server places the
+                      message to her mail server;             message in Bob’s mailbox
+                      message placed in message            6) Bob invokes his user agent to
+                      queue                                   read message
+                  3) client side of SMTP opens TCP
+                      connection with Bob’s mail
+                      server
+
+
+
+         1 user                                         mail           user
+                               mail                                    agent
+          agent               server                   server
+                     2          3                                 6
+                                               4
+                                                                                  Bob
+ Alice                                                   5
+Email address:           Alice’s mail server       Bob’s mail server       Email address:
+alice@crepes.fr              crepes.fr             hamburger.edu           bob@hamburger.e
+                                                                           du
+Electronic Mail Overview
+ Overview
+  • Main components
+  • Alice sends an email to Bob
+ SMTP
+ Mail Message Format
+ Mail Access Protocol
+  • POP3
+  • IMAP
+  • HTTP: Web-based Email
+Electronic Mail: SMTP [RFC 2821]
+                                                                           “client”   “server”
+                                                                       SMTP server SMTP server
+
+
+ Uses TCP to reliably transfer email message                     initiate TCP
+  from client to server, port 25                                   connection
+    •   If fail, new attempt after a while (e.g., 30 minutes)
+                                                                TCP connection
+ Direct transfer: sending server to receiving
+                                                                      initiated
+  server
+    •   Direct connection, no intermediate mail server                                   220
+ Three phases of transfer                                              SMTP         HELO
+                                                                   handshaking
+   • handshaking (greeting): indicate email                                        250 Hello
+     address
+   • transfer of messages: persistent connection                         SMTP
+   • closure                                                          transfers
+
+                                                                        Closure   time
+  Electronic Mail: SMTP [RFC 2821]
+                                                           “client”   “server”
+                                                       SMTP server SMTP server
+
+
+ Two types of messages (like HTTP)               initiate TCP
+   • commands: text                                connection
+   • response: status code and phrase           TCP connection
+                                                      initiated
+ Entire messages (header & body) must be in                             220
+  ASCII                                                 SMTP         HELO
+                                                   handshaking
+   • Binary multimedia data  ASCII
+                                                                   250 Hello
+   • For HTTP, headers are encoded with ASCII
+                                                         SMTP
+                                                      transfers
+
+                                                        Closure   time
+      Sample SMTP interaction
+     The following are exactly the lines the client (C: crepes.fr) and server (S:
+     hamburger.edu) send after they establishing TCP connections.
+                                          commands
+              S: 220 hamburger.edu        response (status code + phrase)
+     SMTP     C: HELO crepes.fr
+handshaking
+              S: 250 Hello crepes.fr, pleased to meet you
+              C: MAIL FROM: <alice@crepes.fr>
+     SMTP     S: 250 alice@crepes.fr... Sender ok
+  transfers   C: RCPT TO: <bob@hamburger.edu>
+              S: 250 bob@hamburger.edu ... Recipient ok
+              C: DATA
+              S: 354 Enter mail, end with "." on a line by itself
+              C: Do you like ketchup?
+              C: How about pickles?
+              C: .
+              S: 250 Message accepted for delivery
+    Closure   C: QUIT                    Repeat to send multiple messages
+              S: 221 hamburger.edu closing connection
+SMTP： Closing Observations
+ SMTP uses persistent       Comparison with HTTP:
+  connections
+                              HTTP: pull
+ SMTP requires message
+  (header & body) to be in    SMTP: push
+  ASCII                       HTTP： ASCII in header
+ SMTP server uses            SMTP: ASCII in header and
+  CRLF.CRLF to determine       body
+  end of message
+                              HTTP: each object
+                               encapsulated in its own
+                               response message
+                              SMTP: multiple objects sent
+                               in one message
+  Alternative Choices?
+
+         1 user                                      mail            user
+                            mail                                    agent
+          agent            server                   server
+                  2          3                                 6
+                                            4
+                                                                             Bob
+ Alice                                                5
+Email address:        Alice’s mail server       Bob’s mail server       Email address:
+alice@crepes.fr           crepes.fr             hamburger.edu           bob@hamburger.e
+                                                                        du
+
+
+Can we have mail servers directly on user’s local PC?
+NO
+Can we let Alice send to Bob’s mail server directly?
+NO!
+Alternative Choices?
+
+                        Mail     SMTP     Mail
+                       server            server
+
+
+
+
+Why not having mail servers directly on user’s local PC?
+• Recall that a mail server manages mailboxes and runs the client and server
+  sides of SMTP.
+• If Bob’s mail server were to reside on his local PC, then Bob’s PC would
+  have to remain always on in order to receive new mail.
+Alternative Choices?
+
+             user     SMTP                      user
+            agent
+                                               agent
+
+
+                          receiver’s mail server
+
+
+Why not letting Alice send to Bob’s mail server directly?
+• Bob’s mail sever may fail; need to repeatedly send the message until
+  success.
+Electronic Mail Overview
+ Overview
+  • Main components
+  • Alice sends an email to Bob
+ SMTP
+ Mail Message Format
+ Mail Access Protocol
+  • POP3
+  • IMAP
+  • HTTP: Web-based Email
+Mail message format
+
+Mail message format (RFC 2822) defines syntax
+for e-mail message itself (like HTML)
+Header lines, e.g.,
+                                                     header
+   • To:                                                      blank
+                                                               line
+   • From:
+   • Subject:
+                                                     body
+
+   •   these lines are part of the message itself,
+       different from SMTP MAIL FROM:,
+       RCPT TO: commands!
+ Body: the “message” , ASCII characters only
+Electronic Mail Overview
+ Overview
+  • Main components
+  • Alice sends an email to Bob
+ SMTP
+ Mail Message Format
+ Mail Access Protocol
+  • POP3
+  • IMAP
+  • HTTP: Web-based Email
+Mail access protocols
+                                            mail access user
+
+                                                  ?
+   user    SMTP         SMTP                 protocol agent
+   agent
+
+
+
+                sender’s mail   receiver’s mail
+                    server           server
+
+
+SMTP: delivery to receiver’s server
+
+Mail access protocols: How does Bob obtain his message?
+
+SMTP?
+
+No! Because obtaining message is a pull operation.
+Mail access protocols
+                                                 mail access user
+
+                                                       ?
+   user    SMTP              SMTP                 protocol agent
+   agent
+           HTTP                                    (e.g., POP3,
+                                                          IMAP)
+
+                     sender’s mail   receiver’s mail   HTTP
+                         server           server
+
+
+
+Mail access protocol: retrieval from server
+ POP3: Post Office Protocol 3: authorization, download
+   • TCP, port 110
+ IMAP: Internet Mail Access Protocol: more features, including
+  maintain folders, keep user state
+ HTTP: gmail, Hotmail, Yahoo! Mail, etc.
+                                                mail access user
+POP3 protocol
+Authorization phase
+                                                   ?
+                                                 protocol agent
+                                                 (e.g., POP3,
+                                                        IMAP)
+                                                      HTTP
+ client commands:               receiver’s mail
+                                      serverS: +OK POP3 server ready
+   • user: declare username
+                                            C: user bob
+   • pass: password                         S: +OK
+ server responses                          C: pass hungry
+   • +OK                                    S: +OK user successfully logged on
+   • -ERR                                  C: list
+                                           S: 1 498            Download-and-
+Transaction phase                          S: 2 912            delete mode
+ client:                                  S: .
+   • list: list message numbers            C: retr 1
+                                           S: <message 1 contents>
+   • retr: retrieve message by             S: .
+      number                               C: dele 1
+   • dele: delete                          C: retr 2
+   • Quit                                  S: <message 1 contents>
+                                           S: .
+Update phase                               C: dele 2
+ After Quit, the mail server deletes      C: quit
+  the messages marked as deletion          S: +OK POP3 server signing off
+                                          Download-and-keep mode？
+POP3 (more) and IMAP
+More about POP3            IMAP
+ previous example uses     Maintain a folder hierarchy
+  POP3 “download and         in one place: at server
+  delete” mode              allows user to organize
+   • Bob cannot re-read e-   messages in folders
+     mail if he changes     keeps user state across
+     client                  sessions:
+ POP3 “download-and-         • names of folders and
+  keep”: reread the              mappings between
+  message from different         message IDs and folder
+  machines                       name
+ POP3 is stateless across  Obtain components of
+  sessions                   messages
+Web-based Email
+
+
+     user                                                     user
+                             SMTP
+    agent                                                     agent
+              HTTP                                     HTTP
+    browser                                                    browser
+                     sender’s mail   receiver’s mail
+                         server           server
+
+
+
+Web-based emails are provided by gmail, Hotmail, Yahoo! Mail, etc.
+ The user agent is an ordinary web browser
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+DNS: domain name system
+People: many identifiers:     Domain Name System (DNS):
+    • SSN, name, passport #    distributed database
+Internet hosts, routers:        implemented in hierarchy of
+    • hostname, e.g.,           many name servers
+      www.yahoo.com -          application-layer protocol: hosts
+      used by humans            and name servers communicate
+    • IP address (32 bit) -     to resolve names (address/name
+      used for addressing       translation)
+      datagrams
+Q: how to map between IP
+   address and name, and
+   vice versa ?
+DNS Overview
+ DNS Services
+ DNS Structure
+   • Hierarchical structure
+   • Iterated and recursive query
+ DNS protocol
+   • DNS Records
+   • Query and reply messages
+ Inserting records into DNS
+DNS Services
+ hostname to IP address translation
+ host aliasing
+   • canonical, alias hostnames
+   • www.ibm.com (alias) is really servereast.backup2.ibm.com
+     (canonical)
+   • From supplied alias hostname to canonical hostname
+ mail server aliasing
+ load distribution
+   • replicated Web servers: many IP addresses correspond to one name
+   • rotation distributes the traffic (rotate the ordering of IP addresses)
+                                                         10.10.10.10
+                                                       10.10.10.20
+                               www.ibm.com            10.10.10.30
+DNS Services
+1.   An application invokes the client side of DNS
+     • specifying the hostname that needs to be translated
+2.   DNS in the user’s host takes over, sending a query message into the network.
+     • DNS query and reply messages
+     • UDP datagrams to port 53.
+3.   After a delay, ranging from milliseconds to seconds, DNS in the user’s host
+     receives a DNS reply message that provides the desired mapping.
+4.   The mapping (hostname - IP) is then passed to the invoking application.
+
+
+
+Why UDP?
+• fast speed
+• smaller data packets
+DNS Services
+From the perspective of the invoking application in the user’s host, DNS is a
+black box providing a simple, straightforward translation service.
+DNS Overview
+ DNS Services
+ DNS Structure
+   • Hierarchical structure
+   • Iterated and recursive query
+ DNS protocol
+   • DNS Records
+   • Query and reply messages
+ Inserting records into DNS
+DNS Structure
+Centralized DNS：
+Clients simply direct all queries to the single DNS server, and the DNS
+server responds directly to the querying clients.
+
+Why not centralize DNS?
+   Single point of failure
+   Traffic volume
+   Distant centralized database
+   Maintenance: huge database, update frequently
+
+
+A: doesn‘t scale!
+Thinking about the DNS
+humongous distributed database:
+  ~ billion records, each simple
+
+handles many trillions of queries/day:
+  many more reads than writes
+  performance matters: almost every
+   Internet transaction interacts with DNS -
+   msecs count!
+
+organizationally, physically decentralized:
+   millions of different organizations
+    responsible for their records
+“bulletproof”: reliability, security
+DNS: a distributed, hierarchical database
+
+
+                              Root DNS Servers                                    Root
+                               …          …
+     .com DNS servers          .org DNS servers     .edu DNS servers          Top Level Domain
+           …                       … …                    …
+  yahoo.com     amazon.com        pbs.org         nyu.edu       umass.edu
+  DNS servers   DNS servers       DNS servers     DNS servers   DNS servers    Authoritative
+
+
+Client wants IP address for www.amazon.com; 1st approximation:
+  client queries root server to find .com DNS server
+  client queries .com DNS server to get amazon.com DNS server
+  client queries amazon.com DNS server to get IP address for
+   www.amazon.com
+DNS: root name servers
+
+
+ official, contact-of-last-resort
+  by name servers that can not
+  resolve name
+DNS: root name servers
+
+
+ official, contact-of-last-resort by          ICANN (Internet
+  name servers that can not                     Corporation for Assigned
+  resolve name                                  Names and Numbers)
+ incredibly important Internet                 manages root DNS domain
+  function                                     ICANN (Internet Corporation for
+ •   Internet couldn’t function without it!     Assigned Names and Numbers)
+ •   DNSSEC – provides security                 manages root DNS domain
+     (authentication, message integrity)
+
+
+
+                                                13 logical root name “servers”
+                                                worldwide; each “server,”
+                                                replicated many times
+Top-Level Domain, and authoritative servers
+
+
+Top-Level Domain (TLD) servers:
+  responsible for .com, .org, .net, .edu, .aero, .jobs, .museums, and all top-
+   level country domains, e.g.: .cn, .uk, .fr, .ca, .jp
+  Network Solutions: authoritative registry for .com, .net TLD
+  Educause: .edu TLD
+
+
+
+
+authoritative DNS servers:
+ organization’s own DNS server(s), providing authoritative hostname to
+  IP mappings for organization’s named hosts
+ can be maintained by organization or service provider
+Local DNS name servers
+
+
+ when host makes DNS query, it is sent to its local DNS
+  server
+   • Local DNS server returns reply, answering:
+      • from its local cache of recent name-to-address translation pairs
+        (possibly out of date!)
+      • forwarding request into DNS hierarchy for resolution
+   • each ISP has local DNS name server; to find yours:
+      • MacOS: % scutil --dns
+      • Windows: >ipconfig /all
+ local DNS server doesn’t strictly belong to hierarchy
+DNS name                                          root DNS server
+resolution example                                              Take note of .edu
+
+                                              2
+                                                  3
+ host at cis.poly.edu                                    TLD DNS server
+  wants IP address for                                4
+                                                                     Take note of
+  gaia.cs.umass.edu                                   5               umass.edu
+
+                             local DNS server
+Iterated query:                dns.poly.edu
+                                                      7     6
+ contacted server replies           1        8
+  with the name of another
+  server to contact                                   authoritative DNS server
+ “I don’t know this         requesting host
+                                                          dns.umass.edu
+  name, but ask this           cis.poly.edu
+  server”
+                                                          gaia.cs.umass.edu
+DNS name                                         root DNS server
+resolution example                                           Take note of .edu
+
+                                             2                   3
+Recursive query:                                 7
+                                                         6
+ puts burden of name                                                    TLD DNS
+                                                                         server
+  resolution on contacted
+                                                                         Take note of
+  name server               local DNS server                              umass.edu
+                              dns.poly.edu                   5       4
+ heavy load at upper
+  levels of hierarchy?              1        8
+
+                                                     authoritative DNS server
+                                                         dns.umass.edu
+                            requesting host
+                              cis.poly.edu
+
+
+                                                        gaia.cs.umass.edu
+ DNS: caching, updating records
+
+ Once (any) name server learns mapping, it caches mapping
+   • TLD servers typically cached in local name servers
+   • thus root DNS servers not often visited
+ Cached entries may be out-of-date
+   • cache entries timeout (disappear) after some time (e.g., two days)
+ Update/notify mechanisms proposed IETF standard
+   • RFC 2136
+DNS Overview
+ DNS Services
+ DNS Structure
+   • Hierarchical structure
+   • Iterated and recursive query
+ DNS protocol
+   • DNS Records
+   • Query and reply messages
+ Inserting records into DNS
+DNS records
+DNS: distributed database storing resource records (RR)
+            RR format: (name, value, type, ttl)
+
+type=A                          type=CNAME
+    name is hostname              name is alias name for some
+    value is IP address               “canonical” (the real) name
+type=NS                               www.ibm.com is really
+   • name is domain                   servereast.backup2.ibm.com
+     (e.g., foo.com)               value is canonical name
+   • value is hostname of
+     authoritative server for   type=MX
+     this domain                   value is canonical name of the
+     (e.g., dns.foo.com)               mailserver with name (alias name)
+DNS records
+If a DNS server is authoritative for a particular hostname
+• the DNS server will contain a Type A record for the hostname
+• (Even if the DNS server is not authoritative, it may contain a Type A
+    record in its cache.)
+
+If a server is not authoritative for a hostname
+• the server will contain a Type NS record for the domain that includes
+    the hostname
+• it will also contain a Type A record that provides the IP address of
+    the DNS server in the Value field of the NS record.
+
+Example: an .edu TLD server is not authoritative for gaia.cs.umass.edu
+   • (umass.edu, dns.umass.edu, NS) .
+   • (dns.umass.edu, 128.119.40.111, A)
+DNS protocol, messages
+Query and reply messages, both with same message format
+                                    2 bytes             2 bytes
+
+
+message header                   identification          flags
+
+ identification: 16 bit         # of questions     # of answer RRs     Header
+  number for query, reply to                                            section
+                               # of authority RRs # of additional RRs
+  query uses same number
+ flags:                        questions (variable # of questions)
+    query or reply
+    recursion desired             answers (variable # of RRs)
+    recursion available
+    reply is authoritative         authority (variable # of RRs)
+
+
+                                additional info (variable # of RRs)
+  DNS protocol, messages
+   Name & type fields         2 bytes             2 bytes
+ (e.g., Type A or Type
+                   MX)     identification          flags
+
+                           # questions        # answer RRs
+      RRs in response
+               to query   # authority RRs    # additional RRs
+    (a reply can return
+         multiple RRs)    questions (variable # of questions)
+
+
+    records of other         answers (variable # of RRs)
+authoritative servers
+                              authority (variable # of RRs)
+ additional “helpful”
+info that may be used
+                          additional info (variable # of RRs)
+ DNS protocol, messages
+                                     2 bytes             2 bytes
+ For example, a reply to an MX
+ query                            identification          flags
+
+                                  # questions        # answer RRs
+ Answer section: Type MX
+ • an RR providing the           # authority RRs    # additional RRs
+   canonical hostname of a
+                                 questions (variable # of questions)
+   mail server.
+
+                                    answers (variable # of RRs)
+ Additional section: Type A
+ • the IP address for the
+                                     authority (variable # of RRs)
+   canonical hostname of the
+   mail server.
+                                 additional info (variable # of RRs)
+
+ additional “helpful”
+info that may be used
+DNS Overview
+ DNS Services
+ DNS Structure
+   • Hierarchical structure
+   • Iterated and recursive query
+ DNS protocol
+   • DNS Records
+   • Query and reply messages
+ Inserting records into DNS server
+    Inserting records into DNS
+
+                          DNS query       TLD DNS server
+
+                     Type NS and Type A RRs         (networkutopia.com,
+                                                    dns1.networkutopia.com, NS)
+  local DNS server                                  (dns1.networkutopia.com,
+                             DNS query              212.212.212.1, A)
+
+
+                          Type A RR
+
+
+                                      authoritative DNS server
+   requesting host TCP connection     dns1.networkutopia.com
+                                           212.212.212.1
+Wants the IP address of
+www.networkutopia.com
+
+                                       www.networkutopia.com
+                                           212.212.71.4
+Getting your info into the DNS
+
+example: new startup “Network Utopia”
+ register name networkuptopia.com at DNS registrar (e.g.,
+  Network Solutions)
+   • provide names, IP addresses of authoritative name server (primary
+     and secondary)
+   • registrar inserts NS, A RRs into .com TLD server:
+    (networkutopia.com, dns1.networkutopia.com, NS)
+    (dns1.networkutopia.com, 212.212.212.1, A)
+
+ create authoritative server locally with IP address 212.212.212.1
+   • type A record for www.networkuptopia.com
+   • type MX record for networkutopia.com
+Attacking DNS
+Distributed denial-of-service   Redirect attacks
+（DDoS） attacks                   man-in-middle
+ bombard root servers with        • Intercept queries；fake
+   traffic                            reply
+   • not successful to date      DNS poisoning
+   • traffic filtering              Send fake replies to DNS
+   • local DNS servers cache          server
+     IPs of TLD servers,
+     allowing root server       Exploit DNS for DDoS
+     bypass
+                                 target IP
+ bombard TLD servers
+                                 Redirect an unsuspecting
+   • potentially more             Web user to attack Web site
+     dangerous
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+

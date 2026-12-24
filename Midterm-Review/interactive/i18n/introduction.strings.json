@@ -1,0 +1,1554 @@
+[
+  {
+    "text": "Introduction · CS305 Review",
+    "context": "html/head/title"
+  },
+  {
+    "text": "Skip to the lesson",
+    "context": "html/body/a"
+  },
+  {
+    "text": "Computer Networks · Midterm Review",
+    "context": "html/body/header/a"
+  },
+  {
+    "text": "Chapter navigation",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "Overview",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Introduction",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Application layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Transport layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "01. A network of networks",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "02. Switching and sharing",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "03. Delay, queues and throughput",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "04. Layers and encapsulation",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "05. Security overview",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Computer",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "Networks",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "CS305 · Midterm Review",
+    "context": "div/aside/a/small"
+  },
+  {
+    "text": "On this page",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "A course-aligned study guide.",
+    "context": "body/div/aside/p"
+  },
+  {
+    "text": "All chapters",
+    "context": "div/aside/p/a"
+  },
+  {
+    "text": "Computer Networks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Study guide / Introduction",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Understand the network.",
+    "context": "header/div/div/h1"
+  },
+  {
+    "text": "Follow every packet.",
+    "context": "div/div/h1/span"
+  },
+  {
+    "text": "From the Internet’s architecture to delay, throughput, switching and layers. The current midterm includes content through section 3.4.",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "Start the lesson →",
+    "context": "div/div/div/a"
+  },
+  {
+    "text": "is packet size in bits;",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "is link rate in bits per second.",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "guided topics",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Original lecture pages and questions",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Self-checks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Key terminology",
+    "context": "main/div/details/summary"
+  },
+  {
+    "text": "Internet Protocol (IP); Transmission Control Protocol (TCP); User Datagram Protocol (UDP); Hypertext Transfer Protocol (HTTP); Domain Name System (DNS); round-trip time (RTT); acknowledgment (ACK); Frequency Division Multiplexing (FDM); Time Division Multiplexing (TDM); peer-to-peer (P2P); Go-Back-N (GBN); Selective Repeat (SR); Simple Mail Transfer Protocol (SMTP); top-level domain (TLD); Content Delivery Network (CDN); Dynamic Adaptive Streaming over HTTP (DASH). QUIC is the protocol name; “Quick UDP Internet Connections” is its historical expansion.; Hypertext Markup Language (HTML); Internet Message Access Protocol (IMAP); Post Office Protocol version 3 (POP3); time to live (TTL); Digital Subscriber Line (DSL); Internet Service Provider (ISP); Internet Exchange Point (IXP); Open Systems Interconnection (OSI); negative acknowledgment (NAK); reliable data transfer (rdt); local area network (LAN); distributed denial of service (DDoS); Uniform Resource Locator (URL).",
+    "context": "main/div/details/p"
+  },
+  {
+    "text": "A network of networks",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "The Internet is a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "network of networks",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": ": end systems (hosts) run applications at the edge, while links and packet switches connect them through access networks and the core. The course presents both a structural view—hosts, links and switches—and a service view: infrastructure that applications use to exchange data.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 1 · Internet structure, original slide, physical PDF page 31",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 1 · Internet structure · PDF page 31. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 1 · Internet structure",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 31; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Open the original PDF at this page ↗",
+    "context": "div/details/p/a"
+  },
+  {
+    "text": "Week 1 · Internet structure original slide, physical PDF page 31",
+    "context": "img @alt"
+  },
+  {
+    "text": "Hosts reach one another through access networks and an interconnected network core",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Host A → access network → network core → access network → Host B",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "A",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "protocol",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "defines the format and order of messages exchanged by communicating entities and the actions taken when messages are sent, received or other events occur. A shared set of rules lets the two sides coordinate; simply connecting wires does not define the conversation.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · protocol definition",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 38; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · protocol definition original slide, physical PDF page 38",
+    "context": "img @alt"
+  },
+  {
+    "text": "The lecture also names Internet standards: a Request for Comments (RFC) is a document in the Internet standards and protocol-documentation series, and the Internet Engineering Task Force (IETF) develops Internet technical standards. For this overview, recognize the names and their role in interoperable protocols.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · protocols and Internet standards",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 33; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · protocols and Internet standards original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "Access networks and physical media",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "An access network connects a host to its first router. Cable, digital subscriber line (DSL), Ethernet and Wi-Fi provide different access arrangements. Ask whether capacity is shared: homes attached to the same cable segment share access capacity, while a dedicated connection does not share that access link in the same way. Local deployments and actual rates vary.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · access networks",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 45; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · access networks original slide, physical PDF page 45",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 1 · cable access, original slide, physical PDF page 49",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 1 · cable access · PDF page 49. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 1 · cable access",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 49; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · cable access original slide, physical PDF page 49",
+    "context": "img @alt"
+  },
+  {
+    "text": "Bits propagate through guided media such as twisted-pair copper, coaxial cable and optical fiber, or through unguided radio.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Link rate",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "measures how fast bits are put on a link;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "propagation speed",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "describes how fast a signal travels through its medium. Fiber is resistant to electromagnetic interference; radio conditions can vary with interference and obstacles.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · physical media",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 55; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · physical media original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "Internet structure and packet movement",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Hosts connect through Internet service providers (ISPs). Access, regional, transit and content-provider networks interconnect; an Internet exchange point (IXP) lets participating networks exchange traffic. A content provider may operate its own network and peer at multiple locations.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · interconnected networks, original slide, physical PDF page 17",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · interconnected networks · PDF page 17. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · interconnected networks",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 17; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · interconnected networks original slide, physical PDF page 17",
+    "context": "img @alt"
+  },
+  {
+    "text": "Routing",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "selects paths across a network.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Forwarding",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "is the local action of transferring a packet from an input to the appropriate output interface at a switch. A forwarding decision uses the router's forwarding table; choosing an entire path and handling one local hop are different questions.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · routing and forwarding",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 61; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · routing and forwarding original slide, physical PDF page 61",
+    "context": "img @alt"
+  },
+  {
+    "text": "Forwarding is a local router action; routing determines paths across the network.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Check your understanding",
+    "context": "section/div/form/h3"
+  },
+  {
+    "text": "Which statement describes forwarding?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "A router selects an outgoing interface for an arriving packet.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "A host changes the propagation speed of a fiber.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "A network protocol is a physical cable.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Check answer",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "Reset",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "Switching and sharing",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "In",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "packet switching",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": ", a message is broken into packets and link capacity is shared on demand. In the course's",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "store-and-forward",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "model, a switch must receive an entire packet before it begins sending that packet on the next link. A packet may wait in an output queue; a finite buffer can fill and drop it.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 1 · store-and-forward switching, original slide, physical PDF page 64",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 1 · store-and-forward switching · PDF page 64. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 1 · store-and-forward switching",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 64; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · store-and-forward switching original slide, physical PDF page 64",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 1 · packet queueing",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 65; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · packet queueing original slide, physical PDF page 65",
+    "context": "img @alt"
+  },
+  {
+    "text": "Circuit switching",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "reserves resources along a path for a connection. Reserving a portion makes capacity predictable for the circuit, but unused reserved capacity remains idle. Frequency Division Multiplexing (FDM) assigns frequency bands; Time Division Multiplexing (TDM) assigns repeating time slots.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 1 · circuit and packet switching",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 68; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 1 · circuit and packet switching original slide, physical PDF page 68",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · frequency and time division, original slide, physical PDF page 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · frequency and time division · PDF page 5. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · frequency and time division",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 5; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · frequency and time division original slide, physical PDF page 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "Separate slot rate from long-run share",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Additional example.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "link allocates one of four equal time slots to each of four circuits; ignore overhead. Each circuit has a long-run average share of",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". During its own slot the link sends at",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". A frequency bandwidth in hertz alone does not determine a bit rate without a specified coding or modulation scheme.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Compared with FDM, TDM can avoid frequency guard bands between circuits and suits digital multiplexing. Its slots may still require timing and framing overhead, so the actual efficiency depends on the implementation.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Assignment 1, Q2",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Tap the image to enlarge. The image reproduces the question; explanations on this page are study notes.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original assignment 1 question 2",
+    "context": "img @alt"
+  },
+  {
+    "text": "Packet switching can use capacity statistically: idle senders do not reserve a fixed share. Bursty demand can also lead to queues or loss. The probability example on the slide requires a model for user activity; treating users as independent is a supplementary assumption.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · sharing example",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 7; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · sharing example original slide, physical PDF page 7",
+    "context": "img @alt"
+  },
+  {
+    "text": "Worked lecture example: setup and reserved circuit rate",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Week 2 PDF page 6.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "A circuit uses one of 24 equal time slots on a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "TDM link. A file has",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", and end-to-end circuit setup takes",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The slide's model counts setup and transmission at the circuit's long-run rate:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Use the reserved circuit rate, rather than the full physical link rate. Any additional propagation or processing term must be specified before it can be added; the slide does not include one in this result.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · circuit switching delay example, original slide, physical PDF page 6",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · circuit switching delay example · PDF page 6. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · circuit switching delay example",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 6; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · circuit switching delay example original slide, physical PDF page 6",
+    "context": "img @alt"
+  },
+  {
+    "text": "Statistical sharing: what the probability means",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Lecture data, supplementary probability model.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "Week 2 PDF page 7 gives a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "link, users requiring",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "while active, and each user active 10% of the time. Circuit switching reserves enough capacity for",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "such users. With 35 independent users, each active with probability",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", let",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "be the simultaneous active-user count:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "The slide states “less than 0.0004.” The independent-user model instead gives approximately 0.0004243, which rounds to 0.0004 at four decimal places; the strict inequality differs. Independence is an explicit supplementary assumption here. The binomial calculation explains the lecture result; the exam notice does not establish an additional requirement to derive this probability model. This example explains why packet switching can accommodate many bursty users while accepting a small chance of overload; it does not promise zero delay or loss.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Store and forward: receive all bits, then send the packet on the next link",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Receive the whole packet → wait if the output is busy → transmit on the next link",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Store-and-forward waits for the complete packet; it does not require waiting for all other packets.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "A packet reaches a store-and-forward switch. When may the switch begin transmitting that packet on the next link?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "After it has received the complete packet, if the output is available.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "As soon as the first bit arrives.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Only after all packets in the entire message arrive.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Each circuit uses one quarter of the time: \\(12/4=3\\,\\mathrm{Mbit/s}\\) on average.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "For four equal TDM slots on a",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "link, what is each circuit’s long-run average share, ignoring overhead?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "continuously",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Delay, queues and throughput",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Four components contribute to nodal delay:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "processing",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "checks and selects an output;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "queueing",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "waits for that output;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "transmission",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "places all packet bits on the link;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "propagation",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "carries the signal across the link. Queueing depends on the traffic and service process.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "is packet size in bits,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "link rate in bits/s,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "distance and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "propagation speed in matching distance/s. The two ratios produce seconds. Convert bytes to bits and kilometres to metres before calculation.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · four sources of delay, original slide, physical PDF page 21",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · four sources of delay · PDF page 21. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · four sources of delay",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 21; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · four sources of delay original slide, physical PDF page 21",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · transmission versus propagation",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 22; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · transmission versus propagation original slide, physical PDF page 22",
+    "context": "img @alt"
+  },
+  {
+    "text": "Try the transmission calculation",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Enter the packet size and the rate; this calculates",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "only. Add propagation, queueing and processing separately when the question requires them.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Packet length (bits)",
+    "context": "section/div/div/label"
+  },
+  {
+    "text": "Link rate (Mbit/s)",
+    "context": "section/div/div/label"
+  },
+  {
+    "text": "Read a traceroute measurement",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Week 2 PDF pages 29–30 show traceroute measuring the interval from a source probe to a reply from a selected hop, with three probes per hop. This is a round-trip time (RTT), measured from the source to that hop and back, rather than the one-way delay of only the last link.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Supplementary interpretation.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "Successive hop measurements are separate observations: load, reply handling and return paths may vary, so a later hop can report a smaller RTT. Do not add all displayed hop RTTs to obtain the end-to-end RTT. An asterisk indicates no reply before the measurement deadline; the lecture notes that a probe may be lost or a router may not reply. It does not by itself prove that the router forwards no traffic.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · traceroute measurement",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 29; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · traceroute measurement original slide, physical PDF page 29",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · traceroute example, original slide, physical PDF page 30",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · traceroute example · PDF page 30. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · traceroute example",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 30; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · traceroute example original slide, physical PDF page 30",
+    "context": "img @alt"
+  },
+  {
+    "text": "Store-and-forward and pipelining",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "For one",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "-bit packet across",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "equal-rate links, assuming store-and-forward, no other delay and no contention, the packet takes",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". For",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "equal packets sent back-to-back under the same model, the first needs",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "transmission intervals; each subsequent packet adds one interval.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Three links and four packets, each",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "at",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ": one transmission interval is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The first packet finishes after",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; the remaining three finish one interval apart, so the last finishes after",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". This model excludes propagation, processing and queueing. Different link rates or packet sizes require a new timeline.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Worked question: all delay components",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Adapted from Written Assignment 1 Q4(i).",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "Three links each transmit a packet in",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; propagation delays are",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; two switches together add",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "processing. With store-and-forward and no queueing: transmission",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; propagation",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; processing",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; total",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The question supplies packet size, link rates, distances, propagation speed and switch processing delay; the individual 6, 20, 16 and 4 ms values are calculated from those parameters.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Assignment 1, Q4",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 4",
+    "context": "img @alt"
+  },
+  {
+    "text": "Count actual links and processing points",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Assignment 1 Q4(i), full calculation.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "The original parameters give",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", three links of",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", propagation speed",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", link lengths",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", and two switches each taking",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". With store-and-forward and no queueing:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 PDF page 28 uses the homogeneous nodal shorthand",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "under its uniform-delay convention and negligible queueing. For a question that specifies individual links and switches, sum the actual contributions as above. In Q4, three link transmissions and two switch-processing delays are counted.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · end-to-end delay convention",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 28; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · end-to-end delay convention original slide, physical PDF page 28",
+    "context": "img @alt"
+  },
+  {
+    "text": "Queues, loss and throughput",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "For",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "equal packets arriving simultaneously to an empty idle link with no other traffic, packet",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "waits",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Summing the waits gives average queueing delay",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". A packet's own transmission time is not part of its queueing wait. In Assignment 1 Q5(b), batches are spaced by exactly one full batch-service time; this is why the same average applies there.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Assignment 1, Q5",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "For an average arrival rate",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "packets/s, offered traffic intensity is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Bursts can cause queueing and finite-buffer drops even when this long-run average is below one. If offered load persistently exceeds service capacity, an infinite queue grows without bound. Intensity alone does not determine an exact waiting time.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · queueing and traffic intensity, original slide, physical PDF page 26",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · queueing and traffic intensity · PDF page 26. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · queueing and traffic intensity",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 26; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · queueing and traffic intensity original slide, physical PDF page 26",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · packet loss",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 27; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · packet loss original slide, physical PDF page 27",
+    "context": "img @alt"
+  },
+  {
+    "text": "Throughput",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "is the rate of successful delivery in bits/s. In a simple single-flow path with no competing traffic, sustainable throughput is limited by the smallest link rate. With shared links, use the available share given by the problem, rather than assuming every flow receives the full physical link rate.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Throughput with a shared bottleneck",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Week 2 PDF page 33 explicitly assumes ten connections fairly share a backbone of rate",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". If the server and client access limits are",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", respectively, the per-connection throughput in this model is:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "The equal share is an assumption of this example. A bottleneck can be a shared core link or either access link; use the minimum of the available rates. The same rule with one flow reduces to the slowest available link on the path.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · shared-link throughput, original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · shared-link throughput · PDF page 33. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · shared-link throughput",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 2 · shared-link throughput original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "A path has links of",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". With one flow, no other limitation and sufficient data, the bottleneck is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; sending an",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "file at that steady rate takes approximately",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "after the flow reaches steady state. Setup and propagation can add time for a finite transfer.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · bottleneck throughput, original slide, physical PDF page 32",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · bottleneck throughput · PDF page 32. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · bottleneck throughput",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 32; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · bottleneck throughput original slide, physical PDF page 32",
+    "context": "img @alt"
+  },
+  {
+    "text": "\\(12{,}000/2{,}000{,}000\\,\\mathrm{s}=0.006\\,\\mathrm{s}=6\\,\\mathrm{ms}\\).",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "-bit packet on a",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "link needs how much transmission time?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The waits are \\(0\\), \\(L/R\\), \\(2L/R\\) and \\(3L/R\\), whose mean is \\(1.5L/R\\).",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Four equal packets arrive together at an idle link. What is their average queueing delay?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Layers and encapsulation",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Layering divides a complex system into services. Each layer offers a service to the layer above, implements its own protocol with its peer, and uses the service below. An interface describes how adjacent layers interact; a protocol describes communication between peer entities.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Five Internet layers from application to physical",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Application → Transport → Network → Link → Physical",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Application",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "supports network applications;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "transport",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "provides process-to-process communication;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "network",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "moves datagrams between hosts;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "link",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "moves frames between adjacent network nodes;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "physical",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "carries bits on the medium. These introductory functions are examinable; the detailed network- and link-layer chapters lie beyond the stated cutoff.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · Internet protocol stack, original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · Internet protocol stack · PDF page 40. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · Internet protocol stack",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 40; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · Internet protocol stack original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 1, Q1",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 1",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 PDF page 39 explains the tradeoff: explicit layers provide a shared structure and make maintenance easier when implementations change while preserving a service interface. A layer can duplicate work done below it, and a function may need information hidden in another layer. These are reasons to understand the service boundary, as well as memorize the stack.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · layering benefits and drawbacks",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 39; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · layering benefits and drawbacks original slide, physical PDF page 39",
+    "context": "img @alt"
+  },
+  {
+    "text": "Encapsulation and decapsulation",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "The sender passes an application message down the stack. A transport header is added to form a segment; a network header creates a datagram; link-layer framing creates a frame. The destination processes the corresponding headers as the data moves upward. On a routed path the link frame is handled hop by hop; the network datagram is forwarded toward its destination.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 2 · encapsulation overview, original slide, physical PDF page 41",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · encapsulation overview · PDF page 41. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · encapsulation overview",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 41; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · encapsulation overview original slide, physical PDF page 41",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · headers through the stack",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 2 · headers through the stack original slide, physical PDF page 45",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · end-to-end encapsulation",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 46; printed slide Introduction 1-46. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · end-to-end encapsulation original slide, physical PDF page 46",
+    "context": "img @alt"
+  },
+  {
+    "text": "Message encapsulated in transport segment, network datagram, and link frame",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Message → [transport header | message] → [network header | segment] → [link header | datagram | link trailer]",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Additional illustration.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "A browser supplies an application message. The transport layer adds the information needed for its service; the network layer adds addressing information for host-to-host delivery; a link layer frames the data for the next hop. Do not confuse a process-level endpoint with an entire host or a single link.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "The Open Systems Interconnection (OSI) reference model uses seven layers and includes session and presentation layers. The course's five-layer Internet model groups these functions differently; both are conceptual models, and the numbering of one should not be silently substituted for the other.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · OSI reference model",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 47; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · OSI reference model original slide, physical PDF page 47",
+    "context": "img @alt"
+  },
+  {
+    "text": "The transport layer serves processes on hosts; the link layer connects adjacent nodes.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Which layer provides process-to-process communication?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Transport",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Physical",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Link",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The link layer works hop by hop; the application message is not inherently rewritten by each router.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "What typically changes at each hop on a routed path?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The link-layer frame for the next link.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The entire application message by definition.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The number of application layers.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Security overview",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Network security asks what an adversary can do and which property a defense protects. The introductory lecture covers several distinct threats:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "malware",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "runs unwanted code on a host; a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "denial-of-service",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "attack consumes resources so legitimate users cannot obtain service; packet",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "sniffing",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "observes traffic available to the attacker; and Internet Protocol (IP)",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "spoofing",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "forges a source address.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · malware",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 50; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · malware original slide, physical PDF page 50",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · denial-of-service attack, original slide, physical PDF page 51",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 2 · denial-of-service attack · PDF page 51. Open the image to enlarge.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 2 · denial-of-service attack",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 51; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · denial-of-service attack original slide, physical PDF page 51",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · packet sniffing",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 53; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · packet sniffing original slide, physical PDF page 53",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 2 · spoofed source address",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 54; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 2 · spoofed source address original slide, physical PDF page 54",
+    "context": "img @alt"
+  },
+  {
+    "text": "In the lecture’s simplified distinction, a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "virus",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "spreads through an object that the user receives and executes, while a",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "worm",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "can replicate without that user interaction.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Spyware",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "can record keystrokes or browsing and send information to a collection site; compromised hosts can become members of a botnet.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "A distributed denial-of-service (DDoS) attack can coordinate many compromised devices. A botnet is a collection of compromised devices controlled by an attacker. A claimed source address does not by itself establish the sender's identity.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Authentication",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "checks a claimed identity; encryption can protect confidentiality, and integrity mechanisms can detect unauthorized changes when correctly designed and applied. These properties solve different problems: hiding a message does not automatically prove who sent it.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 2 · defenses",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 2 · defenses original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "The same introductory defense slide includes access restrictions, such as a Virtual Private Network (VPN), and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "firewalls",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": ", which can filter traffic according to permitted senders, receivers and applications and help detect or react to denial of service. Learn which property each measure addresses; the detailed security chapter remains outside this review.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Additional check.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "If an attacker listens to unencrypted traffic, the threat illustrated is sniffing. If the attacker sends packets with a forged source address, it is spoofing. If many machines overwhelm a service, it is DDoS. The course overview introduces these ideas; do not assume that every implementation detail of later security chapters is part of the midterm.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Authentication concerns identity. Throughput and reservation are separate properties.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "What is the main purpose of authentication?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "To verify a claimed identity.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "To guarantee a particular link speed.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "To reserve every link on a path.",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "← Return to chapter overview",
+    "context": "main/div/div/a"
+  }
+]

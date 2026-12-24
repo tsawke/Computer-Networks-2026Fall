@@ -1,0 +1,430 @@
+CS 305 Lab Tutorial
+Lab 6 CDN & WebSocket
+
+Dept. Computer Science and Engineering
+Southern University of Science and Technology
+Part 1. CDN
+              CDN (Content Delivery
+              Network) is to cache content
+              on a node closer to the user
+              to improve the user
+              experience.
+
+              What are the scenarios of
+              CDN?
+              • Big flow website, such as:
+                online video, games, pictures,
+                audio, social, e-commerce,
+                download stations, etc.
+              • CDN is suitable for a certain
+                level of static resource access,
+                including html, js, css, apk,
+                mp3, flv, jpg, gif, mp4, flv and
+                all other static resources.
+Part 1. CDN
+
+
+
+
+         https://cloud.tencent.com/document/product/228/29
+         39
+Part 1. CDN
+Q: How long is the cache time of file on the CDN server ?
+
+A:
+     – The caching time of files refers to the cache time cycle of files
+       in browsers.
+
+     – The CDN cache server strictly adheres to the standard HTTP
+       protocol, and the cache time is controlled by the Cache-
+       Control and Expires response headers in the HTTP response
+       header
+
+     – Html file cache time viewing: Look at the Cache-Control in the
+       HTTP header, such as "Cache-Control max-age = 2592000
+       (seconds)" to indicate that the file will be cached for 30 days.
+       At this point, unless you use manual refresh, the newly opened
+       browser page will not go back to the source to retrieve the file
+       during the file cache cycle.
+Demo 1
+1. Find a web sit which may use CDN,
+find a static resource on it
+
+2. To get the URL of this static
+resource(such as a picture)
+
+3. Using command “curl” to get the
+content of this static resource
+
+4. Check if this is on the CDN node or
+not based on the command output
+The result of curl
+
+
+
+
+            A static resource which is cached on a CDN node
+Common CDN service
+providers(1)
+• Tencent
+  – X-Cache-Lookup:Hit From MemCache
+     represents the memory that hit the CDN node
+  – X-Cache-Lookup:Hit From Disktank
+     indicates the disk that hit the CDN node
+  – X-Cache-Lookup:Hit From Upstream
+     indicates that the CDN was not hit
+
+
+
+
+                                   https://www.jianshu.com/p/e6e3ff78ffdb
+Common CDN service
+providers(2)
+• Alibaba
+  – X-Cache:HIT TCP_MEM_HIT
+     represents hit cache
+  – X-Cache:MISS TCP_MISS
+     indicates a cache miss
+Common CDN service
+providers(3)
+• Seven Cattle
+Part 2. WebSocket
+• The WebSocket Protocol is designed to supersede
+  existing bidirectional communication technologies that
+  use HTTP as a transport layer to benefit from existing
+  infrastructure (proxies, filtering, authentication).
+• The WebSocket Protocol attempts to address the goals
+  of existing bidirectional HTTP technologies in the context
+  of the existing HTTP infrastructure.
+   – support HTTP proxies and intermediaries
+   – does not limit WebSocket to HTTP, and future
+     implementations could use a simpler handshake over a
+     dedicated port without reinventing the entire protocol.
+
+                                 https://www.rfc-editor.org/rfc/rfc6455.txt
+Main features of WebSocket
+• Application layer protocol
+• Established on TCP protocol
+• Use the port 80
+• Full duplex
+• ws-URL= "ws:" "//" host [ ":" port ] path [ "?" query ]
+   – ws://example.com/chat
+• wss-URL= "wss:" "//" host [ ":" port ] path [ "?"
+  query ]
+
+
+
+                              https://www.rfc-editor.org/rfc/rfc6455.txt
+HTTP polls for new messages
+• Historically, creating web applications that need
+  bidirectional communication between a client and a
+  server (e.g., instant messaging and gaming applications)
+  has required an abuse of HTTP to poll the server for
+  updates while sending upstream notifications as distinct
+  HTTP calls.
+         Any message?                         Any message?
+              No.
+                                                  30             Serve
+         Any message?        Serve
+Client                               Client    seconds
+             Not yet.          r                                   r
+                                                 later
+         Any message?
+          Yes! Here it is.                    Yes! Here it is.
+
+           Polling                               Long
+                                                Polling
+WebSocket protocol overview
+• Two parts
+   – Handshakes: Opening Handshake & Closing Handshake
+   – Data transfer
+• The WebSocket Protocol is an independent TCP-
+  based protocol. Its only relationship to HTTP is that its
+  handshake is interpreted by HTTP servers as an
+  Upgrade request.
+   – Uses port 80 for regular WebSocket connections
+   – Uses port 443 for WebSocket connections tunneled over
+     TLS
+   – Can not establish a connection with servers of pre-
+     existing protocols like SMTP and HTTP
+ Opening handshake
+            GET /chat HTTP/1.1
+            Host: server.example.com
+            Upgrade: websocket
+            Connection: Upgrade
+            Sec-WebSocket-Key:
+            dGhlIHNhbXBsZSBub25jZQ==
+            Origin: http://example.com
+            Sec-WebSocket-Protocol: chat, superchat
+            Sec-WebSocket-Version: 13
+   client
+                                                                     example.com
+
+
+                                                      HTTP/1.1 101 Switching Protocols
+“dGhlIHNhbXBsZSBub25jZQ==”                            Upgrade: websocket
+                                                      Connection: Upgrade
+Step1. concatenate “258EAFA5-E914-47DA-95CA-
+C5AB0DC85B11”                                         Sec-WebSocket-Accept:
+                                                      s3pPLMBiTxaQ9kYGzzhZRbK+x
+Step2. take the SHA-1 hash
+                                                      Oo=
+Step3. base64-encoded the hash value
+                                                      Sec-WebSocket-Protocol: chat
+  Data framing
+  Indicates that this is the final fragment in a
+  message.                Defines whether the "Payload data" is
+                          masked.
+
+
+
+
+MUST be 0
+unless an
+extension is
+negotiated that
+defines meanings
+for non-zero
+values.
+Data framing (continued)
+• Opcode (4 bits)
+   – %x0(0000) denotes a continuation frame
+   – %x1(0001) denotes a text frame
+   – %x2(0010) denotes a binary frame
+   – %x3-7(0011-0111) are reserved for further non-control
+     frames
+   – %x8(1000) denotes a connection close
+   – %x9(1001) denotes a ping
+   – %xA(1010) denotes a pong
+   – %xB-F(1011-1111) are reserved for further control frames
+Data framing (continued)
+• Payload len
+   – 7 bits: if 0~125 bytes
+   – 7 + 16 bit: if the 7 bits equals to 126
+   – 7 + 64 bits: if the 7 bits equals to 127
+   – payload length = the length of the "Extension data" + the
+     length of the "Application data"
+• Masking key
+   – 0 bits: if the MASK bit is set to 0
+   – 32 bits: if the MASK bit is set to 1
+   – The masking key is a 32-bit value chosen at random by the
+     client.
+Data framing examples
+•   A single-frame unmasked text message
+    – 0x81 0x05 0x48 0x65 0x6c 0x6c 0x6f (contains "Hello")
+•   A single-frame masked text message
+    – 0x81 0x85 0x37 0xfa 0x21 0x3d 0x7f 0x9f 0x4d 0x51 0x58 (contains
+      "Hello")
+•   A fragmented unmasked text message
+    – 0x01 0x03 0x48 0x65 0x6c (contains "Hel")
+    – 0x80 0x02 0x6c 0x6f (contains "lo")
+•   Unmasked Ping request and masked Ping response
+    – 0x89 0x05 0x48 0x65 0x6c 0x6c 0x6f (contains a body of "Hello",
+      but the contents of the body are arbitrary)
+    – 0x8a 0x85 0x37 0xfa 0x21 0x3d 0x7f 0x9f 0x4d 0x51 0x58 (contains
+      a body of "Hello", matching the body of the ping)
+•   256 bytes binary message in a single unmasked frame
+    – 0x82 0x7E 0x0100 [256 bytes of binary data]
+Closing the connection
+• An endpoint MUST send a Close control frame(opcode = 1000)
+• Connection Close Code
+   – 1000: a normal closure.
+   – 1001: an endpoint is "going away".
+   – 1002: a protocol error occurs.
+   – 1003: an endpoint has received a type of data it cannot accept.
+   – 1004, 1005, 1006, 1015: Reserved.
+   – 1007: an endpoint has received an inconsistent type of data.
+   – 1008: an endpoint has received a message violates its policy.
+   – 1009: an endpoint has received a message that is too big to
+     process.
+   – 1010: the client has expected the server to negotiate one or
+     more extensions but received no response about that.
+   – 1011: the server encountered an unexpected condition.
+Example 1: Mimic a WebSocket
+Server
+  import asyncio
+  import websockets
+
+  async def echo(websocket, path):
+      async for message in websocket:
+         message = "I got your message:
+  {}".format(message)
+         await websocket.send(message)
+
+  asyncio.get_event_loop().run_until_complete(
+     websockets.serve(echo, '127.0.0.1', 8766))
+  asyncio.get_event_loop().run_forever()
+Example 2: Mimic a WebSocket
+Client
+   import asyncio
+   import websockets
+
+   async def echo(uri):
+      async with websockets.connect(uri) as websocket:
+         while True:
+           message = input("Write down your message:")
+           await websocket.send(message)
+           print("<", message)
+           recv_text = await websocket.recv()
+           print("> {}".format(recv_text))
+
+   asyncio.get_event_loop().run_until_complete(
+      echo('ws://127.0.0.1:8766'))
+Process analysis
+          GET / HTTP/1.1
+          Host: 127.0.0.1:8766
+          Upgrade: websocket
+          Connection: Upgrade
+          ……
+
+                                                   HTTP/1.1 101 Switching Protocols
+Client 127.0.0.1:6724                              Upgrade: websocket
+                                                   Connection: Upgrade
+                                                   ……
+
+
+                                                                example.com 127.0.0.1:8766
+
+          Websocket text data: hello
+
+
+
+Client 127.0.0.1:6724                  Websocket text data: I got your message:
+                                       hello
+
+                                                                example.com 127.0.0.1:8766
+Example 3: Use curl
+> curl --include --no-buffer --header "Connection: Upgrade" --
+header "Upgrade: websocket" --header "Host: example.com:80" --
+header "Origin: http://example.com:80" --header "Sec-
+WebSocket-Key: GVsbG8sIHdvcmxkIQ==" --header "Sec-
+WebSocket-Version: 13" http://example.com:80/ -i -v
+Practice 6.1 Finding a CDN
+user
+• Use curl to get a resource from web which using CDN to
+  upgrade the accessing speed and balance the traffic load
+  (www.sina.com.cn is recommended)
+   – From what header field(s) can you tell that this web is using
+     CDN?
+   – Use nslookup/dig in your computer to find the IP address of
+     this web site.
+   – Use nslookup/dig in your computer to find the IP address of
+     the CDN server you are accessing.
+   – Ask your friend who is in another province to practice the
+     same thing(using nslookup/dig to find the IP address of the
+     web site which using CDN, find the IP address of this web
+     site.)
+Practice 6.2 Implement a
+simple だんま(danmaku)
+system
+• Use python to implement a simple だんま(danmaku)
+  system.
+   – Use a python file as a server and a html file as a client.
+   – The system should listen and accept WS messages.
+   – Receive danmakus from clients, and send them to all clients
+     and display them on their screens.
+   – You should have at least 3 clients, i.e., on at least 3
+     browser tabs, to show whether danmakus are correctly sent
+     and appear simultaneously on each client.
+   – Use Wireshark to capture and analyze the packets when
+     running the system, observe what would the server do after
+     receiving a message from one client.
+Practice 6.2 Implement a
+simple だんま(danmaku)
+system
+Tip: asyncio
+• Asyncio: Asynchronous I/O
+• Handle requests with a single-threaded concurrently.
+• Official documentation:
+  https://docs.python.org/3/library/asyncio.html
+   Reques     Reques
+      t          t
+   Reques     Reques
+      t          t
+              Reques                                 Handle
+   Reques
+                 t               Event Loop            r
+      t
+   Reques       ...
+      t
+              Queu
+              e
+Example 4: simple asyncio
+demo
+import asyncio
+import time
+
+async def main():
+   print(f"Started at {time.strftime('%X')}")
+
+   print('Hello')
+   print(f" end at {time.strftime('%X')}")
+   await asyncio.sleep(1)
+   print('world')
+   print(f" end at {time.strftime('%X')}")
+
+   print(f"Finished at {time.strftime('%X')}")
+
+asyncio.run(main())
+Example 5
+import asyncio
+import time
+
+async def saysth(delay, sth):
+   await asyncio.sleep(delay)
+   print(f"{sth}: delay {delay}s, end at {time.strftime('%X')}")
+
+async def main():
+   print(f"Started at {time.strftime('%X')}")
+   await saysth(1, 'hello')
+   await saysth(2, 'world')
+   await saysth(3, 'SUSTECH')
+   await saysth(1, 'CS305')
+   await saysth(1, ‘2024-10-18’)
+   print(f"Finished at {time.strftime('%X')}")
+
+asyncio.run(main())
+Example 6
+import asyncio
+import time
+async def saysth(delay, sth):
+   await asyncio.sleep(delay)
+  print(f"{sth}: delay {delay}s, end at {time.strftime('%X')}")
+
+async def main():
+   task1 = asyncio.create_task(saysth(1, 'hello'))
+   task2 = asyncio.create_task(saysth(2, 'world'))
+   task3 = asyncio.create_task(saysth(3, 'SUSTECH'))
+   task4 = asyncio.create_task(saysth(1, 'CS305'))
+   task5 = asyncio.create_task(saysth(1, '2024-10-18'))
+   print(f"Started at {time.strftime('%X')}")
+   await task1
+   await task2
+   await task3
+   await task4
+   await task5
+   print(f"Finished at {time.strftime('%X')}")
+asyncio.run(main())
+Example 7: asyncio Web Hello
+import asyncio
+                                                      if __name__ == '__main__':
+                                                          loop = asyncio.get_event_loop()
+async def dispatch(reader, writer):
+                                                          coro = asyncio.start_server(dispatch, '127.0.0.1’, 8080,
+  while True:                                         loop=loop)
+     data = await reader.readline()                       server = loop.run_until_complete(coro)
+     message = data.decode().split(' ')
+     print(data)                                       # Serve requests until Ctrl+C is pressed
+     if data == b'\r\n':                               print('Serving on
+         break                                     {}'.format(server.sockets[0].getsockname()))
+  writer.writelines([                                  try:
+     b'HTTP/1.0 200 OK\r\n',                              loop.run_forever()
+     b'Content-Type:text/html; charset=utf-8\r\n’,     except KeyboardInterrupt:
+     b'Connection: close\r\n',                            pass
+     b'\r\n',
+     b'<html><body>Hello World!<body></html>\r\n', # Close the server
+     b'\r\n'                                           server.close()
+  ])                                                   loop.run_until_complete(server.wait_closed())
+  await writer.drain()                                 loop.close()
+  writer.close()
+

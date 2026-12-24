@@ -1,0 +1,526 @@
+# Lecture source index / 讲义来源索引
+
+Checked 2026-10-29; updated 2026-10-30 for Week 6–7. Page numbers below are PDF physical pages counted from 1. Printed slide numbers are included only when visibly extractable; never assume they equal the PDF page. Some documents contain repeated slides and unnumbered pages. Titles come from text extraction and do not establish whether a lecture was delivered.
+
+The latest user-provided notice sets the midterm on Monday of Week 9 during course time, covering up to and including Section 3.4, principles of reliable data transfer. Week 7 PDF physical pp.5–49 are Section 3.4 material; p.50 is a roadmap and p.51 begins Section 3.5. The index below inventories all available pages for reference; Section 3.5–3.7 pages are outside this midterm cutoff. Printed labels are separate from physical pages.
+
+## Week1-Introduction.pdf (70 PDF pages)
+
+- PDF p.1: CS 305: Computer Networks
+- PDF p.2: Course Information
+- PDF p.3: Marking Scheme
+- PDF p.4: Assignments
+- PDF p.5: Rules about Plagiarism
+- PDF p.6: What are OK and NOT OK?
+- PDF p.7: Course Overview
+- PDF p.8: Before We Start
+- PDF p.9: What is this course about?
+- PDF p.10: What applications have you used?
+- PDF p.11: What network problems have you
+- PDF p.12: What network problems have you
+- PDF p.13: What network problems have you
+- PDF p.14: What is this course about?
+- PDF p.15: Textbook information
+- PDF p.16: How to use the textbook?
+- PDF p.17: Textbook information
+- PDF p.18: Tentative Schedule
+- PDF p.19: Course overview:
+- PDF p.20: Course overview:
+- PDF p.21: Course overview:
+- PDF p.22: Course overview:
+- PDF p.23: Course overview:
+- PDF p.24: Course overview:
+- PDF p.25: Lab
+- PDF p.26: Tips for attending lecture
+- PDF p.27: Tips for this course
+- PDF p.28: Chapter 1: introduction
+- PDF p.29: Chapter 1: introduction
+- PDF p.30: Chapter 1: roadmap
+- PDF p.31: The Internet: a “nuts and bolts” view
+- PDF p.32: The Internet: a “nuts and bolts” view
+- PDF p.33: The Internet: a “nuts and bolts” view
+- PDF p.34: Analogy: Network vs Online Purchase
+- PDF p.35: The Internet: a “service” view
+- PDF p.36: What’s a protocol?
+- PDF p.37: What’s a protocol?
+- PDF p.38: What’s a protocol?
+- PDF p.39: Internet protocol stack
+- PDF p.40: Chapter 1: roadmap
+- PDF p.41: A closer look at Internet structure
+- PDF p.42: A closer look at Internet structure
+- PDF p.43: A closer look at Internet structure
+- PDF p.44: Network edge
+- PDF p.45: Access networks
+- PDF p.46: Host: sends packets of data
+- PDF p.47: Access networks
+- PDF p.48: Access net: cable network
+- PDF p.49: Access net: cable network
+- PDF p.50: Access net: digital subscriber line (DSL)
+- PDF p.51: Access net: home network
+- PDF p.52: Wireless access networks
+- PDF p.53: Enterprise access networks
+- PDF p.54: Access networks: data center networks
+- PDF p.55: Physical media
+- PDF p.56: Physical media: coax, fiber
+- PDF p.57: Physical media: radio
+- PDF p.58: Chapter 1: roadmap
+- PDF p.59: The network core
+- PDF p.60: The network core
+- PDF p.61: Packet switching: forwarding and routing
+- PDF p.62: routing; extracted printed label 1-62
+- PDF p.63: forwarding; extracted printed label 1-63
+- PDF p.64: Packet-switching: store-and-forward
+- PDF p.65: Packet-switching: queueing
+- PDF p.66: Packet switching: delay and packet loss
+- PDF p.67: The network core
+- PDF p.68: Alternative core: circuit switching
+- PDF p.69: Circuit switching: FDM versus TDM
+- PDF p.70: Next Lecture
+
+## Week2-Introduction 3.pdf (57 PDF pages)
+
+- PDF p.1: CS 305: Computer Networks
+- PDF p.2: Chapter 1: roadmap
+- PDF p.3: The network core
+- PDF p.4: Alternative core: circuit switching
+- PDF p.5: Circuit switching: FDM versus TDM
+- PDF p.6: Circuit Switching: Delay
+- PDF p.7: Packet switching versus circuit switching
+- PDF p.8: Packet switching versus circuit switching
+- PDF p.9: Internet structure: network of networks
+- PDF p.10: Internet structure: network of networks
+- PDF p.11: Internet structure: network of networks
+- PDF p.12: Internet structure: network of networks
+- PDF p.13: Internet structure: network of networks
+- PDF p.14: Internet structure: network of networks
+- PDF p.15: Internet structure: network of networks
+- PDF p.16: Internet structure: network of networks
+- PDF p.17: Internet structure: network of networks
+- PDF p.18: Chapter 1: roadmap
+- PDF p.19: Performance Metric
+- PDF p.20: How do loss and delay occur?
+- PDF p.21: Four sources of packet delay
+- PDF p.22: Four sources of packet delay
+- PDF p.23: Caravan analogy
+- PDF p.24: Caravan analogy (more)
+- PDF p.25: Queueing delay (revisited)
+- PDF p.26: Queueing delay (revisited)
+- PDF p.27: Packet loss
+- PDF p.28: End-to-End Delay
+- PDF p.29: “Real” Internet delays and
+- PDF p.30: “Real” Internet delays, routes
+- PDF p.31: Throughput
+- PDF p.32: Throughput (more)
+- PDF p.33: Throughput: Internet scenario
+- PDF p.34: Chapter 1: roadmap
+- PDF p.35: Protocol “layers”
+- PDF p.36: Organization of air travel
+- PDF p.37: Layering of airline functionality
+- PDF p.38: Layering of functionality
+- PDF p.39: Why layering?
+- PDF p.40: Internet protocol stack
+- PDF p.41: Encapsulation（封装）
+- PDF p.42: Services, Layering and Encapsulation
+- PDF p.43: Services, Layering and Encapsulation
+- PDF p.44: Services, Layering and Encapsulation
+- PDF p.45: Services, Layering and Encapsulation
+- PDF p.46: Encapsulation: an end-end view; extracted printed label 1-46
+- PDF p.47: ISO/OSI reference model
+- PDF p.48: Chapter 1: roadmap
+- PDF p.49: Network security
+- PDF p.50: Bad guys: put malware (恶意软件) into hosts via
+- PDF p.51: Bad guys: attack server, network infrastructure
+- PDF p.52: Bad guys: attack server, network infrastructure
+- PDF p.53: Bad guys can sniff packets
+- PDF p.54: Bad guys can use fake addresses
+- PDF p.55: Lines of defense:
+- PDF p.56: Chapter 1: roadmap
+- PDF p.57: Chapter 1: summary
+
+## Week3-Application(1).pdf (74 PDF pages)
+
+- PDF p.1: CS 305: Computer Networks
+- PDF p.2: Five Layer Protocol; extracted printed label 2-2
+- PDF p.3: Encapsulation（封装）
+- PDF p.4: Services, Layering and Encapsulation
+- PDF p.5: Services, Layering and Encapsulation
+- PDF p.6: Services, Layering and Encapsulation
+- PDF p.7: Services, Layering and Encapsulation
+- PDF p.8: Encapsulation: an end-end view
+- PDF p.9: ISO/OSI reference model
+- PDF p.10: Chapter 1: roadmap
+- PDF p.11: Network security
+- PDF p.12: Bad guys: put malware (恶意软件) into hosts via
+- PDF p.13: Bad guys: attack server, network infrastructure
+- PDF p.14: Bad guys: attack server, network infrastructure
+- PDF p.15: Bad guys can sniff packets
+- PDF p.16: Bad guys can use fake addresses
+- PDF p.17: Lines of defense:
+- PDF p.18: Chapter 1: summary
+- PDF p.19: Chapter 2: outline
+- PDF p.20: Chapter 2: application layer; extracted printed label 2-20
+- PDF p.21: Some network apps; extracted printed label 2-21
+- PDF p.22: Creating a network app               application; extracted printed label 2-22
+- PDF p.23: Principles of network applications; extracted printed label 2-23
+- PDF p.24: Client-server architecture; extracted printed label 2-24
+- PDF p.25: P2P Architecture; extracted printed label 2-25
+- PDF p.26: Hybrid Architecture
+- PDF p.27: Principles of network applications; extracted printed label 2-27
+- PDF p.28: How exchange msg?; extracted printed label 2-28
+- PDF p.29: Interface between Process and Computer; extracted printed label 2-29
+- PDF p.30: Addressing Process: IP and Port number; extracted printed label 2-30
+- PDF p.31: Principles of network applications; extracted printed label 2-31
+- PDF p.32: How to choose transport service?; extracted printed label 2-32
+- PDF p.33: How to choose transport service?; extracted printed label 2-33
+- PDF p.34: Transport service requirements: common apps
+- PDF p.35: Internet transport protocols services; extracted printed label 2-35
+- PDF p.36: Internet applications, and transport protocols
+- PDF p.37: Securing TCP
+- PDF p.38: Principles of network applications; extracted printed label 2-38
+- PDF p.39: Application-Layer Protocols; extracted printed label 2-39
+- PDF p.40: An application-layer protocol defines:
+- PDF p.41: Chapter 2: outline; extracted printed label 2-41
+- PDF p.42: Web; extracted printed label 2-42
+- PDF p.43: Web; extracted printed label 2-43
+- PDF p.44: HTTP and Web; extracted printed label 2-44
+- PDF p.45: HTTP overview; extracted printed label 2-45
+- PDF p.46: HTTP overview (continued); extracted printed label 2-46
+- PDF p.47: HTTP overview (continued); extracted printed label 2-47
+- PDF p.48: Principles of network applications; extracted printed label 2-48
+- PDF p.49: HTTP connections; extracted printed label 2-49
+- PDF p.50: Non-persistent HTTP; extracted printed label 2-50
+- PDF p.51: Non-persistent HTTP (cont.); extracted printed label 2-51
+- PDF p.52: Non-persistent HTTP: response time; extracted printed label 2-52
+- PDF p.53: Persistent HTTP; extracted printed label 2-53
+- PDF p.54: Principles of network applications; extracted printed label 2-54
+- PDF p.55: HTTP request message                                       HTTP request; extracted printed label 2-55
+- PDF p.56: HTTP request message: general format; extracted printed label 2-56
+- PDF p.57: Other HTTP request messages
+- PDF p.58: Uploading form input; extracted printed label 2-58
+- PDF p.59: Uploading form input
+- PDF p.60: HTTP response message
+- PDF p.61: HTTP response message; extracted printed label 2-61
+- PDF p.62: HTTP response status codes; extracted printed label 2-62
+- PDF p.63: Principles of network applications; extracted printed label 2-63
+- PDF p.64: Maintaining user/server state: cookies
+- PDF p.65: User-server state: cookies; extracted printed label 2-65
+- PDF p.66: Cookies: keeping “state” (cont.); extracted printed label 2-66
+- PDF p.67: Cookies (continued)
+- PDF p.68: Cookies (continued); extracted printed label 2-68
+- PDF p.69: Example: displaying a NY Times web page
+- PDF p.70: Cookies: tracking a user’s browsing behavior
+- PDF p.71: Cookies: tracking a user’s browsing behavior
+- PDF p.72: Cookies: tracking a user’s browsing behavior (one day later)
+- PDF p.73: Cookies: tracking a user’s browsing behavior
+- PDF p.74: GDPR (EU General Data Protection Regulation) and cookies
+
+## Week4-Application(1).pdf (75 PDF pages)
+
+- PDF p.1: CS 305: Computer Networks
+- PDF p.2: HTTP Outline
+- PDF p.3: Web caches: proxy （代理） server
+- PDF p.4: More about Web caching
+- PDF p.5: Caching example:
+- PDF p.6: Caching example: fatter access link
+- PDF p.7: Caching example: install local cache
+- PDF p.8: Caching example: install local cache
+- PDF p.9: Conditional GET
+- PDF p.10: Conditional GET
+- PDF p.11: HTTP Summary
+- PDF p.12: HTTP/2
+- PDF p.13: HTTP/2
+- PDF p.14: HTTP/2: mitigating HOL blocking
+- PDF p.15: HTTP/2: mitigating HOL blocking
+- PDF p.16: HTTP Summary
+- PDF p.17: HTTP/2 to HTTP/3
+- PDF p.18: HTTP/2: HOL blocking Remain
+- PDF p.19: QUIC: Quick UDP Internet Connections
+- PDF p.20: QUIC: Key Feature
+- PDF p.21: QUIC: Quick UDP Internet Connections
+- PDF p.22: QUIC: Connection establishment
+- PDF p.23: QUIC: 0-RTT Connection establishment
+- PDF p.24: HTTP/1，HTTP/2，HTTP/3
+- PDF p.25: HTTP Summary
+- PDF p.26: Chapter 2: outline
+- PDF p.27: Electronic Mail Overview
+- PDF p.28: Electronic mail                                                            outgoing
+- PDF p.29: Electronic mail: User Agent
+- PDF p.30: Electronic mail: mail servers                                       outgoing
+- PDF p.31: Scenario: Alice sends message to Bob
+- PDF p.32: Electronic Mail Overview
+- PDF p.33: Electronic Mail: SMTP [RFC 2821]
+- PDF p.34: Electronic Mail: SMTP [RFC 2821]
+- PDF p.35: Sample SMTP interaction
+- PDF p.36: SMTP： Closing Observations
+- PDF p.37: Alternative Choices?
+- PDF p.38: Alternative Choices?
+- PDF p.39: Alternative Choices?
+- PDF p.40: Electronic Mail Overview
+- PDF p.41: Mail message format
+- PDF p.42: Electronic Mail Overview
+- PDF p.43: Mail access protocols
+- PDF p.44: Mail access protocols
+- PDF p.45: mail access user
+- PDF p.46: POP3 (more) and IMAP
+- PDF p.47: Web-based Email
+- PDF p.48: Chapter 2: outline
+- PDF p.49: DNS: domain name system
+- PDF p.50: DNS Overview
+- PDF p.51: DNS Services
+- PDF p.52: DNS Services
+- PDF p.53: DNS Services
+- PDF p.54: DNS Overview
+- PDF p.55: DNS Structure
+- PDF p.56: Thinking about the DNS
+- PDF p.57: DNS: a distributed, hierarchical database
+- PDF p.58: DNS: root name servers
+- PDF p.59: DNS: root name servers
+- PDF p.60: Top-Level Domain, and authoritative servers
+- PDF p.61: Local DNS name servers
+- PDF p.62: DNS name                                          root DNS server
+- PDF p.63: DNS name                                         root DNS server
+- PDF p.64: DNS: caching, updating records
+- PDF p.65: DNS Overview
+- PDF p.66: DNS records
+- PDF p.67: DNS records
+- PDF p.68: DNS protocol, messages
+- PDF p.69: DNS protocol, messages
+- PDF p.70: DNS protocol, messages
+- PDF p.71: DNS Overview
+- PDF p.72: Inserting records into DNS
+- PDF p.73: Getting your info into the DNS
+- PDF p.74: Attacking DNS
+- PDF p.75: Chapter 2: outline
+
+## Week5-Application.pdf (63 PDF pages)
+
+- PDF p.1: CS 305: Computer Networks
+- PDF p.2: Chapter 2: outline
+- PDF p.3: DNS: domain name system
+- PDF p.4: DNS Overview
+- PDF p.5: DNS Services
+- PDF p.6: DNS Services
+- PDF p.7: DNS Services
+- PDF p.8: DNS Overview
+- PDF p.9: DNS Structure
+- PDF p.10: Thinking about the DNS
+- PDF p.11: DNS: a distributed, hierarchical database
+- PDF p.12: DNS: root name servers
+- PDF p.13: DNS: root name servers
+- PDF p.14: Top-Level Domain, and authoritative servers
+- PDF p.15: Local DNS name servers
+- PDF p.16: DNS name                                          root DNS server
+- PDF p.17: DNS name                                         root DNS server
+- PDF p.18: DNS: caching, updating records
+- PDF p.19: DNS Overview
+- PDF p.20: DNS records
+- PDF p.21: DNS records
+- PDF p.22: DNS protocol, messages
+- PDF p.23: DNS protocol, messages
+- PDF p.24: Example: example.com A
+- PDF p.25: DNS protocol, messages
+- PDF p.26: DNS Overview
+- PDF p.27: Inserting records into DNS
+- PDF p.28: Getting your info into the DNS
+- PDF p.29: Attacking DNS
+- PDF p.30: Chapter 2: outline
+- PDF p.31: Pure P2P architecture
+- PDF p.32: DNS Overview
+- PDF p.33: File distribution: client-server vs P2P
+- PDF p.34: File distribution time: client-server
+- PDF p.35: File distribution time: P2P
+- PDF p.36: File distribution time: P2P
+- PDF p.37: Client-server vs. P2P: example
+- PDF p.38: DNS Overview
+- PDF p.39: P2P file distribution: BitTorrent
+- PDF p.40: P2P file distribution: BitTorrent
+- PDF p.41: BitTorrent: requesting, sending file chunks
+- PDF p.42: BitTorrent: tit-for-tat
+- PDF p.43: Chapter 2: outline
+- PDF p.44: Video Streaming and CDNs: context
+- PDF p.45: Multimedia: video
+- PDF p.46: Multimedia: video
+- PDF p.47: Multimedia: video
+- PDF p.48: Streaming stored video
+- PDF p.49: Streaming stored video
+- PDF p.50: Streaming stored video: challenges
+- PDF p.51: Streaming stored video: playout buffering
+- PDF p.52: Streaming multimedia: DASH
+- PDF p.53: Streaming multimedia: DASH
+- PDF p.54: Streaming multimedia: DASH
+- PDF p.55: Chapter 2: outline
+- PDF p.56: Content distribution networks
+- PDF p.57: Content distribution networks
+- PDF p.58: A CDN Company：Akamai
+- PDF p.59: Content Distribution Networks (CDNs)
+- PDF p.60: Content Distribution Networks (CDNs)
+- PDF p.61: CDN Operation
+- PDF p.62: CDN: Cluster Selection Strategy
+- PDF p.63: Chapter 2: outline
+
+## Week6-Transport.pdf (68 PDF physical pages)
+
+Index generated using OCR image pages; physical page is counted from the first PDF page. Printed page labels are not established by extraction and are shown as unverified for each page. An OCR title is a navigation aid, not a substitute for checking the source image.
+
+- PDF physical p.1: CS 305: Computer Networks; printed page label unverified.
+- PDF physical p.2: Chapter 2: outline; printed page label unverified.
+- PDF physical p.3: Content distribution networks; printed page label unverified.
+- PDF physical p.4: Content distribution networks; printed page label unverified.
+- PDF physical p.5: ACDN Company:; printed page label unverified.
+- PDF physical p.6: Content Distribution Networks (CDNs); printed page label unverified.
+- PDF physical p.7: Content Distribution Networks (CDNs); printed page label unverified.
+- PDF physical p.8: CDN Operation; printed page label unverified.
+- PDF physical p.9: CDN: Cluster Selection Strategy; printed page label unverified.
+- PDF physical p.10: Chapter 2: outline; printed page label unverified.
+- PDF physical p.11: Socket programming; printed page label unverified.
+- PDF physical p.12: Socket programming; printed page label unverified.
+- PDF physical p.13: Socket programming with UDP; printed page label unverified.
+- PDF physical p.14: Client/server socket interaction: UDP; printed page label unverified.
+- PDF physical p.15: Example app: UDP server; printed page label unverified.
+- PDF physical p.16: Example app: UDP client; printed page label unverified.
+- PDF physical p.17: Socket programming with TCP; printed page label unverified.
+- PDF physical p.18: Socket programming; printed page label unverified.
+- PDF physical p.19: Client/server socket interaction:; printed page label unverified.
+- PDF physical p.20: Example app: TCP server; printed page label unverified.
+- PDF physical p.21: Example app: TCP client; printed page label unverified.
+- PDF physical p.22: Chapter 2: summary; printed page label unverified.
+- PDF physical p.23: Chapter 2: summary; printed page label unverified.
+- PDF physical p.24: Chapter 3: Transport Layer; printed page label unverified.
+- PDF physical p.25: Chapter 3 outline; printed page label unverified.
+- PDF physical p.26: Transport services and protocols; printed page label unverified.
+- PDF physical p.27: Transport vs. network layer; printed page label unverified.
+- PDF physical p.28: Transport vs. network layer; printed page label unverified.
+- PDF physical p.29: Transport Layer Actions; printed page label unverified.
+- PDF physical p.30: Transport Layer Actions; printed page label unverified.
+- PDF physical p.31: Transport vs. network layer; printed page label unverified.
+- PDF physical p.32: Internet transport-layer protocols; printed page label unverified.
+- PDF physical p.33: Chapter 3 outline; printed page label unverified.
+- PDF physical p.34: Multiplexing/demultiplexing; printed page label unverified.
+- PDF physical p.35: Diagram or title not reliably recognized; inspect source page; printed page label unverified.
+- PDF physical p.36: Diagram or title not reliably recognized; inspect source page; printed page label unverified.
+- PDF physical p.37: Multiplexing; printed page label unverified.
+- PDF physical p.38: de-multiplexing; printed page label unverified.
+- PDF physical p.39: Diagram or title not reliably recognized; inspect source page; printed page label unverified.
+- PDF physical p.40: NORTH; printed page label unverified.
+- PDF physical p.41: Multiplexing/demultiplexing; printed page label unverified.
+- PDF physical p.42: Multiplexing/demultiplexing; printed page label unverified.
+- PDF physical p.43: Multiplexing/demultiplexing; printed page label unverified.
+- PDF physical p.44: How demultiplexing works; printed page label unverified.
+- PDF physical p.45: Overview; printed page label unverified.
+- PDF physical p.46: UDP: Connectionless demux; printed page label unverified.
+- PDF physical p.47: Connectionless demux: example; printed page label unverified.
+- PDF physical p.48: Overview; printed page label unverified.
+- PDF physical p.49: TCP: Connection-oriented demux; printed page label unverified.
+- PDF physical p.50: Connection-oriented demux; printed page label unverified.
+- PDF physical p.51: Connection-oriented demux: example; printed page label unverified.
+- PDF physical p.52: Connection-oriented demux: example; printed page label unverified.
+- PDF physical p.53: Summary; printed page label unverified.
+- PDF physical p.54: Chapter 3 outline; printed page label unverified.
+- PDF physical p.55: UDP: User Datagram Protocol; printed page label unverified.
+- PDF physical p.56: UDP: User Datagram Protocol; printed page label unverified.
+- PDF physical p.57: UDP: User Datagram Protocol [RFC 768]; printed page label unverified.
+- PDF physical p.58: UDP: Transport Layer Actions; printed page label unverified.
+- PDF physical p.59: UDP: Transport Layer Actions; printed label 3-59, visually verified.
+- PDF physical p.60: UDP: Transport Layer Actions; printed page label unverified.
+- PDF physical p.61: UDP: segment header; printed page label unverified.
+- PDF physical p.62: UDP checksum; printed page label unverified.
+- PDF physical p.63: UDP checksum; printed page label unverified.
+- PDF physical p.64: Internet checksum: example; printed page label unverified.
+- PDF physical p.65: Internet checksum: example; printed page label unverified.
+- PDF physical p.66: Internet checksum: example; printed page label unverified.
+- PDF physical p.67: Internet checksum: example; printed page label unverified.
+- PDF physical p.68: Summary: UDP; printed page label unverified.
+
+## Week7-Transport(1).pdf (88 PDF physical pages)
+
+Index generated using PDF text extraction; physical page is counted from the first PDF page. Printed page labels are not established by extraction and are shown as unverified for each page. An OCR title is a navigation aid, not a substitute for checking the source image.
+
+- PDF physical p.1: CS 305: Computer Networks; printed page label unverified.
+- PDF physical p.2: Chapter 3 outline; printed page label unverified.
+- PDF physical p.3: UDP Transfer; printed page label unverified.
+- PDF physical p.4: TCP Transfer; printed page label unverified.
+- PDF physical p.5: Principles of reliable data transfer; printed page label unverified.
+- PDF physical p.6: Principles of reliable data transfer; printed page label unverified.
+- PDF physical p.7: Principles of reliable data transfer; printed page label unverified.
+- PDF physical p.8: Principles of reliable data transfer; printed page label unverified.
+- PDF physical p.9: Reliable data transfer protocol (rdt): interfaces; printed page label unverified.
+- PDF physical p.10: Reliable data transfer: getting started; printed page label unverified.
+- PDF physical p.11: Overview; printed page label unverified.
+- PDF physical p.12: rdt1.0: reliable transfer over a reliable channel; printed page label unverified.
+- PDF physical p.13: rdt2.0: channel with bit errors; printed page label unverified.
+- PDF physical p.14: rdt2.0: channel with bit errors; printed page label unverified.
+- PDF physical p.15: rdt2.0: channel with bit errors; printed page label unverified.
+- PDF physical p.16: rdt2.0: FSM specification; printed page label unverified.
+- PDF physical p.17: rdt2.0: FSM specification; printed page label unverified.
+- PDF physical p.18: rdt2.0: operation with no errors; printed page label unverified.
+- PDF physical p.19: rdt2.0: error scenario; printed page label unverified.
+- PDF physical p.20: rdt2.0 has a fatal flaw!; printed page label unverified.
+- PDF physical p.21: rdt2.0 has a fatal flaw!; printed page label unverified.
+- PDF physical p.22: rdt2.1: sender, handles garbled ACK/NAKs; printed page label unverified.
+- PDF physical p.23: rdt2.1: receiver, handles garbled ACK/NAKs; printed page label unverified.
+- PDF physical p.24: rdt2.1: discussion; printed page label unverified.
+- PDF physical p.25: rdt2.2: a NAK-free protocol; printed page label unverified.
+- PDF physical p.26: rdt2.2: sender, receiver fragments; printed page label unverified.
+- PDF physical p.27: rdt3.0: channels with errors and loss; printed page label unverified.
+- PDF physical p.28: rdt3.0 sender; printed page label unverified.
+- PDF physical p.29: rdt3.0 sender; printed page label unverified.
+- PDF physical p.30: rdt3.0 in action; printed page label unverified.
+- PDF physical p.31: rdt3.0 in action; printed page label unverified.
+- PDF physical p.32: Summary; printed page label unverified.
+- PDF physical p.33: Performance of rdt3.0; printed page label unverified.
+- PDF physical p.34: Performance of rdt3.0; printed page label unverified.
+- PDF physical p.35: Pipelined protocols; printed page label unverified.
+- PDF physical p.36: Pipelining: increased utilization; printed page label unverified.
+- PDF physical p.37: Pipelined Protocols; printed page label unverified.
+- PDF physical p.38: Go-Back-N: Sender; printed page label unverified.
+- PDF physical p.39: Go-Back-N: Receiver and Timeout; printed page label unverified.
+- PDF physical p.40: GBN: sender extended FSM; printed page label unverified.
+- PDF physical p.41: GBN: receiver extended FSM; printed page label unverified.
+- PDF physical p.42: Go-Back-N Recall; printed page label unverified.
+- PDF physical p.43: Pipelined Protocols; printed page label unverified.
+- PDF physical p.44: Selective repeat; printed page label unverified.
+- PDF physical p.45: Selective repeat: sender, receiver windows; printed page label unverified.
+- PDF physical p.46: Selective repeat; printed page label unverified.
+- PDF physical p.47: Selective repeat; printed page label unverified.
+- PDF physical p.48: Selective repeat:; printed page label unverified.
+- PDF physical p.49: GBN and SR comparison; printed page label unverified.
+- PDF physical p.50: Chapter 3 outline; printed page label unverified.
+- PDF physical p.51: TCP: Overview RFCs: 793,1122,1323, 2018, 2581; printed page label unverified.
+- PDF physical p.52: TCP: Overview RFCs: 793,1122,1323, 2018, 2581; printed page label unverified.
+- PDF physical p.53: TCP Reliable Data Transfer; printed page label unverified.
+- PDF physical p.54: TCP segment structure; printed page label unverified.
+- PDF physical p.55: TCP seq. numbers, ACKs; printed page label unverified.
+- PDF physical p.56: TCP Example; printed page label unverified.
+- PDF physical p.57: Telnet Case Study; printed page label unverified.
+- PDF physical p.58: TCP Reliable Data Transfer; printed page label unverified.
+- PDF physical p.59: TCP round trip time, timeout; printed page label unverified.
+- PDF physical p.60: TCP round trip time, timeout; printed page label unverified.
+- PDF physical p.61: TCP round trip time, timeout; printed page label unverified.
+- PDF physical p.62: TCP round trip time, timeout; printed page label unverified.
+- PDF physical p.63: TCP Reliable Data Transfer; printed page label unverified.
+- PDF physical p.64: TCP reliable data transfer; printed page label unverified.
+- PDF physical p.65: TCP sender events:; printed page label unverified.
+- PDF physical p.66: TCP sender events:; printed page label unverified.
+- PDF physical p.67: TCP: retransmission scenarios; printed page label unverified.
+- PDF physical p.68: TCP: retransmission scenarios; printed page label unverified.
+- PDF physical p.69: TCP receiver [RFC 1122, RFC 2581]; printed page label unverified.
+- PDF physical p.70: Double Timeout Interval; printed page label unverified.
+- PDF physical p.71: TCP fast retransmit; printed page label unverified.
+- PDF physical p.72: TCP fast retransmit; printed page label unverified.
+- PDF physical p.73: TCP fast retransmit; printed page label unverified.
+- PDF physical p.74: TCP Reliable Data Transfer; printed page label unverified.
+- PDF physical p.75: TCP: Overview; printed page label unverified.
+- PDF physical p.76: TCP flow control; printed page label unverified.
+- PDF physical p.77: TCP flow control; printed page label unverified.
+- PDF physical p.78: TCP flow control; printed page label unverified.
+- PDF physical p.79: TCP Reliable Data Transfer; printed page label unverified.
+- PDF physical p.80: Connection Management; printed page label unverified.
+- PDF physical p.81: Agreeing to establish a connection; printed page label unverified.
+- PDF physical p.82: TCP segment structure; printed page label unverified.
+- PDF physical p.83: TCP 3-way handshake; printed page label unverified.
+- PDF physical p.84: TCP: closing a connection; printed page label unverified.
+- PDF physical p.85: TCP: closing a connection; printed page label unverified.
+- PDF physical p.86: TCP States; printed page label unverified.
+- PDF physical p.87: Reset Segment; printed page label unverified.
+- PDF physical p.88: Chapter 3 outline; printed page label unverified.
+

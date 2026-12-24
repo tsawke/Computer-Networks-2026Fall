@@ -1,0 +1,1150 @@
+CS 305: Computer Networks
+                     Fall 2026
+                Lecture 2：Introduction
+
+
+                      Ming Tang
+
+    Department of Computer Science and Engineering
+Southern University of Science and Technology (SUSTech)
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+ The network core
+Network Core: The mesh of packet switches
+and links that interconnects the Internet’s end
+systems.
+
+How to exchange messages?
+ Packet switching: not reserve (预留) resources
+ Circuit switching (e.g., telephone): reserve
+
+
+Packet switching: hosts break long messages
+into packets
+• Each packet travels through communication
+links and packet switches
+• Forward packets from one router to the next,
+across links on path from source to destination
+• Each packet transmitted at full link capacity
+Alternative core: circuit switching
+Packet switching: on demand; may wait
+
+Circuit switching: end-end resources
+reserved for “call” between source and
+destination; guaranteed rate
+ (buffer, link, transmission rate)
+ commonly used in traditional telephone
+  networks
+
+In diagram, each link has four circuits.
+      call gets 2nd circuit in top link and 1st circuit
+       in right link.
+ dedicated resources: no sharing
+      a fraction of each link’s capacity
+      circuit-like; guaranteed constant rate
+ circuit segment idle if not used by call (no
+    sharing)
+Circuit switching: FDM versus TDM
+                                            4 users
+
+
+
+
+                               frequency
+Frequency Division
+Multiplexing (FDM)
+   Optical, electromagnetic
+    frequencies divided into
+    (narrow) frequency
+    bands  bandwidth                       time
+   At max rate of that
+    narrow band
+
+
+Time Division
+Multiplexing (TDM)
+                                frequency
+
+
+ Time divided into slots
+ At maximum rate of
+  (wider) frequency
+  band, but only during
+  its time slot(s)                          time
+Circuit Switching: Delay
+Host A
+
+                      • A file of 640,000 bits
+                      • All links in the network use TDM
+                        with 24 slots and have a bit rate of
+                        1.536 Mbps.
+                      • It takes 500 msec to establish an end-
+                        to-end link.
+
+                      How long does it take to send the file?
+                      • Each circuit has a transmission rate of
+                        1.536 Mbps/24 = 64 kbps
+             Host B   • It takes 640,000 bits / 64 kbps = 10
+                        sec
+                      • Total: 10 sec + 500 msec = 10.5 sec
+Packet switching versus circuit switching
+Packet switching allows more users to use network!
+   Circuit switching pre-allocates use of the transmission link regardless of
+    demand, with allocated but unneeded link time going unused.
+   Packet switching on the other hand allocates link use on demand.
+
+Example:
+ 1 Mb/s link
+                                               N
+
+
+
+
+                                            …..
+ Each user:
+                                              users
+   • active 10% of time
+                                                                      1 Mbps link
+   • 100 kbps when “active”
+
+ Circuit switching:
+    10 users                                     Q: how did we get value 0.0004?
+ Packet switching:
+    With 35 users, that probability that
+     more than 10 users are active at
+     same time is less than 0.0004.               Q: what happens if > 35 users ?
+Packet switching versus circuit switching
+Packet switching：
+  great for bursty data
+     resource sharing
+     simpler, no call setup
+  excessive congestion possible: packet delay and loss
+     protocols needed for reliable data transfer, congestion control
+  Q: How to provide circuit-like behavior?
+     bandwidth guarantees needed for audio/video apps
+
+
+
+
+Q: human analogies of reserved resources (circuit switching) versus on-
+demand allocation (packet switching)?
+Internet structure: network of networks
+
+ End systems connect to Internet via
+  access ISPs (Internet Service Providers)
+    Residential, company and university
+      ISPs                                                               national or global ISP
+
+
+    E.g., China Mobile, university.
+ Access ISPs in turn must be
+  interconnected.                                             local or
+
+    So that any two hosts can send                                  Internet
+                                                              regional
+                                                              ISP
+
+      packets to each other                  home network                       content
+ Resulting network of networks is very
+                                                                                provider
+                                                                                network    datacenter
+
+  complex                                                                                  network
+
+
+
+    Evolution was driven by economics
+      and national policies                  enterprise
+                                                    network
+
+    Let’s take a stepwise approach to
+    describe current Internet structure.
+Internet structure: network of networks
+Question: given millions of access ISPs, how to connect them
+together?
+
+                                …        access
+                                           net
+                                                   access
+                                                     net      …
+                       access
+                         net
+                                                                     access
+           access                                                      net
+             net
+                                                                              access
+   access                                                                       net
+     net
+…
+
+
+
+
+                                                                                       …
+  access                                                                                   access
+    net                                                                                      net
+
+
+
+     access
+       net
+                                                                                              access
+                                                                                                net
+
+              access
+                net
+                                                                                  access
+                                                                                    net
+                         …          access
+                                      net         access
+                                                            access
+                                                              net
+                                                                     …
+                                                    net
+Internet structure: network of networks
+Option 1: connect each access ISP to every other access ISP?
+
+                                   …        access
+                                              net
+                                                      access
+                                                        net      …
+                      access
+                        net
+                                                                         access
+          access                                                           net
+            net
+
+  access
+                               …                         …                        access
+                                                                                    net
+    net
+
+                                   connecting each access ISP to each
+…
+
+
+
+
+                                                                                           …
+                                   other directly doesn’t scale: O(N2)
+ access
+   net                                        connections.                                     access
+                                                                                                 net
+
+
+
+
+                                                                          …
+     …
+
+
+
+
+    access
+      net
+                                                                                                  access
+                                                                                                    net
+
+             access
+               net
+                                                                                      access
+                                                                                        net
+                        …              access
+                                         net         access
+                                                               access
+                                                                 net
+                                                                         …
+                                                          …
+
+
+
+
+                                                       net
+Internet structure: network of networks
+Option 2: connect each access ISP to a global transit ISP? Customer and
+provider ISPs have economic agreement.
+
+
+                                …        access
+                                           net
+                                                   access
+                                                     net      …
+                       access
+                         net
+                                                                     access
+           access                                                      net
+             net
+                                                                              access
+   access                                                                       net
+     net
+…
+
+
+
+
+                                                                                       …
+                                global
+  access
+                                ISP                                                        access
+    net                                                                                      net
+
+
+
+     access
+       net
+                                                                                              access
+                                                                                                net
+
+              access
+                net
+                                                                                  access
+                                                                                    net
+                         …          access
+                                      net         access
+                                                            access
+                                                              net
+                                                                     …
+                                                    net
+Internet structure: network of networks
+ But if one global ISP is viable business, there will be competitors ….
+
+
+                                …        access
+                                           net
+                                                   access
+                                                     net       …
+                       access
+                         net
+                                                                     access
+           access                                                      net
+             net
+                                                                              access
+   access                                                                       net
+     net
+                       ISP A
+…
+
+
+
+
+                                                                                       …
+  access                                                                                   access
+    net                                                ISP B                                 net
+
+
+
+     access
+                    ISP C
+       net
+                                                                                              access
+                                                                                                net
+
+              access
+                net
+                                                                                  access
+                                                                                    net
+                         …          access
+                                      net         access
+                                                            access
+                                                              net
+                                                                     …
+                                                    net
+Internet structure: network of networks
+ But if one global ISP is viable business, there will be competitors …. which
+ must be interconnected
+                                                                      Internet exchange point
+                                …        access
+                                           net
+                                                         access
+                                                           net         …
+                       access
+                         net
+                                                                                    access
+           access                                                                     net
+             net
+
+   access
+                                                                              IXP            access
+                                                                                               net
+     net
+                       ISP A
+…
+
+
+
+
+                                                                                                      …
+  access                                          IXP                                                     access
+    net                                                      ISP B                                          net
+
+
+
+     access
+                    ISP C
+       net
+                                                                                                             access
+                                                                                                               net
+
+              access
+                                                                  peering link
+                net
+                                                                                                 access
+                                                                                                   net
+                         …          access
+                                      net               access
+                                                                     access
+                                                                       net
+                                                                                    …
+                                                          net
+Internet structure: network of networks
+ … and regional networks may arise to connect access nets to ISPS
+
+
+                                …        access
+                                           net
+                                                         access
+                                                           net       …
+                       access
+                         net
+                                                                                 access
+           access                                                                  net
+             net
+
+   access
+                                                                           IXP            access
+                                                                                            net
+     net
+                       ISP A
+…
+
+
+
+
+                                                                                                   …
+  access                                          IXP                                                  access
+    net                                                      ISP B                                       net
+
+
+
+     access
+                    ISP C
+       net
+                                                                                                          access
+                                                                                                            net
+
+              access
+                net                          regional net
+                                                                                              access
+                                                                                                net
+                         …          access
+                                      net               access
+                                                                  access
+                                                                    net
+                                                                                 …
+                                                          net
+Internet structure: network of networks
+ … and content provider networks (e.g., Google, Microsoft) may run their own
+ network, to bring services, content close to end users
+
+                                …        access
+                                           net
+                                                         access
+                                                           net       …
+                       access
+                         net
+                                                                                 access
+           access                                                                  net
+             net
+
+   access
+                                                                           IXP            access
+                                                                                            net
+     net
+                       ISP A
+                                    Content provider network
+…
+
+
+
+
+                                                                                                   …
+  access                                          IXP                                                  access
+    net                                                      ISP B                                       net
+
+
+
+     access
+                    ISP B
+       net
+                                                                                                          access
+                                                                                                            net
+
+              access
+                net                          regional net
+                                                                                              access
+                                                                                                net
+                         …          access
+                                      net               access
+                                                                  access
+                                                                    net
+                                                                                 …
+                                                          net
+Internet structure: network of networks
+
+          Tier 1 ISP               Tier 1 ISP                 Google
+
+
+
+                 IXP                             IXP                       IXP
+
+
+                        Regional ISP              Regional ISP
+
+
+
+      access   access     access   access       access   access   access   access
+        ISP      ISP        ISP      ISP          ISP      ISP      ISP      ISP
+ “Tier-1” commercial ISPs (e.g., Level 3, Sprint, AT&T, NTT), national &
+  international coverage
+ Multi-homing：to connect to two or more provider ISPs
+ Peer: a pair of nearby ISPs at the same level
+ Content provider network (e.g, Google): private network that connects it data
+  centers to Internet, often bypassing tier-1, regional ISPs
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+ 1.7 history
+Performance Metric
+We would like Internet services to be able to move as much
+data as we want between any two end systems, instantaneously,
+without any loss of data.
+
+In Packet-Switched Networks:
+ Throughput: the amount of data per second that can be
+   transferred between end systems
+ Delay
+ Packet loss
+How do loss and delay occur?
+Packets queue in router buffers
+ packet arrival rate to link (temporarily) exceeds output link
+  capacity
+ packets queue, wait for turn
+                                  packet being transmitted (delay)
+
+
+ A
+
+
+
+     B
+                                 packets queueing (delay)
+                free (available) buffers: arriving packets
+                dropped (loss) if no free buffers
+  Four sources of packet delay
+                         transmission
+              A
+                                             propagation
+
+
+                  B
+                             nodal
+                          processing      queueing
+
+Nodal (节点) delay      dnodal = dproc + dqueue + dtrans + dprop
+
+
+      dproc: nodal processing                dqueue: queueing delay
+       check bit errors                     time waiting at output link
+       determine output link                  for transmission
+       typically < msec                     depends on congestion
+                                               level of router
+  Four sources of packet delay
+                          transmission
+              A
+                                              propagation
+
+
+                  B
+                              nodal
+                           processing      queueing
+
+Nodal (节点) delay      dnodal = dproc + dqueue + dtrans + dprop
+
+
+    dtrans: transmission delay (传输时延): dprop: propagation delay (传播时延):
+     L: packet length (bits)           d: length of physical link
+     R: transmission rate (bps)        s: propagation speed in
+                                          medium    (~2x10   8 m/sec)
+     dtrans = L/R
+                                        dprop = d/s
+                      dtrans and dprop
+                      very different
+Caravan analogy
+                                100 km                  100 km
+       ten-car    Tollbooth                 Tollbooth
+  Caravan (旅行车队) （收费站）                     （收费站）
+
+ Cars “propagate” at 100 km/hr           Transmission delay：time
+ Tollbooth takes 12 sec to service
+                                           to “push” entire
+  one car (bit transmission time)          caravan through tollbooth
+                                           onto highway = 12*10 =
+ car~bit; caravan ~ packet                120 sec
+                                          Propagation delay：time
+                                           for last car to propagate
+                                           from 1st to 2nd toll both:
+ Q: How long does it take the last         100km/(100km/hr)= 1 hr
+ car to arrive at the 2nd tollbooth?      A: 62 minutes
+Caravan analogy (more)
+                                 100 km                   100 km
+       ten-car    Tollbooth                   Tollbooth
+  Caravan (旅行车队) （收费站）                       （收费站）
+
+ Suppose cars now “propagate” 1000 km/hr
+ and suppose tollbooth now takes one min to service a car
+ Q: Will cars arrive to 2nd booth before all cars serviced at first
+  booth?
+   A: Yes! after 7 min, 1st car arrives at second booth; three
+    cars still at 1st booth.
+
+
+Transmission versus Propagation Delay Interactive
+Animation (unicam.it)
+Queueing delay (revisited)
+
+ Nodal (节点) delay        dnodal = dproc + dqueue + dtrans + dprop
+
+
+
+Unlike the other three delays (namely, dproc，dtrans，dprop), the queuing
+delay can vary from packet to packet.
+
+When characterizing queuing delay, statistical measures:
+• average queuing delay
+• variance of queuing delay
+• the probability that the queuing delay exceeds some specified value
+Queueing delay (revisited)
+
+ L bits
+ per packet
+
+               32 1
+     source                                                                  destination
+                       R bps      router            R bps
+
+  R: transmission rate (bps)
+  L: packet length (bits)
+
+
+
+
+                                            average queueing
+  a: average packet arrival rate
+   (packets per sec)
+
+
+                                                   delay
+                                                                 La/R  0
+  La/R 0: avg. queueing delay small
+  La/R  1: avg. queueing delay large
+  La/R > 1: more “work” arriving
+  than can be serviced, average delay infinite!                   La/Rintensity
+                                                               traffic 1
+Queuing and Loss Interactive Animation                              = La/R
+(unicam.it)
+Packet loss
+ Queue (aka buffer) preceding link in buffer has finite capacity
+ Packet arriving to full queue will be dropped (aka lost)
+ Lost packet may be retransmitted by previous node, by source
+  end system, or not at all
+
+                         buffer
+         A            (waiting area)    packet being transmitted
+
+
+
+             B
+                              packet arriving to
+                              full buffer is lost
+End-to-End Delay
+
+                                                                     C
+    A
+
+                                                                         D
+      B
+                                                                             E
+
+
+
+
+Suppose dqueue is negligible; N-1 routers between two hosts
+
+
+End-to-End delay             dend-end = N (dproc + dtrans + dprop)
+“Real” Internet delays and
+routes
+ What do “real” Internet delay & loss look like?
+ Traceroute program: provides delay measurement
+  from source to router along end-end Internet path
+  towards destination. For all i:
+    sends three packets that will reach router i on path
+     towards destination
+    router i will return packets to sender
+    sender times interval between transmission and reply.
+
+
+       3 probes         3 probes
+
+             3 probes
+
+ N-1 routers, send 3N packets
+“Real” Internet delays, routes
+traceroute: gaia.cs.umass.edu to www.eurecom.fr
+                                        3 delay measurements from
+                                        gaia.cs.umass.edu to cs-gw.cs.umass.edu
+1 cs-gw (128.119.240.254) 1 ms 1 ms 2 ms
+2 border1-rt-fa5-1-0.gw.umass.edu (128.119.3.145) 1 ms 1 ms 2 ms
+3 cht-vbns.gw.umass.edu (128.119.3.130) 6 ms 5 ms 5 ms
+4 jn1-at1-0-0-19.wor.vbns.net (204.147.132.129) 16 ms 11 ms 13 ms
+5 jn1-so7-0-0-0.wae.vbns.net (204.147.136.136) 21 ms 18 ms 18 ms
+6 abilene-vbns.abilene.ucaid.edu (198.32.11.9) 22 ms 18 ms 22 ms
+7 nycm-wash.abilene.ucaid.edu (198.32.8.46) 22 ms 22 ms 22 ms trans-oceanic link
+8 62.40.103.253 (62.40.103.253) 104 ms 109 ms 106 ms
+9 de2-1.de1.de.geant.net (62.40.96.129) 109 ms 102 ms 104 ms
+10 de.fr1.fr.geant.net (62.40.96.50) 113 ms 121 ms 114 ms
+11 renater-gw.fr1.fr.geant.net (62.40.103.54) 112 ms 114 ms 112 ms
+12 nio-n2.cssi.renater.fr (193.51.206.13) 111 ms 114 ms 116 ms           looks like delays
+13 nice.cssi.renater.fr (195.220.98.102) 123 ms 125 ms 124 ms
+14 r3t2-nice.cssi.renater.fr (195.220.98.110) 126 ms 126 ms 124 ms decrease! Why?
+15 eurecom-valbonne.r3t2.ft.net (193.48.50.54) 135 ms 128 ms 133 ms
+16 194.214.211.25 (194.214.211.25) 126 ms 128 ms 126 ms
+17 * * *
+18 * * *            * means no response (probe lost, router not replying)
+19 fantasia.eurecom.fr (193.55.113.142) 132 ms 128 ms 136 ms
+
+* Do some traceroutes from exotic countries at www.traceroute.org
+Throughput
+  Throughput: rate (bits/time unit) at which bits
+     transferred between sender/receiver                        The rate (bits/time
+                                                                unit) at which the
+       instantaneous: rate at given point in time              receiver is receiving
+       average: rate over longer period of time                the file.
+           • A file of F bits; it takes T seconds for the receiver to receive
+             the file  Average throughput of F/T bits/sec.
+
+
+
+
+   server,sends
+  server    with bits   linkpipe
+                             capacity
+                                 that can carry            capacity
+                                                      linkpipe that can carry
+       of Finto
+  (fluid)
+  file       bitspipe     Rs bits/sec
+                               fluid at rate            Rc bits/sec
+                                                             fluid at rate
+to send to client               Rs bits/sec)                  Rc bits/sec)
+
+
+  What is the server-to-client throughput?
+Throughput (more)
+  Rs < Rc What is average end-end throughput?
+
+
+
+               Rs bits/sec                 Rc bits/sec
+
+ Rs > Rc What is average end-end throughput?
+
+
+
+               Rs bits/sec                Rc bits/sec
+
+                                                min{Rs, Rc}
+   bottleneck link
+link on end-end path that constrains end-end throughput
+Throughput: Internet scenario
+10 connections (fairly) share
+backbone bottleneck link R bits/sec
+
+                                           Rs
+ Per-connection end-end
+  throughput:                         Rs             Rs
+  min{Rc,Rs,R/10}
+
+ In practice: Rc or Rs is                       R
+  often bottleneck
+                                      Rc             Rc
+
+                                            Rc
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+Protocol “layers”
+Networks are complex,
+with many “pieces”:
+    hosts                  Question:
+    routers            is there any hope of
+                        organizing structure of
+    links of various
+                               network?
+     media
+    applications
+                          …. or at least our
+    protocols
+                        discussion of networks?
+    hardware,
+     software
+Organization of air travel
+     ticket (purchase)                      ticket (complain)
+
+     baggage (check)                        baggage (claim)
+
+     gates (load)                           gates (unload)
+
+     runway takeoff                         runway landing
+
+     airplane routing                       airplane routing
+                         airplane routing
+Layering of airline functionality
+
+ticket (purchase)                                           ticket (complain)   ticket
+
+baggage (check)                                             baggage (claim      baggage
+
+  gates (load)                                               gates (unload)     gate
+
+runway (takeoff)                                             runway (land)      takeoff/landing
+
+airplane routing    airplane routing     airplane routing   airplane routing    airplane routing
+
+   departure               intermediate air-traffic              arrival
+    airport                    control centers                   airport
+
+
+
+ Layers: Each layer provide services to the layer above
+      via its own internal-layer actions
+      relying on services provided by layer below
+Layering of functionality
+     application                                           application
+
+      transport                                             transport
+
+      network                                               network
+
+        link                                                  link
+
+      physical                                              physical
+
+
+
+Layers: Each layer provide services to the layer above
+     via its own internal-layer actions
+     relying on services provided by layer below
+
+For example, reliable delivery of messages at layer n:
+• Adding layer n functionality to detect and retransmit lost messages
+• Using an unreliable message delivery service at layer n-1
+Why layering?
+Dealing with complex systems:
+ Explicit structure allows identification, relationship of
+  complex system’s pieces
+    layered reference model for discussion
+ modularization eases maintenance, updating of system
+    change of implementation of layer’s service
+      transparent to rest of system
+    e.g., change in gate procedure doesn’t affect rest of
+      system
+ drawback?
+    One layer may duplicate lower layer functionality
+    Functionality at one layer may need information that is
+      present only in another layer
+Internet protocol stack
+ Application: supporting network
+  applications
+    FTP, SMTP, HTTP                         application
+ Transport: process-process data transfer
+    TCP, UDP                                 transport
+ Network: routing of datagrams from
+  source to destination                       network
+    IP, routing protocols
+ Link: data transfer between neighboring       link
+  network elements
+    Ethernet, 802.111 (WiFi), PPP            physical
+ Physical: bits “on the wire”
+         Encapsulation（封装）
+
+           Matryoshka dolls (stacking dolls)
+
+
+
+
+                                                          message segment   datagram   frame
+
+
+
+
+Credit: https://dribbble.com/shots/7182188-Babushka-Boi
+ Services, Layering and Encapsulation
+
+
+
+     application     message          M              M   application
+
+         transport   segment     Ht   M        Ht    M   transport
+
+                     datagramHn Ht    M      Hn Ht
+         network                                     M
+                                                          network
+
+                     frame Hl Hn Ht   M   Hl Hn Ht   M
+           link                                             link
+
+         physical                                         physical
+
+source                                                         destination
+ Services, Layering and Encapsulation
+
+
+                                            M
+     application       Application exchanges messages to           application
+                     implement some application service using
+                            services of transport layer
+         transport                     Ht   M
+                                                                   transport
+                     Transport-layer protocol transfers M (e.g.,
+         network       reliably) from one process to another,       network
+                           using services of network layer
+
+           link                                                       link
+                      transport-layer protocol
+                       encapsulates application-layer
+         physical      message, M, with transport layer-            physical
+                       layer header Ht to create a
+source                 transport-layer segment                           destination
+                        • Ht used by transport layer
+                          protocol to implement its service
+ Services, Layering and Encapsulation
+
+
+                                            M
+     application                                                   application
+                                       Ht   M
+         transport   Transport-layer protocol transfers M (e.g.,   transport
+                       reliably) from one process to another,
+                           using services of network layer
+         network                    Hn Ht
+                                                                    network
+                                            M
+                          Network-layer protocol transfers
+           link      transport-layer segment [Ht | M] from one        link
+                      host to another, using link layer services
+         physical     network-layer protocol                       physical
+                       encapsulates transport-layer
+                       segment [Ht | M] with network layer-              destination
+source                 layer header Hn to create a
+                       network-layer datagram
+                        • Hn used by network layer
+                          protocol to implement its service
+ Services, Layering and Encapsulation
+
+
+                                              M
+     application                                                    application
+                                         Ht   M
+         transport                                                  transport
+                                     Hn Ht    M
+         network           Network-layer protocol transfers          network
+                      transport-layer segment [Ht | M] from one
+                       host to another, using link layer services
+           link                    Hl Hn Ht   M
+                                                                       link
+                     Link-layer protocol transfers datagram [Hn|
+         physical       [Ht |M] from host to neighboring host,       physical
+                             using network-layer services
+                      link-layer protocol encapsulates                       destination
+source                 network datagram [Hn| [Ht |M], with
+                       link-layer header Hl to create a
+                       link-layer frame
+Encapsulation: an end-end view
+                                    source
+       message           M      applicatio
+    segment Ht           M           n
+  datagram Hn Ht         M      transport
+  frame     Hl Hn Ht     M       network
+                                   link
+                                 physical
+                                                               link
+                                                             physical
+
+                                                                                switch
+
+
+
+                   destination                 Hn Ht    M   network
+                                             Hl Hn Ht   M     link      Hn Ht
+              M        applicatio                                               M
+       Ht     M             n                               physical
+    Hn Ht     M        transport
+ Hl Hn Ht     M         network                                                 router
+                          link
+                        physical                                                Introduction: 1-46
+ISO/OSI reference model
+ Presentation: allow applications to
+  interpret meaning of data, e.g.,        application
+  encryption, compression, machine-
+  specific conventions                    presentation
+ Session: synchronization,
+                                            session
+  checkpointing, recovery of data
+  exchange                                 transport
+ Internet stack “missing” these
+                                           network
+  layers!
+    these services, if needed, must be       link
+      implemented in application
+                                           physical
+    needed?
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+Network security
+We attach devices to the Internet because we want to
+receive/send data from/to the Internet
+
+ Field of network security:
+    how bad guys can attack computer networks
+    how we can defend networks against attacks
+    how to design architectures that are immune to attacks
+ Internet not originally designed with (much) security in
+  mind
+    original vision: “a group of mutually trusting users
+     attached to a transparent network” 
+    Internet protocol designers playing “catch-up”
+    security considerations in all layers!
+Bad guys: put malware (恶意软件) into hosts via
+Internet
+  malware can get in host from:
+
+       virus: self-replicating infection by receiving/executing
+        object (e.g., e-mail attachment) – with user interaction
+       worm: self-replicating infection by passively receiving
+        object that gets itself executed – without user interaction
+  spyware malware can record keystrokes, web sites visited,
+   upload info to collection site
+  infected host can be enrolled in botnet (僵尸网络), used for spam.
+   DDoS attacks
+Bad guys: attack server, network infrastructure
+
+Denial of Service (DoS): attackers make resources
+  (server, bandwidth) unavailable to legitimate traffic
+  by overwhelming resource with bogus traffic
+
+1. select target
+2. break into hosts around the
+    network (see botnet)
+3. send packets to target from
+    compromised hosts
+                                         target
+Bad guys: attack server, network infrastructure
+Bad guys can sniff packets
+Packet “sniffing”:
+   Broadcast media (shared ethernet, wireless)
+   Reads/records all packets (e.g., including passwords!)
+    passing by
+   They are difficult to detect
+       A                                         C
+
+
+
+
+                                  src:B dest:A   payload
+                                                                    B
+
+     wireshark software used for end-of-chapter labs is a (free) packet-sniffer
+Bad guys can use fake addresses
+
+IP spoofing: send packet with false source address
+       A                               C
+
+
+
+              src:B dest:A   payload
+                                           B
+Lines of defense:
+
+ authentication: proving you are who you say you are
+  • cellular networks provides hardware identity via SIM card; no such
+    hardware assist in traditional Internet
+ confidentiality: via encryption
+ integrity checks: digital signatures prevent/detect tampering
+ access restrictions: password-protected VPNs
+ firewalls: specialized “middleboxes” in access and core
+  networks:
+        off-by-default: filter incoming packets to restrict senders, receivers,
+         applications
+        detecting/reacting to DOS attacks
+
+
+ … lots more on security (throughout, Chapter 8)
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+Chapter 1: summary
+
+We’ve covered a “ ton” of
+ material!
+ Internet overview
+                                       You now have:
+ what’s a protocol?
+                                        context, overview,
+ network edge, access network, core     vocabulary, “feel”
+  • packet-switching versus circuit-     of networking
+    switching
+  • Internet structure                  more depth, detail,
+                                         and fun to follow!
+ performance: loss, delay, throughput
+ layering, service models
+ security
+ history
+

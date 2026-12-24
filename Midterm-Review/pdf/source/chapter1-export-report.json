@@ -1,0 +1,14 @@
+{
+  "sections": [
+    "网络的网络",
+    "交换与资源共享",
+    "时延、队列与吞吐量",
+    "分层与封装",
+    "网络安全概览"
+  ],
+  "quizzes": 8,
+  "images": 14,
+  "math": 95,
+  "mathErrors": 0,
+  "output": "D:\\workspace\\Computer-Networks-2026Fall\\Midterm-Review\\pdf\\Chapter1-Web-Preview.zh-CN.pdf"
+}

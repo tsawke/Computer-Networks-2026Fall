@@ -1,0 +1,230 @@
+CS 305 Lab1
+Commands for network
+detection
+Dept. Computer Science and Engineering
+Southern University of Science and Technology
+
+example.invalid, example.invalid
+LAB information
+• Grading criteria
+   – Attendance
+   – Practice(s) on each lab class
+   – 2 lab programming assignments
+   – 1 project
+• regulations on plagiarism
+   – The first time the score of the assignment will be 0
+   – The second time the score of the course will be 0
+Topics
+• Learn the usage of network commands. Learn how to use them
+  to conduct network testing, troubleshooting and event detection.
+   – ipconfig
+   – arp
+   – nslookup
+   – ping
+   – tracert
+   – netstat
+
+• Understand their working principle and underlying network
+  protocols.
+Experimental environment
+• DOS terminal on Windows 10
+   – Click ‘start’ on desktop -> choose ‘run’ ->input ‘cmd’ to
+     invoke the DOS terminal on windows
+   – Or Windows + R
+ 1. ipconfig (1)
+• “ipconfig” is usually used to show the configuration on
+  network adapter.
+   – “ipconfig” can display the IP address, gateway, network mask
+     of network adapter .
+   – Followed by different parameters can display different
+     information.
+   – “ipconfig /all” or “ipconfig -all” can display more information.
+   – “ipconfig /?” or “ipconfig -?” can display its help
+     information.
+1. ipconfig (2)
+• Here is a part of information which is displayed while
+  run the command “ipconfig /all”
+  Tips:
+  1. The Physical address has 48 bits, expressed in hexadecimal
+  2. IPv4 address and Subnet Mask has 32 bits, expressed in dotted
+  decimal
+IP Address Example
+                       subnet             host
+                        part              part
+IP Address： 11001000 00010111 00010000 00000001
+Network Mask：11111111 11111111 11111110 00000000
+
+
+
+       IP Address：200.23.16.1
+       Network Mask：255.255.254.0
+
+
+                  200.23.16.1/23
+Gateway
+                223.1.1.1
+
+
+                                                    223.1.2.1
+
+    223.1.1.2
+                             223.1.1.4       223.1.2.9
+
+
+
+                                    223.1.3.27
+                 223.1.1.3
+                                                     223.1.2.2
+
+
+
+
+                                 223.1.3.1        223.1.3.2
+Practice 1
+– Practise on “ ipconfig ” with option “/all’ , what info will be
+  shown by running this command?
+– Are the IP address, subnet mask and default gateway of your
+  PC same as those of your deskmate? What are same, What are
+  different? Are your PCs in the same subnet？
+– In the following pictures, PC1 and PC2 are in two differnent
+  subnets, if PC1 needs to communicate with PC2, what's the
+  usage of default gateway?
+          PC1                          PC2
+          IP address: 192.168.1.104    IP address: 192.168.2.104
+          Subnet mask:                 Subnet mask: 255.255.255.0
+          255.255.255.0                Default Gateway: 192.168.2.1
+          Default Gateway:
+          192.168.1.1
+2. arp (1)
+• “arp” is usually used to display or modify the address
+  translation table (ARP cache, with the IP and MAC address
+  pairs in it ) which is used by ARP protocol.
+
+• “arp /?” or “arp -
+  ?” can display its
+  help information.
+
+• MAC Address
+• IP Address
+2. arp (2)
+• arp –a
+  – Display all ARP information, that is, the corresponding
+    relationship between all activated IP addresses and
+    physical addresses
+• arp –d
+  – Delete all ARP cache contents.
+  – If the IP address is specified in the command, only the
+    ARP cache information of the IP address is deleted.
+• arp –s
+  – Adding the corresponding relationship between IP
+    address and physical address to ARP cache
+Practice 2
+•   Run the “arp - a” command to display all the corresponding
+    relationships in the "IP address to physical address" address
+    translation table (ARP cache).
+•   You can try to solve the problem of IP address embezzlement in
+    LAN by using “arp -s” command according to the format, and
+    bundle the static IP address with the physical address of the
+    network card. For example, “arp -s 172.16.0.19 00-10-5C-BE-11-
+    CC”.
+•   Run the command “arp -s 192.168.2.222 00-11-22-33-44-xx”,
+    could this mapping between two address be added to ARP cache?
+    Why?
+•   In the following picture, “192.168.2.104” is the IP address of a
+    wirelesscard, “192.168.2.1” is its default gateway, could this arp
+    item related to “192.168.2.1” be deleted or changed from ARP
+    cache?
+3. nslookup
+• “nslookup” is usually used to find the corresponding
+  IP through the host name, or find the corresponding
+  host by specifying the IP.
+3. nslookup
+
+
+
+
+              Internet
+
+                             datacenter
+                             network
+
+
+
+                         IP address: 140.207.198.6
+                         Host name: www.baidu.com
+4. ping
+• “ping” is usually used to
+  check the network connectivity.
+• Options
+   – ping -t
+   – ping -i
+   – ping –n
+   – ……
+Practice 3
+•   Here using “ping” to test if the website “www.sustech.edu.cn” is reachable, as
+    the information show, there is no packets lost, the website is reachable.
+     ‒ What does “time=9ms” mean?
+     ‒ What does TTL mean? Why all the “TTL”s based on reply keep same while the
+         “time”s are different from each other?
+     ‒ Using your PC to run this command, is the testing result same with the picture
+         below? Check the value of IP address, TTL and time, explain why they are not
+         all the same.
+
+
+
+
+•   Use “ping www.sustech.edu.cn –4” and “ping www.sustech.edu.cn –6”
+    respectively, is there any difference?
+5. tracert (1)
+• On the Internet, routing directly impact the network
+  performance, it is necessary to track the routing to
+  check the connectivity of the network.
+    5. tracert (2)
+•   The five parameters detected
+    are represented from left to
+    right respectively.
+      – "Lifetime" (1 node per route)
+      – "Return time of ICMP
+        packets sent three times" (3
+        items in milliseconds)
+      – "IP address through router"
+        (IP address, if there is a host
+        name, it will be included
+        either).
+6. netstat (1)
+• “netstat” is usually used to display protocol statistics on
+  current TCP/IP network connections.
+• Options:
+   – netstat –n
+       • List IP addresses in dot decimal format, rather than symbolic
+         hostnames and network names
+   – netstat –e
+       • Display statistics about Ethernet
+   – netstat –s
+       • The statistical data are displayed separately according to each
+         protocol. In this way, we can see which connections exist in the current
+         computer network, as well as the details of data packet sending and
+         receiving, and so on.
+• Tips: use ‘?’ or ‘help’
+  arguments to get its help
+  information.
+    6. netstat (2)
+•    State of TCP connection
+        –LISTEN: Listening for connection requests from remote TCP ports
+        –SYN-SENT: Waiting for a matching connection request after sending a
+        connection request
+         –ESTABLISHED: Represents an open connection
+         –FIN-WAIT-1: Waiting for confirmation of remote TCP connection interrupt
+         request or previous connection interrupt request
+•   A connection can be
+    uniquely determined by the
+    protocol used by both sides
+    of the communication, as
+    well as the IP address and
+    port number.
+     –    “127.0.0.1:20860”, “127.0.0.1”
+         is an IP address, “20860” is
+         the port number .
+•   “PID” is the ID number of the
+    process.
+

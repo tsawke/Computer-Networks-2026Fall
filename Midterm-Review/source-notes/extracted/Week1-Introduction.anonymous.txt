@@ -1,0 +1,1031 @@
+CS 305: Computer Networks
+                     Fall 2026
+       Lecture 1： Course Overview and Introduction
+
+
+                      Ming Tang
+
+    Department of Computer Science and Engineering
+Southern University of Science and Technology (SUSTech)
+Course Information
+Lecture:
+ Instructor: Ming Tang
+ Email: example.invalid
+
+
+Lab:
+ Wei Wang，example.invalid
+
+
+Blackboard: Computer Networks Fall 2026
+QQ Group: 1121842418
+Marking Scheme
+
+ Homework (3) – 5%
+
+ Programming assignments (2) – 10%
+
+ Attendance and lab practice – 10%
+
+ Project – 15%
+
+    2-3 students per group
+
+ Midterm Examination - 30%
+
+ Final Examination - 30%
+Assignments
+   All assignments and reports should be submitted in the Blackboard
+   Late submission (homework only):
+       Within 24 hours: 80%; within 48 hours: 60%;
+       Later than 48 hours: 0%
+       No exception, including reasons such as computer crashes, disk
+        crashes, accidental file deletions, website crashes, wrong version
+        submitted (**), failed submission (**), ....
+   Late submission (programming assignment & lab):
+       Inquire lab instructor about the policy
+Rules about Plagiarism
+No Plagiarism is allowed
+
+
+
+
+AI? Fine to use, but do NOT copy and paste. That is,
+• It is fine to search and learn from the result;
+• But when writing the assignment, work it on your own.
+What are OK and NOT OK?
+Course Overview
+Before We Start
+   What is communication?
+   Communication is the act of sharing and receiving information through a
+    variety of media to various individuals.
+                                          mobile network
+   What is network?                                              national or global ISP
+
+
+
+
+                                                       local or
+                                                            Internet
+                                                       regional
+                                                       ISP
+                                      home network                       content
+                                                                         provider
+                                                                         network    datacenter
+                                                                                    network
+
+
+
+
+                                      enterprise
+           Social Network                    network
+                                                                             Computer Network
+What is this course about?
+Data Communications:
+ The transmission of digital data (discrete symbols) between
+  two or more computers or other hosts
+ Be contrasted with a range of analog data (real numbers):
+  telephone communications
+
+
+Computer networking:
+ a telecommunications network that allows computers to
+  exchange data
+ a best known computer network is the Internet
+ we use the Internet to introduce computer network
+What applications have you used?
+
+
+               Email
+
+
+
+
+      Web              Video   BitTorrent
+What network problems have you
+ever met in your real life?
+What network problems have you
+ever met in your real life?
+What network problems have you
+ever met in your real life?
+What is this course about?
+
+Introductory (first) course in computer networking
+ learn principles of computer networking
+ learn practice of computer networking
+ Internet architecture/protocols as case study
+
+
+
+Goals:
+ learn a lot (not just factoids, but principles and practice)
+ have fun (well, it should be interesting, at least)
+    Textbook information
+
+Course materials:
+•    Computer Networking: A Top Down Approach Featuring
+     the Internet, J. Kurose & K. Ross, 9th ed., June 2025.
+•    Official slides from the authors:
+     https://gaia.cs.umass.edu/kurose_ross/ppt.php
+•    Slides in lectures (uploaded on QQ group)
+
+This textbook and even these slides are commonly used
+worldwide. You can search online to get further materials.
+
+I not yet have the electronic version of this boook. If you
+have, please share it with us.
+I have uploaded the 7th ed to the blackboard.
+How to use the textbook?
+
+For each lecture:
+ Read corresponding content after class
+ Go through the review questions
+ Write homework
+
+
+After each chapter
+ read summary and interview if interested
+Textbook information
+
+  Application
+                 Bottom Up: Start with physical (e.g.,
+                   wires) layer and move up to applications
+  Transport        (e.g., mail, web browsers) layer explaining
+                   how functions are implemented
+   Network       Top Down : Start with Application layer
+                   and move down to Physical layer,
+                   explaining what expectations from
+     Link          applications, and how such services are
+                   implemented
+   Physical
+Tentative Schedule
+
+Introduction （2 weeks）
+
+Application layer （3 weeks）
+
+Transport layer （3 weeks）               Application
+Midterm Exam
+                                        Transport
+Network layer-data plane （2 weeks）
+
+Network layer-control plane （2 weeks）    Network
+Link layer, LANs （2 weeks）
+                                           Link
+Wireless and mobile networks （1 week）
+
+Review （1 week）                          Physical
+Course overview:
+
+Introduction (2 classes, text: Chapter 1)
+ what is the Internet, what is a protocol?
+ network edge, network core, network access
+ physical media
+ delay, loss, throughput in packet-switched networks
+ protocol layers, service models
+ Internet backbones, ISPs, IXPs
+ brief history of networking, Internet
+Course overview:
+
+Application layer (3 classes, text: Ch. 2)
+ principles of application-layer protocols
+ World Wide Web: HTTP
+ video streaming and content distribution networks
+ electronic mail in the Internet
+ the Internet's directory service: DNS
+ P2P: Skype
+ socket programming
+Course overview:
+Transport layer (3 classes, text Ch. 3)
+ transport-layer services and principles
+ multiplexing and demultiplexing applications
+ connectionless transport: UDP
+ principles of reliable of data transfer
+ principles of congestion control
+ TCP congestion control
+
+
+                                                 MIDTERM
+                                                 EXAM (approx)
+Course overview:
+Network layer (4 classes, text: Ch. 4)
+ introduction and network service model
+ what’s inside a router?
+ routing principles (algorithms)
+ hierarchical routing
+ IP: the Internet Protocol
+ Internet routing: RIP, OSPF, BGP
+
+
+In Textbook 9th edition：
+Network layer – Data Plane
+Network layer – Control Plane
+ Software defined network （SDN）
+Course overview:
+
+Link layer, LANs (2 classes, text: Ch. 5)
+ introduction, services
+ error detection, correction
+ multiple access protocols, LANs
+ LAN addresses, ARP
+ Ethernet
+ network as a link layer: MPLS
+ a day in the life of a web request (synthesis)
+
+
+We will add more physical layer content in this chapter
+Course overview:
+Wireless and mobile networks (1 class, Ch 6)
+ wireless link characteristics
+ the wireless link:
+   802.11
+   cellular Internet access
+   mobility principles
+ mobility in practice:
+   mobile IP
+   mobility in cellular networks
+Lab
+Basic content:
+ Basic network commands
+ Packet capture using Wireshark
+ Protocol analysis
+ Socket programming
+
+
+Make your hands dirty!
+ Setup switch and router
+ Setup wireless networks
+ Analyze network performance
+Tips for attending lecture
+
+ To get the best use of lecture
+
+    interactive
+
+    ask whenever you have question, interrupt whenever you
+      want
+    Ask immediately after the class if you are shy
+
+    Give me suggestions and feedback frequently
+
+ Get the main idea in class, read the details after class
+Tips for this course
+ Computer network is a human-invented object
+
+     No strict right or wrong, science vs. technology
+
+     limited by many factors  trade-off
+
+ We can meet almost all the content in our daily life
+
+     Think about: where do we use it when we learn a new application or
+       protocol? What’s your own experience?
+ Take yourself as the designer of the internet.
+
+     Think how to design the protocol before learn it.
+
+     Try every idea out.
+
+ Computer network always mimics social network
+
+     Computer vs. people
+
+     Protocol vs. people communication
+Chapter 1: introduction
+Chapter 1: introduction
+Chapter goal:                Overview/roadmap:
+  Get “feel,” “big picture,”  What is the Internet? What is a
+   introduction to              protocol?
+   terminology
+                               Network edge: hosts, access
+      more depth, detail       network, physical media
+       later in course
+                               Network core: packet/circuit
+                                switching, internet structure
+                               Performance: loss, delay,
+                                throughput
+                               Protocol layers, service models
+
+                               Security
+Chapter 1: roadmap
+ 1.1 what is the Internet?
+      a “nuts and bolts” view
+
+      a “service” view
+
+      protocol
+
+ 1.2 network edge
+      end systems, access networks, links
+ 1.3 network core
+      packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+The Internet: a “nuts and bolts” view
+                       Network Core
+     mobile network                                         The Internet is a computer network that
+                             national or global ISP         interconnects billions of computing devices
+                                                            throughout the world.
+                                                              hosts （主机） = end systems
+                  local or
+                       Internet
+                  regional
+                  ISP
+ home network                       content
+                                    provider
+                                    network    datacenter
+                                               network
+
+
+
+
+ enterprise                                                 Servers （服务器）
+        network
+
+
+                  Network Edge                                                         “things”
+
+
+
+Network Edge: runs network applications
+The Internet: a “nuts and bolts” view
+                                                           End systems are connected together by a
+                      Network Core
+    mobile network                                         network of communication links and packet
+                            national or global ISP         switches.
+                                                           Communication links
+                                                           • fiber, copper, radio, satellite
+                                                           • transmission rate: bandwidth
+                 local or
+                      Internet
+                 regional
+                 ISP                                       Packet switches: forward packets (chunks of data)
+home network                       content
+                                   provider                 Incoming communication links to outgoing
+                                   network    datacenter
+                                              network        communication links
+                                                            Routers (路由器), switches (交换机)
+enterprise
+       network                                             Networks: collection of devices,
+                                                           routers, links that are managed by an
+                 Network Edge                              organization
+
+
+ Network Core: interconnects end systems
+  The Internet: a “nuts and bolts” view
+                                                                          End systems access the Internet through
+               mobile network                                             Internet Service Providers (ISPs)
+                            4G
+                                      national or global ISP
+                                                                          •    Residential ISPs, university ISPs, WiFi access,
+                                                                               cellular data ISPs
+                                                                          •    In itself a network of communication links
+                                  IP
+                                                        Streaming              and packet switches.
+Skype                                                   video
+
+                           local or                                       Internet: “network of networks”
+                           regional
+                           ISP                                            •    Interconnected ISPs
+        home network                         content
+                                             provider
+          HTTP                               network     datacenter   End systems, packet switches, and other
+    Ethernet
+                                                         network
+                                                                      pieces of the Internet run protocols (协议)
+                                                                      that control the sending and receiving of
+                                                          TCP         information within the Internet.
+        enterprise
+               network
+                                                                       e.g., HTTP (Web), streaming video, Skype, TCP,
+                                WiFi                                    IP, WiFi, 4G, Ethernet
+                                                                             Internet standards
+                                                                                • RFC: Request for Comments
+                                                                                • IETF: Internet Engineering Task Force
+Analogy: Network vs Online Purchase
+                         Network Core
+       mobile network                                         End systems at network edge:
+                               national or global ISP          Server - seller
+                                                               “things” (e.g., laptop) - buyers
+
+
+
+                    local or
+                                                              Network core:
+                    ISP
+                         Internet
+                    regional
+                                                               Package delivery system
+    home network                      content
+                                      provider
+                                      network    datacenter
+                                                 network
+                                                              Internet service providers:
+                                                               Package delivery companies
+
+   enterprise
+          network
+                                                              Protocols:
+                    Network Edge                               Rules for delivering package
+
+
+Network Edge: runs network applications
+Network Core: interconnects end systems
+   The Internet: a “service” view
+                                                                    Infrastructure that provides services to
+            mobile network
+                                                                    applications:
+                                    national or global ISP              Web, streaming video, multimedia
+                                                                         teleconferencing, email, games, e-commerce,
+                                                                         social media, inter-connected appliances, …
+                                                      Streaming         Internet applications run on end systems—
+                                                      video
+Skype                                                                    they do not run in the packet switches in the
+                         local or                                        network core
+                         regional
+                         ISP
+        home network                       content
+                                           provider                 Programming interface to distributed
+          HTTP                             network     datacenter
+                                                       network      applications:
+                                                                       “hooks” allowing sending/receiving apps to
+        enterprise
+                                                                        “connect” to, use Internet transport
+               network                                                  service
+                                                                       provides service options, analogous to postal
+                                                                        service and packet delivery service
+What’s a protocol?
+Human protocols:            Network protocols:
+ “what’s the time?”         computers rather than
+ “I have a question”         humans
+ introductions              all communication activity
+                              in Internet governed by
+                              protocols
+… specific messages sent
+… specific actions taken
+  when messages received,
+  or other events
+What’s a protocol?
+
+A human protocol and a computer network protocol:
+
+
+       Hi                        TCP connection
+                                    request
+       Hi                       TCP connection
+                                  response
+      Got the
+       time?                 Get http://www.awl.com/kurose-ross
+      2:00
+                                      <file>
+                    time
+What’s a protocol?
+human protocols:             network protocols:
+ “what’s the time?”          computers rather than
+ “I have a question”          humans
+ introductions               all communication activity
+                               in Internet governed by
+                               protocols
+… specific messages sent
+… specific actions taken
+  when messages received,
+  or other events
+                   Protocols define format, order of messages
+                        sent and received among network
+                      entities, and actions taken on message
+                            transmission and/or receipt
+Internet protocol stack
+
+ Application: supporting network applications
+   • IMAP, SMTP, HTTP                               Application
+ Transport: process-process data transfer
+   • TCP, UDP                                       Transport
+ Network: routing of datagrams from source to
+  destination
+   • IP, routing protocols                           Network
+ Link: data transfer between neighboring network
+  elements
+                                                       Link
+   • Ethernet, 802.11 (WiFi), PPP
+ Physical: bits “on the wire”
+                                                     Physical
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+     end systems, access networks, links
+ 1.3 network core
+     packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+A closer look at Internet structure
+
+                                           mobile network
+
+Network edge:                                                      national or global ISP
+
+
+   End systems and hosts
+   Client (客户端): desktop, laptop, …
+   Servers often in data centers                       local or
+                                                        regional
+                                                        ISP
+                                       home network                       content
+                                                                          provider
+                                                                          network    datacenter
+                                                                                     network
+
+
+
+
+                                       enterprise
+                                              network
+A closer look at Internet structure
+
+                                              mobile network
+
+Network edge:                                                         national or global ISP
+
+
+    End systems and hosts
+    Client (客户端): desktop, laptop, …
+    Servers often in data centers                         local or
+                                                           regional
+Access networks, physical media:          home network
+                                                           ISP
+
+                                                                             content
+   wired, wireless communication links                                      provider
+                                                                             network    datacenter
+                                                                                        network
+
+
+
+
+                                          enterprise
+                                                 network
+A closer look at Internet structure
+
+Network edge:                                 mobile network
+   End systems and hosts                                             national or global ISP
+
+   Client (客户端): desktop, laptop, …
+   Servers often in data centers
+Access networks (接入网):                                     local or
+
+    Wired, wireless communication links
+                                                           regional
+                                                          ISP
+                                          home network                       content
+Network core:                                                                provider
+                                                                             network    datacenter
+
+   Interconnected routers                                                              network
+
+
+
+   Network of networks
+                                          enterprise
+                                                 network
+ Network edge
+ end systems (hosts):
+    run application programs
+    e.g. Web, email
+    at “edge of network”
+
+ client/server model
+    client host requests, receives service
+     from always-on server
+    e.g., Web browser/server; email          peer-   client-
+     client/server                             peer    server
+
+ peer-peer model:
+    minimal (or no) use of dedicated
+     servers
+    e.g. Skype, BitTorrent
+Access networks
+The network that physically connects an end
+system to the first router (edge router) on a path
+from the end system to any other distant end
+system.
+
+Difference access networks:
+ residential access nets
+ institutional access networks (school,
+   company)
+ wireless access networks
+
+   ...
+Different features:
+ bandwidth (transmission rate, bits per
+   second) of access network?
+ shared or dedicated?
+Host: sends packets of data
+Host sending function:
+ takes application message
+                                                                     two packets,
+ breaks into smaller chunks,                                        L bits each
+  known as packets, of
+  length L bits
+ transmits packet into                        2 1
+  access network at
+                                                         R: link transmission rate
+  transmission rate R                   host
+    aka link capacity,
+      bandwidth
+
+               packet       time needed to
+         transmission   =    transmit L-bit          =       L (bits)
+                delay       packet into link                 R (bits/sec)
+Access networks
+
+Cable network
+Digital subscriber line (DSL)
+Home network
+Wireless access network
+Enterprise access network
+…
+Access net: cable network
+Cable Internet access makes use of the cable television company’s existing cable
+television infrastructure.
+
+                                                               cable headend
+                                               …
+
+
+         cable splitter
+        modem
+
+
+
+                                                                     Shared broadcast medium
+                                                                     • Shared downstream and
+                                                                C      upstream
+                               V   V   V   V   V   V
+                                                                O
+                                                                N    • Distributed multiple access
+                               I   I   I   I   I   I   D   D    T      control: avoid collision
+                               D   D   D   D   D   D   A   A    R
+                               E   E   E   E   E   E   T   T    O
+                               O   O   O   O   O   O   A   A    L
+
+                               1   2   3   4   5   6   7   8    9
+
+                                       Channels
+Frequency division multiplexing: different channels transmitted
+in different frequency bands
+  Access net: cable network
+                                         cable headend
+                                    …
+
+
+           cable splitter                                 cable modem
+          modem                             CMTS     termination system
+
+data, TV transmitted at different
+  frequencies over shared cable                      ISP
+             distribution network
+
+
+
+   Hybrid fiber coax (HFC): fiber + coaxial cable
+      asymmetric: up to 30Mbps downstream transmission rate, 2
+       Mbps upstream transmission rate
+   network of cable, fiber attaches homes to ISP router
+      homes share access network to cable headend
+Access net: digital subscriber line (DSL)
+Digital subscriber line (DSL) makes use of the its wired local phone access of local
+telephone company (telco).
+
+                                          central office   telephone
+                                                           network
+
+
+                    DSL splitter
+                   modem                  DSLAM
+
+                                                                  ISP
+            voice, data transmitted
+      at different frequencies over DSL access
+    dedicated line to central office multiplexer
+
+ use existing telephone line to central office DSLAM
+     data over DSL phone line goes to Internet
+     voice over DSL phone line goes to telephone net
+ < 2.5 Mbps upstream transmission rate (typically < 1 Mbps)
+ < 24 Mbps downstream transmission rate (typically < 10 Mbps)
+ Access net: home network
+          wireless
+          devices
+
+
+
+
+                                               to/from headend or central
+                                                         office
+often combined
+   in single box
+
+
+                                          cable or DSL modem
+
+      wireless access       router, firewall
+     point (54 Mbps)
+                        wired Ethernet (100 Mbps)
+Wireless access networks
+ Shared wireless access network connects end systems to router
+     via base station aka “access point”
+
+Wireless LANs:                            Wide-area wireless access
+   within building (100 ft)                 provide by telco (cellular) operator
+   802.11b/g/n/ac (WiFi): 11, 54, 800,      10 Mbps, 100Mbps, 10Gbps
+    1733 Mbps transmission rate              3G, 4G, 5G
+
+
+
+
+                  to Internet
+                                                                  to Internet
+Enterprise access networks
+On university campuses, companies, and home settings, a local area network
+(LAN) is used to connect an end system to the edge router.
+
+
+
+
+                                                                institutional link to
+                                                                   ISP (Internet)
+                                                               institutional router
+
+                           Ethernet                    institutional mail,
+                            switch                        web servers
+
+   Companies, universities, etc.
+   Mix of wired, wireless link technologies, connecting a mix of switches and routers
+    (we’ll cover differences shortly)
+     • Ethernet: wired access at 100Mbps, 1Gbps, 10Gbps
+     • WiFi: wireless access points at 11, 54, 450 Mbps
+Access networks: data center networks
+
+                                                      mobile network
+ high-bandwidth links (10s to 100s                                          national or global ISP
+  Gbps) connect hundreds to thousands
+  of servers together, and to Internet
+
+
+                                                                  local or
+                                                                  regional
+                                                                  ISP
+                                                  home network                       content
+                                                                                     provider
+                                                                                     network    datacenter
+                                                                                                network
+
+
+
+
+ Courtesy: Massachusetts Green High Performance   enterprise
+ Computing Center (mghpcc.org)                          network
+Physical media
+ bit: propagates between
+  transmitter/receiver pairs
+ physical link: what lies         Twisted pair (TP)
+  between transmitter & receiver   Two insulated copper wires
+ guided media:                     Usually used for LAN
+    signals propagate in solid     Category 5: 100 Mbps, 1 Gpbs
+                                   Ethernet
+      media: copper, fiber, coax
+                                    Category 6: 10Gbps
+ unguided media:
+    signals propagate freely,
+      e.g., radio
+Physical media: coax, fiber
+ Coaxial cable:                       Fiber optic cable:
+  two concentric copper conductors      glass fiber carrying light pulses, each
+                                          pulse a bit
+  Common in cable television
+                                         high-speed operation:
+   systems; shared medium
+                                            high-speed point-to-point
+  broadband:                                 transmission (e.g., 10’s-100’s Gpbs
+     multiple channels on cable              transmission rate)
+     cable Internet access              low error rate:
+                                            repeaters spaced far apart
+                                            immune to electromagnetic noise
+Physical media: radio
+ Wireless Radio                        Radio link types:
+  signal carried in electromagnetic    Wireless LAN (WiFi)
+   spectrum                               • 10-100’s Mbps; 10’s of meters
+  no physical “wire”                   wide-area (e.g., 4G/5G cellular)
+                                          • 100’s Mbps (4G/5G) over ~10 Km
+  Bidirectional; broadcast
+                                        Bluetooth: cable replacement
+  propagation environment effects:       •   short distances, limited rates
+     reflection                        terrestrial microwave
+     obstruction by objects              • point-to-point; 45 Mbps channels
+                                        satellite
+     interference                        • up to < 100 Mbps (Starlink)
+                                            downlink
+                                          • 270 msec end-end delay
+                                              (geostationary)
+Chapter 1: roadmap
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+    • end systems, access networks, links
+ 1.3 network core
+    • packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+ 1.7 history
+The network core
+The mesh of packet switches and
+links that interconnects the
+Internet’s end systems.
+
+Packet switching:
+ Internet
+ not reserved (on demand); may
+  wait
+
+Circuit switching:
+ telephone
+ reserved
+The network core
+Packet switching:
+Hosts break long messages into packets;
+each packet is forwarded independently
+• store-and-forward
+• each packet is transmitted at full link
+   capacity
+• not reserved → queueing delay and
+   packet loss
+
+Forward packets from one router to the next,
+across links on path from source to
+destination → routing and forwarding
+Packet switching: forwarding and routing
+
+
+                                 Routing
+                                Algorithm             Routing:
+Forwarding:                 Forwarding Table           global action:
+local action: move
+                           Header value output link
+                                  0100    3
+                                                        determine source-
+arriving packets from             0101
+                                  0111
+                                          2
+                                          2
+                                                        destination paths
+router’s input link to            1001    1             taken by packets
+appropriate router                                     routing algorithms
+output link                                       1
+
+                                              3 2
+                                     11
+                                   01
+
+
+
+
+            destination address in arriving
+            packet’s header
+routing
+
+
+
+          Introduction: 1-62
+             forwarding
+forwarding
+
+
+
+
+             Introduction: 1-63
+Packet-switching: store-and-forward
+
+ L bits
+ per packet
+
+              32 1
+     source                                                        destination
+                       R bps                   R bps
+
+  Store and forward: entire packet must arrive at router before it can be
+   transmitted on next link
+  Takes L/R seconds to transmit (push out) L-bit packet into link at R bps
+
+ Example:                                            more on delay shortly …
+  L = 7.5 Mbits；R = 1.5 Mbps
+  One-hop transmission delay = L/R = 5 sec
+  End-end delay = 2L/R (assuming zero propagation delay)
+ How about one packet of length L sending over a path of N links, each of rate R?
+Packet-switching: queueing
+                R = 100 Mb/s
+        A                                                   C
+
+
+                                                           D
+            B                      R = 1.5 Mb/s
+                                                                  E
+                    queue of packets
+                 waiting for transmission
+                     over output link
+
+
+
+
+Output buffer stores packets that the router is about to send into that link.
+
+Queueing occurs when work arrives faster than it can be serviced:
+Packet switching: delay and packet loss
+                                                                C
+   A         R = 100 Mb/s
+
+                                                                          D
+                                 R = 15 Mb/s
+     B
+                  queue of packets                                               E
+                  waiting for output
+                         link
+
+Output buffer stores packets that the router is about to send into that link.
+If arrival rate (in bits) to link exceeds transmission rate of link for a period of
+time:
+      packets will queue, wait to be transmitted on link  queuing delay
+      packets can be dropped (lost) if memory (buffer) fills up  packet loss
+The network core
+The mesh of packet switches and
+links that interconnects the
+Internet’s end systems.
+
+Packet switching:
+ Internet
+ not reserved
+
+
+Circuit switching:
+ telephone
+ reserved
+Alternative core: circuit switching
+Packet switching: on demand; may wait
+
+Circuit switching: end-end resources
+reserved for “call” between source and
+destination; guaranteed rate
+ (buffer, link, transmission rate)
+ commonly used in traditional telephone
+  networks
+
+In diagram, each link has four circuits.
+      call gets 2nd circuit in top link and 1st circuit
+       in right link.
+ dedicated resources: no sharing
+      a fraction of each link’s capacity
+      circuit-like; guaranteed constant rate
+ circuit segment idle if not used by call (no
+    sharing)
+Circuit switching: FDM versus TDM
+Frequency Division
+Multiplexing (FDM)
+    Optical, electromagnetic               4 users
+
+
+
+                               frequency
+
+
+    frequencies divided into
+    (narrow) frequency
+    bands  bandwidth
+   At max rate of that
+    narrow band
+                                           time
+Time Division
+Multiplexing (TDM)
+                               frequency
+
+
+
+ Time divided into slots
+ At maximum rate of
+  (wider) frequency
+  band, but only during
+  its time slot(s)
+                                           time
+Next Lecture
+
+ 1.1 what is the Internet?
+ 1.2 network edge
+     end systems, access networks, links
+ 1.3 network core
+     packet switching, circuit switching, network structure
+ 1.4 delay, loss, throughput in networks
+ 1.5 protocol layers, service models
+ 1.6 networks under attack: security
+

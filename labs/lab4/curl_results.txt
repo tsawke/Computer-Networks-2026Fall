@@ -1,0 +1,566 @@
+=== original: Range=None; exit=0 ===
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:08 GMT
+Content-type: text/plain
+Content-Length: 10
+Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+0123456789
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 4458 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:08 GMT
+
+< Content-type: text/plain
+
+< Content-Length: 10
+
+< Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+< 
+
+{ [10 bytes data]
+
+100    10  100    10    0     0   4159      0 --:--:-- --:--:-- --:--:--  5000
+* shutting down connection #0
+
+
+=== original: Range=x=0-1; exit=0 ===
+HTTP/1.0 206 Partial Content
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:08 GMT
+Accept-Ranges: bytes
+Content-Range: bytes 0-1/10
+Content-Length: 2
+
+01
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 4459 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:x=0-1
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 206 Partial Content
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:08 GMT
+
+< Accept-Ranges: bytes
+
+< Content-Range: bytes 0-1/10
+
+< Content-Length: 2
+
+< 
+
+{ [2 bytes data]
+
+100     2  100     2    0     0    825      0 --:--:-- --:--:-- --:--:--  1000
+* shutting down connection #0
+
+
+=== original: Range=x=11-; exit=0 ===
+HTTP/1.0 416 Range Not Satisfiable
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:08 GMT
+Content-Range: bytes */10
+
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 4460 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:x=11-
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 416 Range Not Satisfiable
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:08 GMT
+
+< Content-Range: bytes */10
+
+< 
+
+{ [0 bytes data]
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* shutting down connection #0
+
+
+=== original: Range=Bytes=0-1; exit=0 ===
+HTTP/1.0 206 Partial Content
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:08 GMT
+Accept-Ranges: bytes
+Content-Range: bytes 0-1/10
+Content-Length: 2
+
+01
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 14819 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:Bytes=0-1
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 206 Partial Content
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:08 GMT
+
+< Accept-Ranges: bytes
+
+< Content-Range: bytes 0-1/10
+
+< Content-Length: 2
+
+< 
+
+{ [2 bytes data]
+
+100     2  100     2    0     0    764      0 --:--:-- --:--:-- --:--:--  1000
+* shutting down connection #0
+
+
+=== original: Range=bytes=0-1; exit=0 ===
+HTTP/1.0 206 Partial Content
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Accept-Ranges: bytes
+Content-Range: bytes 0-1/10
+Content-Length: 2
+
+01
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 14820 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:bytes=0-1
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 206 Partial Content
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Accept-Ranges: bytes
+
+< Content-Range: bytes 0-1/10
+
+< Content-Length: 2
+
+< 
+
+{ [2 bytes data]
+
+100     2  100     2    0     0    910      0 --:--:-- --:--:-- --:--:--  1000
+* shutting down connection #0
+
+
+=== original: Range=bytes=11-; exit=0 ===
+HTTP/1.0 416 Range Not Satisfiable
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-Range: bytes */10
+
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:4442...
+* Established connection to 127.0.0.1 (127.0.0.1 port 4442) from 127.0.0.1 port 14821 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:4442
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:bytes=11-
+
+> 
+
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 416 Range Not Satisfiable
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-Range: bytes */10
+
+< 
+
+{ [0 bytes data]
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* shutting down connection #0
+
+
+=== fixed: Range=None; exit=0 ===
+HTTP/1.1 200 OK
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-type: text/plain
+Content-Length: 10
+Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+0123456789
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5612 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 200 OK
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-type: text/plain
+
+< Content-Length: 10
+
+< Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+< 
+
+{ [10 bytes data]
+
+100    10  100    10    0     0   4535      0 --:--:-- --:--:-- --:--:--  5000
+* Connection #0 to host 127.0.0.1:5596 left intact
+
+
+=== fixed: Range=x=0-1; exit=0 ===
+HTTP/1.1 200 OK
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-type: text/plain
+Content-Length: 10
+Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+0123456789
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5613 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:x=0-1
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 200 OK
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-type: text/plain
+
+< Content-Length: 10
+
+< Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+< 
+
+{ [10 bytes data]
+
+100    10  100    10    0     0   4089      0 --:--:-- --:--:-- --:--:--  5000
+* Connection #0 to host 127.0.0.1:5596 left intact
+
+
+=== fixed: Range=x=11-; exit=0 ===
+HTTP/1.1 200 OK
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-type: text/plain
+Content-Length: 10
+Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+0123456789
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5614 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:x=11-
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 200 OK
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-type: text/plain
+
+< Content-Length: 10
+
+< Last-Modified: Tue, 29 Sep 2026 07:31:08 GMT
+
+< 
+
+{ [10 bytes data]
+
+100    10  100    10    0     0   4284      0 --:--:-- --:--:-- --:--:--  5000
+* Connection #0 to host 127.0.0.1:5596 left intact
+
+
+=== fixed: Range=Bytes=0-1; exit=0 ===
+HTTP/1.1 206 Partial Content
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-Type: text/plain
+Accept-Ranges: bytes
+Content-Range: bytes 0-1/10
+Content-Length: 2
+
+01
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5615 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:Bytes=0-1
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 206 Partial Content
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-Type: text/plain
+
+< Accept-Ranges: bytes
+
+< Content-Range: bytes 0-1/10
+
+< Content-Length: 2
+
+< 
+
+{ [2 bytes data]
+
+100     2  100     2    0     0   1103      0 --:--:-- --:--:-- --:--:--  2000
+* Connection #0 to host 127.0.0.1:5596 left intact
+
+
+=== fixed: Range=bytes=0-1; exit=0 ===
+HTTP/1.1 206 Partial Content
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-Type: text/plain
+Accept-Ranges: bytes
+Content-Range: bytes 0-1/10
+Content-Length: 2
+
+01
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5616 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:bytes=0-1
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 206 Partial Content
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-Type: text/plain
+
+< Accept-Ranges: bytes
+
+< Content-Range: bytes 0-1/10
+
+< Content-Length: 2
+
+< 
+
+{ [2 bytes data]
+
+100     2  100     2    0     0   1012      0 --:--:-- --:--:-- --:--:--  2000
+* Connection #0 to host 127.0.0.1:5596 left intact
+
+
+=== fixed: Range=bytes=11-; exit=0 ===
+HTTP/1.1 416 Range Not Satisfiable
+Server: SimpleHTTP/0.6 Python/3.13.9
+Date: Tue, 29 Sep 2026 07:31:09 GMT
+Content-Range: bytes */10
+Content-Length: 0
+
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5596...
+* Established connection to 127.0.0.1 (127.0.0.1 port 5596) from 127.0.0.1 port 5617 
+* using HTTP/1.x
+> GET /test_range.txt HTTP/1.1
+
+> Host: 127.0.0.1:5596
+
+> User-Agent: curl/8.16.0
+
+> Accept: */*
+
+> Range:bytes=11-
+
+> 
+
+* Request completely sent off
+< HTTP/1.1 416 Range Not Satisfiable
+
+< Server: SimpleHTTP/0.6 Python/3.13.9
+
+< Date: Tue, 29 Sep 2026 07:31:09 GMT
+
+< Content-Range: bytes */10
+
+< Content-Length: 0
+
+< 
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Connection #0 to host 127.0.0.1:5596 left intact

@@ -1,0 +1,2590 @@
+[
+  {
+    "text": "Application layer · CS305 Review",
+    "context": "html/head/title"
+  },
+  {
+    "text": "Skip to the lesson",
+    "context": "html/body/a"
+  },
+  {
+    "text": "Computer Networks · Midterm Review",
+    "context": "html/body/header/a"
+  },
+  {
+    "text": "Chapter navigation",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "Overview",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Introduction",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Application layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Transport layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "01. Applications, processes and sockets",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "02. HTTP messages and the web",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "03. HTTP timing and connection reuse",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "04. Cookies and web caching",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "05. HTTP versions and email",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "06. DNS: names, records and lookup",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "07. File distribution and BitTorrent",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "08. Streaming and content delivery",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "09. UDP and TCP socket examples",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Computer",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "Networks",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "CS305 · Midterm Review",
+    "context": "div/aside/a/small"
+  },
+  {
+    "text": "On this page",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "A course-aligned study guide.",
+    "context": "body/div/aside/p"
+  },
+  {
+    "text": "All chapters",
+    "context": "div/aside/p/a"
+  },
+  {
+    "text": "Computer Networks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Study guide / Application layer",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Connect applications.",
+    "context": "header/div/div/h1"
+  },
+  {
+    "text": "Trace every request.",
+    "context": "div/div/h1/span"
+  },
+  {
+    "text": "Follow web, email, DNS and file distribution from the application to the transport service. The current midterm includes content through section 3.4.",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "Start the lesson →",
+    "context": "div/div/div/a"
+  },
+  {
+    "text": "DNS → connection → response",
+    "context": "header/div/div/strong"
+  },
+  {
+    "text": "Count each event under the assumptions stated in the question.",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "guided topics",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Original lecture pages and questions",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Self-checks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Key terminology",
+    "context": "main/div/details/summary"
+  },
+  {
+    "text": "Internet Protocol (IP); Transmission Control Protocol (TCP); User Datagram Protocol (UDP); Hypertext Transfer Protocol (HTTP); Domain Name System (DNS); round-trip time (RTT); acknowledgment (ACK); Frequency Division Multiplexing (FDM); Time Division Multiplexing (TDM); peer-to-peer (P2P); Go-Back-N (GBN); Selective Repeat (SR); Simple Mail Transfer Protocol (SMTP); top-level domain (TLD); Content Delivery Network (CDN); Dynamic Adaptive Streaming over HTTP (DASH). QUIC is the protocol name; “Quick UDP Internet Connections” is its historical expansion.; Hypertext Markup Language (HTML); Internet Message Access Protocol (IMAP); Post Office Protocol version 3 (POP3); time to live (TTL); Digital Subscriber Line (DSL); Internet Service Provider (ISP); Internet Exchange Point (IXP); Open Systems Interconnection (OSI); negative acknowledgment (NAK); reliable data transfer (rdt); local area network (LAN); distributed denial of service (DDoS); Uniform Resource Locator (URL).",
+    "context": "main/div/details/p"
+  },
+  {
+    "text": "Applications, processes and sockets",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Who talks to whom?",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A network application consists of processes on hosts exchanging messages. In a",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "client–server",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "architecture an always-on server offers a stable service; clients initiate contact. In",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "peer-to-peer",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "(P2P) systems peers can both request and supply resources. A single peer can act as a client in one exchange and a server in another.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "A client sends a request to a server, which sends a response",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Client process → request → Server process",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Client process ← response ← Server process",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Week 3 · client–server original slide, physical PDF page 24",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · client–server · PDF physical page 24 · printed slide 2-24. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · client–server",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 24; printed slide 2-24. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Open the original PDF at this page ↗",
+    "context": "div/details/p/a"
+  },
+  {
+    "text": "Original source · Week 3 · peer-to-peer",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 25; printed slide 2-25. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · peer-to-peer original slide, physical PDF page 25",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 1, Q2",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Tap the image to enlarge. The image reproduces the question; explanations on this page are study notes.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original assignment 1 question 2",
+    "context": "img @alt"
+  },
+  {
+    "text": "Processes, sockets and addresses",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "socket",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "is the interface between an application process and transport. An Internet Protocol (IP) address locates a host and a port identifies the intended receiving socket under the transport demultiplexing rules. Multiple processes can run on one host.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "An application protocol specifies message types, syntax, semantics and rules for sending and responding. It is one component of an application: a browser and web server also implement interfaces and logic.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · sockets original slide, physical PDF page 29",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · sockets · PDF physical page 29 · printed slide 2-29. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · sockets",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 29; printed slide 2-29. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · address and port",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 30; printed slide 2-30. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · address and port original slide, physical PDF page 30",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · application protocols",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 39; printed slide 2-39. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · application protocols original slide, physical PDF page 39",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · application-protocol definition",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 40; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · application-protocol definition original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Choose a transport service",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Applications differ in reliability, timing, throughput and security needs. Transmission Control Protocol (TCP) supplies a reliable, ordered byte stream, connection establishment, flow control and congestion control; User Datagram Protocol (UDP) supplies connectionless datagrams without TCP’s reliability or ordering guarantees. Neither protocol by itself guarantees a deadline, a minimum throughput or encryption.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · service requirements original slide, physical PDF page 32",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · service requirements · PDF physical page 32 · printed slide 2-32. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · service requirements",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 32; printed slide 2-32. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · transport services",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 35; printed slide 2-35. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · transport services original slide, physical PDF page 35",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · transport service overview",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 32; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 6 · transport service overview original slide, physical PDF page 32",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 1, Q3",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 3",
+    "context": "img @alt"
+  },
+  {
+    "text": "Match requirements to an application",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "File transfer, email and web documents require loss-free delivery in the lecture’s application model; their throughput requirements are elastic. Interactive games and real-time audio/video are sensitive to low delay and may tolerate some loss. Streaming needs enough sustained delivery for playout, with a larger delay allowance than live interaction. Choose a service from the application’s actual requirements rather than treating UDP as automatically preferable for every media application.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Requirement",
+    "context": "table/thead/tr/th"
+  },
+  {
+    "text": "Decision to make",
+    "context": "table/thead/tr/th"
+  },
+  {
+    "text": "Reliable transfer",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Can the application tolerate missing data?",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Throughput",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Does it need a minimum rate, or can it adapt?",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Timing",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "What delay makes the application ineffective?",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Security",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Does it need confidentiality, integrity or endpoint authentication?",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "A hybrid architecture can combine centralized discovery or coordination with peer-to-peer exchanges. Open application protocols publish their rules for interoperability; proprietary protocols keep some rules controlled by a vendor.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · timing and security original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · timing and security · PDF physical page 33 · printed slide 2-33. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · timing and security",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 33; printed slide 2-33. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · application requirements",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 34; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · application requirements original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · hybrid architecture",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 26; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · hybrid architecture original slide, physical PDF page 26",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · protocol rules",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 3 · protocol rules original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Securing a TCP-based application",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "The course presents",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Transport Layer Security (TLS)",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "as libraries used by the application over TCP. TLS adds encryption, integrity and endpoint authentication; sending a password into an ordinary TCP socket alone leaves it in cleartext. TLS security services are separate from TCP’s reliable-delivery service.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · securing TCP original slide, physical PDF page 37",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · securing TCP · PDF physical page 37 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · securing TCP",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 37; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Watch for this.",
+    "context": "section/div/aside/strong"
+  },
+  {
+    "text": "The model describes TCP and UDP services already introduced in the application-layer slides; later TCP mechanics are beyond the section 3.4 cutoff.",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "The host is addressed by IP; the port is used for transport demultiplexing.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Check your understanding",
+    "context": "section/div/form/h3"
+  },
+  {
+    "text": "Which identifies a receiving process or socket at a host?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "A transport port together with the relevant addressing context",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The cable length alone",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The page title",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Check answer",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "Reset",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "HTTP messages and the web",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Requests and responses",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Hypertext Transfer Protocol (HTTP) is a request–response application protocol. A browser requests an object from a server; a page can consist of a base HTML object and several referenced objects. The course’s HTTP/1.x model uses TCP.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "HTTP message structure",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Request line → headers → empty line → optional body",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Status line → headers → empty line → optional body",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "A request line contains a method, target and HTTP version.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "identifies the requested server name, not the browser’s IP address. A response status line contains a status code; an absent response body is possible, including for HEAD and particular status codes.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · web objects original slide, physical PDF page 43",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · web objects · PDF physical page 43 · printed slide 2-43. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · web objects",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 43; printed slide 2-43. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · request example",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 55; printed slide 2-55. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · request example original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · request format",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 56; printed slide 2-56. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · request format original slide, physical PDF page 56",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · response format",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 61; printed slide 2-61. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · response format original slide, physical PDF page 61",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · status codes",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 62; printed slide 2-62. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · status codes original slide, physical PDF page 62",
+    "context": "img @alt"
+  },
+  {
+    "text": "Methods and status",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "GET",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "requests a representation.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "HEAD",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "asks for the response headers without the corresponding response body.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "POST",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "submits a representation for processing. Typical status codes include 200 success, 301 redirect, 400 bad request, 404 not found and 505 unsupported HTTP version. Follow the request/response fields and conditions rather than assuming every response carries a body.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · methods original slide, physical PDF page 57",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · methods · PDF physical page 57 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · methods",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 57; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Identify the field before interpreting it",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A request’s",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "selects the server host and",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "describes the client software;",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "concerns connection handling. In the response example,",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "identifies the representation type,",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "gives the body length in bytes, and",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "supports later cache validation. Carriage Return and Line Feed (CRLF) delimit message lines; an empty line separates headers from a body when one is present.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "In the course’s form examples, GET puts form input in the request target while POST sends it in the body. The method name, a display line wrap and the actual CRLF boundary convey different information.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · request fields original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · request fields · PDF physical page 55 · printed slide 2-55. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · request fields",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 3 · form input",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 59; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · form input original slide, physical PDF page 59",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · response fields",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 3 · response fields original slide, physical PDF page 61",
+    "context": "img @alt"
+  },
+  {
+    "text": "Read a captured request",
+    "context": "section/div/article/h3"
+  },
+  {
+    "text": "Original Assignment 1 Q6(i), with the source’s visual line wrapping rejoined at the stated CRLF boundaries.",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "Original source · Assignment 1, Q6",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 6",
+    "context": "img @alt"
+  },
+  {
+    "text": "Work through the solution",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "The request target is /cs453/index.html and Host is gaia.cs.umass.edu, so the URL is http://gaia.cs.umass.edu/cs453/index.html.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "The request line specifies HTTP/1.1. Connection: keep-alive requests a persistent connection.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "The HTTP text does not supply the client IP address. User-Agent reports Netscape/7.2 on Windows NT 5.1, with Mozilla/5.0 as a compatibility identifier. A server can use this information to select a compatible representation.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "Read Host as the server name; recover the client address from appropriate network-layer information, not this Host header.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "The question’s PDF wraps some header text across visual lines; the literal CRLF markers, not a display wrap, determine message-line boundaries.",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "Host identifies the requested server host; the browser IP is not given by this HTTP header.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "What is the Host field in the supplied HTTP request?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The requested server host",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The client IP address",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The transport sequence number",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "HTTP timing and connection reuse",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Non-persistent and persistent connections",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "In the lecture model, a non-persistent TCP connection is used for at most one HTTP object. A new connection costs one round-trip time (RTT) to establish, then one RTT for the request and first response, plus object transmission time. Persistent HTTP reuses the connection; the schedule depends on whether requests are pipelined or serial.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "One connection setup RTT then one request response RTT",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "DNS lookup → TCP setup:",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "→ HTTP request/response:",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "→ object",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "The RTT is a round-trip time between the endpoints; DNS lookup time can include several separate DNS RTTs and must be counted independently.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · HTTP connections original slide, physical PDF page 49",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · HTTP connections · PDF physical page 49 · printed slide 2-49. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · HTTP connections",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 49; printed slide 2-49. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · HTTP response time",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 52; printed slide 2-52. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · HTTP response time original slide, physical PDF page 52",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 3 · persistent HTTP",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 53; printed slide 2-53. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · persistent HTTP original slide, physical PDF page 53",
+    "context": "img @alt"
+  },
+  {
+    "text": "For one object of length",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "on an effective transmission link of rate",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", the lecture response-time model is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "after DNS. In the small-object exercises, the transmission term is ignored. The following generalization of the assignment uses",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "embedded objects and at most",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "parallel new connections after the base object:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "This batch model assumes",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "and integer",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", equal RTTs, no extra DNS lookups and negligible transmission time. It includes the base object only once.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Web page with eight embedded objects",
+    "context": "section/div/article/h3"
+  },
+  {
+    "text": "Assignment 1 Q8. Let",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "be the sum of DNS lookup round-trip times and",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "the host-to-web-server round-trip time. Objects are small, transmission time is ignored, all are on the same server; the base HTML object arrives before its references are fetched.",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "Original source · Assignment 1, Q8",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 8",
+    "context": "img @alt"
+  },
+  {
+    "text": "One base object takes",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": ": DNS, one TCP setup RTT and one request/response RTT.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "With no parallel non-persistent connections, fetch the base and then eight objects:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "With five parallel connections, the eight objects take",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "batches; each batch costs",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "On one persistent connection, a pipelined batch gives",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": ". If eight requests are serial with no pipelining,",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": ". The prompt does not specify this distinction.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "State the persistent-connection scheduling assumption; parallel connections do not remove the initial base-object dependency.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "The course model uses \\(\\mathrm{RTT}_0\\) for setup and \\(\\mathrm{RTT}_0\\) for the HTTP request and response.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "How long is a single small object after DNS, with a new TCP connection?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Parallel connections",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Fetch the base object first, then fetch embedded objects in parallel groups. Assume a new connection per object, equal RTT, negligible transmission time, and exclude DNS time.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Embedded objects",
+    "context": "section/div/div/label"
+  },
+  {
+    "text": "Cookies and web caching",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Stateless HTTP and cookies",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "HTTP is stateless: its base request–response protocol does not itself retain a per-client session history. A server can issue a cookie identifier; the browser returns it on later matching requests, allowing the server to associate requests with a server-side record. A cookie can identify the record without containing the complete purchase history.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · HTTP cookies original slide, physical PDF page 64",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · HTTP cookies · PDF physical page 64 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · HTTP cookies",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 64; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · state with cookies",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 65; printed slide 2-65. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · state with cookies original slide, physical PDF page 65",
+    "context": "img @alt"
+  },
+  {
+    "text": "Follow the cookie and validate a cached object",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "The server sends an identifier using",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "; the browser stores it and returns it in",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "on applicable later requests. The server’s database links the identifier to shopping-cart or purchase records, addressing Assignment 1 Q6(ii). Tracking across requests also creates privacy concerns; the lecture’s legal discussion is historical course context.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "A conditional request carries",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ". An unchanged object yields",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "without the object body; a changed object yields a normal",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "response with the object. This avoids transferring a fresh copy when the cache’s version remains valid.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 3 · cookie exchange original slide, physical PDF page 66",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 3 · cookie exchange · PDF physical page 66 · printed slide 2-66. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 3 · cookie exchange",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 66; printed slide 2-66. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 3 · cookie uses and privacy",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 67; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 3 · cookie uses and privacy original slide, physical PDF page 67",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · conditional GET exchange",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 10; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · conditional GET exchange original slide, physical PDF page 10",
+    "context": "img @alt"
+  },
+  {
+    "text": "Cache hits and misses",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A web cache returns locally stored objects on a hit and fetches a missing object from its origin. A conditional GET lets a cache ask whether its stored version remains valid; a not-modified response allows reuse of that version. A hit probability",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "gives miss probability",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Browser → cache → hit: local response",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Browser → cache → miss: origin fetch → cache → browser",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Week 4 · web caches original slide, physical PDF page 3",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · web caches · PDF physical page 3 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · web caches",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 3; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 4 · conditional GET",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 9; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · conditional GET original slide, physical PDF page 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Access-link delay with and without caching",
+    "context": "section/div/article/h3"
+  },
+  {
+    "text": "Assignment 1 Q7. Use",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", request rate",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", access link",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", Internet delay",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", and hit probability",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ". The prompt supplies",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", where",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ". Assume negligible LAN and cache-hit response delay.",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "Original source · Week 4 · caching example",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "PDF physical page 5; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "Week 4 · caching example original slide, physical PDF page 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 1, Q7",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 7",
+    "context": "img @alt"
+  },
+  {
+    "text": "Without cache:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "The calculation uses unrounded intermediate values.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "Only misses use the access link:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "Average over all requests:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "under the stated model.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "The lecture caching example uses different numbers; use the numerical conditions from this assignment’s text and figure. The supplied delay model requires",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "; the",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "Internet delay applies to misses.",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "Only misses cross the access link: \\(\\beta_{\\mathrm{miss}}=(1-h)\\beta=6.4\\ \\mathrm{s}^{-1}\\).",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "What arrival rate crosses the access link if",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "of",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "requests hit the cache?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "HTTP versions and email",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "What HTTP/2 and HTTP/3 change",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "HTTP/1.1 can reuse a connection, but a large response can hold up later responses in a simple serial schedule. HTTP/2 divides objects into frames and interleaves them on one TCP connection, reducing that application-layer head-of-line blocking. Loss on the shared TCP byte stream can still delay multiple HTTP/2 streams. HTTP/3 uses QUIC over UDP with independently delivered streams; congestion control and reliability are provided above UDP.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 4 · HTTP/2 head-of-line blocking original slide, physical PDF page 14",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · HTTP/2 head-of-line blocking · PDF physical page 14 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · HTTP/2 head-of-line blocking",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 14; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 4 · HTTP/2 frame interleaving",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 15; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · HTTP/2 frame interleaving original slide, physical PDF page 15",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · remaining TCP head-of-line blocking",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 18; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · remaining TCP head-of-line blocking original slide, physical PDF page 18",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · HTTP/3 over QUIC and UDP",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 17; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · HTTP/3 over QUIC and UDP original slide, physical PDF page 17",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · QUIC features",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 20; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · QUIC features original slide, physical PDF page 20",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · QUIC error and congestion control",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 21; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · QUIC error and congestion control original slide, physical PDF page 21",
+    "context": "img @alt"
+  },
+  {
+    "text": "Connection establishment in the application-layer comparison",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "The lecture compares separate TCP and TLS establishment with QUIC’s combined transport and security establishment. Its new-connection diagram labels QUIC as a",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "handshake; a later connection can use a cached session ticket for the illustrated",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "resumption path. The latter requires prior session state; it is not the first-contact cost for an arbitrary server. Review these diagrams as the application-layer comparison, with detailed TCP mechanisms beyond the cutoff.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 4 · QUIC connection establishment original slide, physical PDF page 22",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · QUIC connection establishment · PDF physical page 22 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · QUIC connection establishment",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 22; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 4 · QUIC resumption",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 23; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · QUIC resumption original slide, physical PDF page 23",
+    "context": "img @alt"
+  },
+  {
+    "text": "Sending and accessing email",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A sender’s user agent submits mail to a mail service, and servers transfer mail using Simple Mail Transfer Protocol (SMTP). SMTP is a push protocol. The recipient may use a mail access protocol such as Internet Message Access Protocol (IMAP) or Post Office Protocol version 3 (POP3) to retrieve messages; webmail uses HTTP between browser and web service. SMTP traditionally uses TCP for the mail transfer described in class.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Sender → mail service → recipient mail service → recipient",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "SMTP transfer between servers; IMAP/POP3 or webmail for access",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Week 4 · mail delivery original slide, physical PDF page 31",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · mail delivery · PDF physical page 31 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · mail delivery",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 31; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 4 · SMTP",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 33; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · SMTP original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · mail access question",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 43; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · mail access question original slide, physical PDF page 43",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · mail access protocols",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 44; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · mail access protocols original slide, physical PDF page 44",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · webmail",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 47; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · webmail original slide, physical PDF page 47",
+    "context": "img @alt"
+  },
+  {
+    "text": "Read the SMTP exchange",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "The course’s SMTP model uses a TCP connection to port 25, a greeting/handshake phase, message transfer, then closure. Commands are text; replies contain a status code and phrase. Follow",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ", the message, then",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ". A line containing a dot, surrounded by CRLF delimiters, marks the end of the message data in the lecture example. A persistent connection can carry several messages.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "The lecture’s classic SMTP model requires message headers and body in the American Standard Code for Information Interchange (ASCII), so multimedia needs encoding for that model. HTTP is described as pull with objects in separate responses, whereas SMTP pushes a message that may contain several objects.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "and",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "are message headers, separate from the SMTP envelope commands",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ". Mail servers retain mailboxes and queue outgoing messages for retries, allowing a recipient’s personal device to be offline.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 4 · SMTP commands and encoding original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · SMTP commands and encoding · PDF physical page 34 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · SMTP commands and encoding",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 4 · SMTP interaction",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 35; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · SMTP interaction original slide, physical PDF page 35",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · SMTP and HTTP comparison",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 36; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · SMTP and HTTP comparison original slide, physical PDF page 36",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · always-on mail servers",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 38; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · always-on mail servers original slide, physical PDF page 38",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · outgoing mail retries",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 39; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · outgoing mail retries original slide, physical PDF page 39",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 4 · mail message format",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 41; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · mail message format original slide, physical PDF page 41",
+    "context": "img @alt"
+  },
+  {
+    "text": "Compare POP3 and IMAP",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Post Office Protocol version 3 (POP3) has authorization, transaction and update phases in the lecture.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "lists messages,",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "retrieves one and",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "marks one for deletion; the update follows",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ". Download-and-delete and download-and-keep give different access from a later device. POP3’s course model is stateless across sessions.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Internet Message Access Protocol (IMAP) keeps folders and the mapping of message identifiers to folders on the server across sessions, and can retrieve message components. This supports consistent organization across devices. Both serve mail access; server-to-server delivery uses SMTP.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 4 · POP3 phases original slide, physical PDF page 45",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · POP3 phases · PDF physical page 45 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · POP3 phases",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 45; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 4 · POP3 and IMAP",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 46; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 4 · POP3 and IMAP original slide, physical PDF page 46",
+    "context": "img @alt"
+  },
+  {
+    "text": "SMTP pushes mail between mail services; an access protocol retrieves mail for the recipient.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Which protocol is used for server-to-server mail transfer in the lecture model?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "SMTP",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "HTTP Host",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "UDP checksum",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "DNS: names, records and lookup",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "A distributed name service",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "The Domain Name System (DNS) translates names and supplies other records through a distributed hierarchy. The client ordinarily sends its query to its configured local resolver. If the answer is absent from cache, the resolver can contact root, top-level-domain (TLD) and authoritative name servers. A cached answer is subject to its time-to-live (TTL); not every lookup traverses every tier.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Client asks a local resolver, which separately queries root, top-level domain and authoritative servers",
+    "context": "div @aria-label"
+  },
+  {
+    "text": "Client ↔ local resolver",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Local resolver ↔ root; local resolver ↔ TLD; local resolver ↔ authoritative server",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Week 4 · DNS hierarchy original slide, physical PDF page 57",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 4 · DNS hierarchy · PDF physical page 57 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 4 · DNS hierarchy",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · local DNS server",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · local DNS server original slide, physical PDF page 15",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DNS caching",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DNS caching original slide, physical PDF page 18",
+    "context": "img @alt"
+  },
+  {
+    "text": "Why DNS is distributed",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "DNS supplies hostname-to-address translation, host aliasing, mail-server aliasing and load distribution. A single centralized database would create a single point of failure, excessive traffic, long delays for distant users and difficult maintenance. Root servers guide resolution toward a top-level domain; authoritative servers hold a domain’s records. The local resolver is the host’s configured DNS contact and uses caching, though it is not strictly one of the hierarchy’s authoritative tiers.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "A cached record has a time to live (TTL), after which a resolver must obtain fresh information. Caching speeds later queries but means a changed authoritative record may not be visible everywhere immediately.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · DNS services original slide, physical PDF page 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · DNS services · PDF physical page 5 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · DNS services",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · DNS query transport",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 6; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · DNS query transport original slide, physical PDF page 6",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DNS structure",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DNS structure original slide, physical PDF page 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · caching and updates",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · caching and updates original slide, physical PDF page 18",
+    "context": "img @alt"
+  },
+  {
+    "text": "Iterative and recursive queries",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "With an",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "iterative",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "query, a server can reply with a referral, leaving the requester to contact the next server. With a",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "recursive",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": "query, the queried server is asked to obtain an answer for the requester. A common teaching example has the host ask its local resolver recursively and that resolver perform iterative queries; the actual delegation depends on configuration and cache state.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "DNS records include A (name → IPv4 address), NS (domain → authoritative name server), CNAME (alias → canonical name), and MX (domain → mail server name). The lecture uses UDP datagrams to destination port 53 for conventional DNS queries; DNS can also use TCP under appropriate circumstances.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · iterative DNS original slide, physical PDF page 16",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · iterative DNS · PDF physical page 16 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · iterative DNS",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 16; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 5 · recursive DNS",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · recursive DNS original slide, physical PDF page 17",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DNS resource records",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DNS resource records original slide, physical PDF page 20",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DNS service",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DNS service original slide, physical PDF page 6",
+    "context": "img @alt"
+  },
+  {
+    "text": "Read a DNS response and publish a name",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A DNS query and its reply use the same message format. The reply repeats the query’s identification number. Header flags distinguish query/reply, recursion desired, recursion available and authoritative answers; counts give the numbers of questions and resource records. The sections are questions, answers, authority and additional information.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "An answer to an MX query can name the mail server while an additional A record supplies its address. A referral can have no answer records but supply NS records in authority and helpful name-server addresses in additional information. Keep an authoritative answer distinct from a referral or a cached answer.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "To publish a new domain in the lecture example, register it and give the registrar the authoritative name-server names and addresses. The parent receives NS records and the required name-server address information; the authoritative server holds the site’s A record. The resource-record tuple is",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ", and the type determines the meanings of name and value.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "DNS attacks discussed in class include overwhelming servers with distributed denial-of-service traffic, intercepting queries and forging replies, and poisoning cached records. These are introductory threat categories; no additional security protocol chapter is implied.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · DNS header original slide, physical PDF page 22",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · DNS header · PDF physical page 22 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · DNS header",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · DNS sections",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DNS sections original slide, physical PDF page 23",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · authoritative answer versus referral",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 24; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · authoritative answer versus referral original slide, physical PDF page 24",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · MX answer and additional A record",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 25; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · MX answer and additional A record original slide, physical PDF page 25",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · inserting DNS records",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 27; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · inserting DNS records original slide, physical PDF page 27",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · registrar and authoritative records",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 28; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · registrar and authoritative records original slide, physical PDF page 28",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DNS attacks",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 29; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · DNS attacks original slide, physical PDF page 29",
+    "context": "img @alt"
+  },
+  {
+    "text": "DNS plus HTTP timing",
+    "context": "section/div/article/h3"
+  },
+  {
+    "text": "Adapted from Assignment 1 Q8(i): suppose three uncached sequential DNS queries each take 10 ms and the web-server RTT is also 10 ms. Fetch one small object over a new TCP connection; ignore transmission and processing.",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "Original source · Week 5 · iterative lookup example",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Week 5 · iterative lookup example original slide, physical PDF page 16",
+    "context": "img @alt"
+  },
+  {
+    "text": "DNS lookup time:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "TCP setup plus HTTP request/response:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "Total:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": ". A cache hit or different query sequence changes",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "The answer is",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "under these explicitly added numbers and assumptions.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "The queried DNS server can return a referral and the requester follows it.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Who follows referrals in an iterative query?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The querying resolver",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The authoritative server on behalf of every client",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The HTTP server",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "File distribution and BitTorrent",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Client-server distribution",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Let file size",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "be in bits,",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "the number of peers, server upload capacity",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ", and",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "the minimum peer download capacity, both in bits/s. Under the ideal fluid model, the server sends",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "copies and the slowest peer receives",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "bits. Therefore:",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Assignment 1 Q9 constructs schedules achieving these bounds. If",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ", divide the server rate equally among peers. If",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ", send to each peer at",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "; the aggregate",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "stays within the server capacity and all finish within",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": ". Equality satisfies either schedule.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · client-server distribution original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · client-server distribution · PDF physical page 34 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · client-server distribution",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Assignment 1, Q9",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original assignment 1 question 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Peer-to-peer distribution",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "In a P2P model, the server must inject at least one copy; the slowest peer must still download one; and the total",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "bits received require aggregate upload from server and peers. For peer upload rates",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "This ideal fluid result assumes peers can redistribute data as it arrives, remain available, and no additional core-network bottleneck or overhead. The P2P formula supplements Q9, whose architecture is client–server.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · P2P distribution original slide, physical PDF page 35",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · P2P distribution · PDF physical page 35 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · P2P distribution",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · P2P bounds",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · P2P bounds original slide, physical PDF page 36",
+    "context": "img @alt"
+  },
+  {
+    "text": "Compare the two models",
+    "context": "section/div/article/h3"
+  },
+  {
+    "text": "Supplemental numerical example, based on the lecture models rather than the numerical data of Q9:",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": ", and each peer uploads at",
+    "context": "section/div/article/p"
+  },
+  {
+    "text": "Original source · Week 5 · client-server",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Week 5 · client-server original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · P2P",
+    "context": "div/article/details/summary"
+  },
+  {
+    "text": "Week 5 · P2P original slide, physical PDF page 36",
+    "context": "img @alt"
+  },
+  {
+    "text": "Client-server lower bounds:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "P2P lower bounds:",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "Under the ideal models,",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": ". Retain the maximum bound in each model.",
+    "context": "article/details/ol/li"
+  },
+  {
+    "text": "The bottleneck switches from server-only upload to aggregate upload in this example.",
+    "context": "div/article/details/p"
+  },
+  {
+    "text": "BitTorrent: exchanging chunks",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "BitTorrent divides a file into chunks. Peers discover other peers through a tracker, request chunks they lack, and can upload chunks already obtained. A rarest-first request policy prioritizes chunks least common among observed neighbors; tit-for-tat favors productive upload partners, while optimistic unchoking periodically probes another peer. The exact protocol behavior and availability are implementation dependent.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · BitTorrent chunks original slide, physical PDF page 39",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · BitTorrent chunks · PDF physical page 39 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · BitTorrent chunks",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · peer and tracker",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · peer and tracker original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · chunk requests",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · chunk requests original slide, physical PDF page 41",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · tit-for-tat",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 42; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · tit-for-tat original slide, physical PDF page 42",
+    "context": "img @alt"
+  },
+  {
+    "text": "In the lecture example, the peer sends to its four currently best upload partners, reevaluates that set every",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", and optimistically unchokes an additional randomly selected peer every",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". These numbers describe the taught example rather than a universal implementation rule. A peer with the complete file may leave or continue uploading; availability affects actual performance.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "At least one file copy must enter the peer system from the server.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Why does the P2P distribution model contain",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The server must inject at least one complete copy",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The server must upload",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "complete copies alone",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Every peer has unlimited download rate",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Streaming and content delivery",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Streaming, playout and adaptation",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A stored video is played while later data is still being fetched. Network delay varies, so the player buffers data before and during playout. A larger initial buffer can reduce interruptions but adds startup delay; it cannot prevent a stall if arrivals remain too slow.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Dynamic Adaptive Streaming over HTTP (DASH) stores a video as chunks encoded at multiple bit rates. The client measures or estimates available bandwidth and selects a version for each next chunk; the chosen bitrate can change over time.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · stored video original slide, physical PDF page 48",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · stored video · PDF physical page 48 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · stored video",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 48; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 5 · playout buffer",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 51; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · playout buffer original slide, physical PDF page 51",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DASH",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 52; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · DASH original slide, physical PDF page 52",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DASH client choices",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 54; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 5 · DASH client choices original slide, physical PDF page 54",
+    "context": "img @alt"
+  },
+  {
+    "text": "Video encoding and the DASH manifest",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Video is a sequence of images. Spatial coding reduces redundancy within an image; temporal coding reduces redundancy between frames. Constant Bit Rate (CBR) keeps the encoding rate fixed; Variable Bit Rate (VBR) changes it with content and coding. These describe encoding, while the network’s instantaneous delivery rate can still vary.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "The DASH server divides content into chunks, stores multiple encodings and publishes a manifest listing available chunks and their locations. The client chooses when to fetch the next chunk, its encoding rate and its server, using measured bandwidth and buffering state. A chunk’s playback duration differs from the time needed to download it.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 5 · video representation original slide, physical PDF page 45",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 5 · video representation · PDF physical page 45 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 5 · video representation",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 5 · spatial and temporal coding",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · spatial and temporal coding original slide, physical PDF page 46",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · CBR and VBR",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · CBR and VBR original slide, physical PDF page 47",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DASH manifest",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DASH manifest original slide, physical PDF page 52",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 5 · DASH client decisions",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 5 · DASH client decisions original slide, physical PDF page 54",
+    "context": "img @alt"
+  },
+  {
+    "text": "CDN placement and selection",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "A Content Delivery Network (CDN) stores copies on geographically distributed servers. The lecture contrasts",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "enter deep",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": ", placing many servers inside access networks near users, with",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "bring home",
+    "context": "div/div/p/strong"
+  },
+  {
+    "text": ", using fewer large clusters at internet exchange points. A selection mechanism directs a client to a cluster, often informed by DNS. Geographic proximity alone does not guarantee minimum delay or best available capacity.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "User → DNS / selection → chosen CDN server → video chunks",
+    "context": "section/div/div/div"
+  },
+  {
+    "text": "Week 6 · CDN placement original slide, physical PDF page 4",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 6 · CDN placement · PDF physical page 4 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · CDN placement",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 4; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 6 · CDN operation",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 8; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 6 · CDN operation original slide, physical PDF page 8",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · cluster selection",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · cluster selection original slide, physical PDF page 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Follow CDN selection",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "In the course diagram, the client first obtains a video URL from the provider. Resolution through its local DNS is directed toward the CDN’s name, the CDN’s authoritative DNS supplies a selected server address, and the client requests the video over HTTP. The slide labels this handoff using complete URLs as a teaching shorthand; DNS records resolve names and do not carry an HTTP path as an A-record address.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Choosing the geographically closest cluster can miss a better network path and ignores changing delay and available bandwidth. The lecture therefore discusses periodic probes of local DNS servers to measure delay and loss; some local DNS servers do not answer probes. Content placement, server selection and fetching the content are separate decisions.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 6 · CDN decisions original slide, physical PDF page 7",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 6 · CDN decisions · PDF physical page 7 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · CDN decisions",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 7; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 6 · CDN resolution and fetching",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · CDN resolution and fetching original slide, physical PDF page 8",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · cluster selection measurements",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · cluster selection measurements original slide, physical PDF page 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Enter deep pushes many CDN nodes near users inside access networks.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Which strategy places many CDN servers inside access networks?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Enter deep",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Bring home",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Stop-and-wait",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "UDP and TCP socket examples",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "UDP socket interaction",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "In the lecture example, a UDP client sends a datagram with the destination address and port; the server receives the message together with the sender’s address and port and uses them to reply. No transport handshake is required. Datagrams may be lost or arrive out of order.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 6 · UDP socket characteristics original slide, physical PDF page 13",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 6 · UDP socket characteristics · PDF physical page 13 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · UDP socket characteristics",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 13; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Original source · Week 6 · UDP interaction",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · UDP interaction original slide, physical PDF page 14",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · UDP server",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · UDP server original slide, physical PDF page 15",
+    "context": "img @alt"
+  },
+  {
+    "text": "TCP socket interaction",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "In the course example, the server creates a listening socket. A client connects to its address and port; the server accepts that connection and uses a new connection socket to exchange bytes with that client. A server can maintain several connection sockets associated with the same listening port. TCP provides an ordered byte stream; application message boundaries require application framing.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Week 6 · TCP sockets original slide, physical PDF page 17",
+    "context": "img @alt"
+  },
+  {
+    "text": "Week 6 · TCP sockets · PDF physical page 17 · printed slide number not verified. Open the image to zoom; the original PDF and other sources are below.",
+    "context": "div/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · TCP sockets",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Original source · Week 6 · TCP interaction",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 19; printed slide not verified. Tap the slide to enlarge.",
+    "context": "div/div/details/p"
+  },
+  {
+    "text": "Week 6 · TCP interaction original slide, physical PDF page 19",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · TCP server",
+    "context": "div/div/details/summary"
+  },
+  {
+    "text": "Week 6 · TCP server original slide, physical PDF page 20",
+    "context": "img @alt"
+  },
+  {
+    "text": "The service and socket examples are taught before the 3.4 cutoff. TCP’s detailed 3.5 sequence/ACK and connection-management mechanisms are outside this exam boundary. The notice does not establish whether lab code or command syntax is examined.",
+    "context": "div/section/div/aside"
+  },
+  {
+    "text": "The listening socket accepts; an accepted connection socket communicates with that client.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Which server socket handles an accepted TCP connection in the lecture example?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "The connection socket returned by accept",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "The listening socket alone for every connection",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "A DNS record",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "← Return to chapter overview",
+    "context": "main/div/div/a"
+  }
+]

@@ -1,0 +1,487 @@
+CS305 Lab 4
+HTTP(2) & Socket Programming(1)
+
+ Dept. Computer Science and Engineering
+ Southern University of Science and Technology
+
+
+example.invalid;
+example.invalid;
+
+
+
+
+                                          thanks to HHQ.Zhang, Qing.Wang
+TOPICS
+•   HTTP(2)
+     –   Connect and transfer encoding
+     –   Partial Content 206 vs Range Not Satisfiable 416
+     –   Stateless, session and cookies
+
+•   Socket Programming(1)
+     –   SOCK_STREAM (based on TCP)
+     –   Demos:
+           •    echo server, echo client, multithreading echo server, mimc HTTP server
+
+
+•   Tools: Browser/Curl, http.server, Wireshark, Python
+
+•   Practices
+     –   P1 on page 20, P2/p3 on page 29
+Part A.1
+Connection and transfer encoding
+• Connection management
+   – Non-persistent connection vs Persistent connection
+   – Connection field in HTTP header: close vs keep alive
+
+• Content-Length vs. Chunked transfer encoding
+   – Reducing latency of response
+  Connection(1) HTTP1.0 vs HTTP1.1
+                                                                             TCP SYN
+                           TCP SYN         HTTP/1.1 uses a Persistent
+HTTP/1.0 uses a Non-
+                                           connection: multiple requests     TCP SYN, ACK
+persistent connection:     TCP SYN, ACK    and responses are sent through
+new connection for each
+                                           one TCP connection.               TCP ACK
+HTTP transaction.          TCP ACK
+
+
+                                                                            HTTP request
+                          HTTP request
+                                                                            HTTP response
+                          HTTP response
+
+                                                                            HTTP request
+
+                           TCP FIN                                          HTTP aresponse
+
+                            TCP FIN, ACK
+                                                                             TCP FIN
+                           TCP ACK
+                                                                              TCP FIN, ACK
+
+                                                                             TCP ACK
+Connection(2) Persistent connection
+ Persistent connection: multiple requests and responses are sent through one TCP connection.
+Connection(3): field in HTTP Header
+•    The Connection header indicates whether to keep or close the current connection.
+•    Connection: keep-alive. Default, may be omitted.
+•    Connection: close
+      – In a request, the client asks the server to close the connection after sending the response.
+      – In a response, the server indicates that it will close the connection after sending this
+         response.
+
+                            GET /index.html HTTP/1.1
+A demo on HTTP/1.1:
+                            Host: example.com                          HTTP/1.1 200 OK
+                            Connection: keep-alive                     Connection: keep-alive
+The client creates a                                                   …
+connection before sending
+the 1st request.
+                            GET /image1.jpg HTTP/1.1
+                            Host: example.com                          HTTP/1.1 200 OK
+Subsequent requests and
+                            Connection: keep-alive                     Connection: keep-alive
+responses are transferred
+in this TCP connection.                                                …
+
+
+
+                            GET /image9.jpg HTTP/1.1
+                            Host: example.com                          HTTP/1.1 200 OK
+                            Connection: close                          Connection: close
+                                                                       …
+
+                                                                       The server closes the connection after
+                                                                       the last response.
+Multiple messages in a connection
+• A browser receives multiple              HTTP/1.1 200 OK
+                                           Content-Type: …
+  responses in a TCP connection.           Content-Length: 100
+
+                                           … content of first resource .. .
+• To break the byte stream into            … 100 bytes …
+  messages, it must know the end           HTTP/1.1 200 OK
+                                           Content-Type: …
+  of each message.
+                                           Content-Length: 200
+
+                                           … content of second resource .. .
+• One solution is that the server          … 200 bytes …
+  declares Content-Length for              HTTP/1.1 200 OK
+  each response.                           Connection: close
+                                           Content-Type: …
+                                           Content-Length: 120
+
+                                           … content of third resource .. .
+                                           … 120 bytes …
+                                    Three responses transferred in a TCP stream
+Problems of Content-Length
+• Content-Length header is sent before the message body.
+
+• If a resource is generated dynamically by a server-side script
+  (e.g. ASPX, PHP), the web server can determine Content-Length
+  only after the script finishes execution.
+   – The server first has to buffer the whole response before it
+       can start sending the response.
+
+• Efficiency problems:
+   – Larger memory overhead
+   – Slower response time
+Chunked Transfer-Encoding
+•    Chunked transfer-encoding enables a web server to start transmitting the beginning
+     parts of a response while it is still generating the rest.
+      – Does not send Content-Length. Sends Transfer-Encoding: chunked instead.
+      – A long response body is divided into several pieces called chunks.
+      – Before sending each chunk, the server sends its length in hexadecimal.
+      – After sending the last chunk, the server sends a 0.
+
+    Response with Content-Length                  vs     Response with chunked body
+
+    HTTP/1.1 200 OK                                    HTTP/1.1 200 OK
+    Content-Type: text/plain                           Content-Type: text/plain
+    Content-Length: 42                                 Transfer-Encoding: chunked
+
+    abcdefghijklmnopqrstuvwxyz1234567890abcdef         1a
+                                                       abcdefghijklmnopqrstuvwxyz
+                                                       10
+                                                       1234567890abcdef
+                                                       0
+Part A.2 Range(1)- status:206
+•   How to retrieve a slice of resource?
+     –   Request:
+           •   Range: <unit>=<range-start>-<range-end>
+               e.g. Range: bytes=200-1000, 2000-6576, 19000-
+     –   Response(If the server sends back ranges):
+           •   HTTP/1.1 206 Partial Content
+           •   Content-Range: <unit> <range-start>-<range-end>/<size>
+               e.g. Content-Range: bytes 21010-47021/47022
+
+
+•   References:
+     –   https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range
+     –   https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Range
+     –   https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206
+    Part A.2 Range(2)- status:416
+•   The 416 (Range Not Satisfiable) status
+    code indicates that the set of ranges in
+    the request's Range header field has
+    been rejected:
+     –   none of the requested ranges are
+         satisfiable
+     –   the client has requested an excessive
+         number of small or overlapping ranges.
+
+
+•   A server that generates a 416 response to
+    a byte-range request SHOULD generate a
+    Content-Range header field specifying
+    the current length of the selected
+    representation.
+     –   Response(If the ranges are invalid):
+           •   HTTP/1.1 416 Range Not Satisfiable
+           •   Content-Range: <unit> */<size>
+
+•   References:
+     –   https://www.rfc-
+         editor.org/info/rfc9110/#status.416
+Part A.3 Stateless, session and cookies
+•   HTTP is statelessness, which means that every HTTP request happens in
+    complete isolation.
+     – When the client makes a HTTP request, it includes all information necessary for
+       the server to fulfill that request.
+     – The server never relies on information from previous requests. If that
+       information was important, the client would have sent it again in this request.
+
+     – Advantages:
+         • web server does not retain info between processing of requests from a user
+           session
+         • The client and server do not need to maintain a common state
+(from O'Reilly RESTful web service)
+Session Management in Web App
+• Although HTTP is stateless, web app needs to maintain states
+  in processing requests from a user session.
+   – e.g. Has a user logged in?
+          Which requests come from the user?
+• The client needs to attach session identifier in each request
+          User 1                 Web server               Web app
+                   GET     GET
+                                              GET   GET
+
+
+
+
+                     GET                                   An e-commerce web app must
+          User 2
+                                                     distinguish the user sessions of requests.
+Session Management
+• A web app has to track a user’s progress from one request to
+  another.
+• Each request has to include some data to identify a user session.
+• Common approaches:
+   – Cookies
+   – Hidden form field (<input type=“hidden”>)
+   – Query string
+HTTP Cookies
+• Cookies are small pieces of data a web server asks a client to
+  keep and send back in future requests.
+   – Servers add header Set-Cookie: name=value in response
+   – Clients add header Cookie: name=value in future requests
+
+                          GET a.html
+
+
+                                       HTTP/1.1 200 OK
+  Cookie is saved in a                 Set-Cookie: userid=12345   Response
+  small database in the                …                          for a.html
+  browser.
+
+                          GET b.html HTTP/1.0
+                          Cookie: userid=12345
+                          …
+   HTTP Cookies - Testing
+Using http://httpbin.org/cookies as url by Chrome for testing.
+Example: Typical use of Session id
+                POST login.php HTTP/1.1
+                …
+                user=philip&pw=123456
+
+
+
+                                                      HTTP/1.1 200 OK
+The user logs in by entering user name and            Set-Cookie: sessionid=3a4b5e
+password in an HTML form. The web app then            …
+creates a session in memory and returns a
+session ID.
+      GET home.php HTTP/1.1
+      Cookie: sessionid=3a4b5e                             HTTP/1.1 200 OK
+      …                                                    …
+
+
+
+      GET checkmail.php HTTP/1.1                           HTTP/1.1 200 OK
+      Cookie: sessionid=3a4b5e                             …
+      …
+
+                    The browser attaches the cookie in all future requests to the web
+                    app. The web app can use the session id to look up application
+                    state (e.g. current user, 'session variables' )
+Cookie attributes
+• A web server can restrict the scope of a cookie with attributes:
+   – expires : date/time after which this cookie can be deleted
+       • If not set, the cookie is deleted when user quits the browser
+   – path, domain : the client should only include this cookie for
+     requests in this domain and URL under this path
+       • If not set, the default is the domain and path of the response
+   – secure: a secure cookie may only be sent through SSL
+                            HTTP/1.1 200 OK
+                            Set-Cookie: userid=12345; expires=Fri, 31-Dec-2010
+                                23:59:59 GMT; path=/; domain=.example.com
+                            …
+Demo on http.server
+from http.server import SimpleHTTPRequestHandler                 # Rang:Bytes=0-1
+import os                                                            try:
+                                                                       range_str = range_header.strip().split('=')[1]
+class KeepAliveRangeHandler(SimpleHTTPRequestHandler):                 start, end = range_str.split('-')
+   def send_head(self):                                                start = int(start) if start else 0
+     range_header = self.headers.get('Range')                          end = int(end) if end else file_size - 1
+     file_path = self.translate_path(self.path)
+                                                                       # If range exceeded, return to 416 in advance. It won't 200
+    if not os.path.isfile(file_path):                                  if start >= file_size or end >= file_size:
+       return super().send_head()                                         self.send_response(416)
+                                                                          self.send_header('Content-Range', f'bytes */{file_size}')
+    file_size = os.path.getsize(file_path)                                self.end_headers()
+                                                                          return None
+    if not range_header:
+       self.response_type = "full"                                     #Legitimate Range request, return 206 in advance
+       return super().send_head()                                      self.send_response(206)
+                                                                       self.send_header('Accept-Ranges', 'bytes')
+                                                                       self.send_header('Content-Range', f'bytes {start}-{end}/{file_size}')
+if __name__ == '__main__':                                             self.send_header('Content-Length', str(end - start + 1))
+   from socketserver import TCPServer                                  self.end_headers()
+   PORT = 8000
+   with TCPServer(("", PORT), KeepAliveRangeHandler) as httpd:         f = open(file_path, 'rb')
+     print(f"Server works on http://localhost:{PORT}")                 f.seek(start)
+     httpd.serve_forever()                                             return f
+
+                                                                     except Exception as e:
+                                                                       return super().send_head()
+    Practice1
+•    Run the Python code from the previous page, start a simple HTTP server on port 8000 locally, use curl
+     as the client, and access resources on the server.
+•    Use the following commands for testing, use Wireshark to capture packets for analysis, and answer
+     the following questions:
+      –   Q1. If this code can support responses such as 200,206,416 http response? Show the testing result.
+      –   Q2. What defects exist in this code? make corrections and do the tests.
+
+
+•    The curl command is as follows:
+      –   curl -i "http://localhost:8000/test_range.txt" -v
+      –   curl -i -H "Range:x=0-1" "http://localhost:8000/test_range.txt" -v
+      –   curl -i -H "Range:x=11-" "http://localhost:8000/test_range.txt" -v
+      –   curl -i -H "Range:Bytes=0-1" "http://localhost:8000/test_range.txt" -v
+Part B.
+
+Socket Programming(1)
+   Socket (1)
+    Application
+                  User Process 1      User Process 2         User Process 3   ... ...     User Process n
+          Layer
+
+
+                                                  Socket Abstraction Layer
+
+
+
+
+Transport Layer                       TCP                                     UDP
+
+
+
+
+ Network Layer                 ICMP                            IP                       IGMP
+
+
+
+                               ARP                     Hardware Interface               RARP
+     Link Layer
+
+
+                                                             Media
+Socket (2) - SOCK_STREAM
+SOCK_STREAM
+               CLIENT                                 SERVER
+
+              socket( )                               socket( )
+
+                                                       bind( )
+              connect( )
+                                                      listen( )
+                           Establish connection
+               write( )                               accept( )
+                                                            Block until a client
+                              Request data                  connection established
+                                                       read( )
+                                                  Deal with request
+
+               read( )        Response data           write( )
+
+                                                       read( )
+                            Close connection
+               close( )                               close( )
+Socket Demo1: Echo Server
+import socket
+
+def echo():
+  sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+  sock.bind(('127.0.0.1', 5555))
+  sock.listen(10)
+  sock.settimeout(0.5)
+
+ while True:
+ try:
+      conn, address = sock.accept()
+      while True:
+        data = conn.recv(2048)
+        if data and data != b'exit':
+           conn.send(data)
+           print(data)
+        else:
+           conn.close()
+           break
+ except socket.timeout:
+       continue
+
+if __name__ == "__main__":
+   try:
+     echo()
+   except KeyboardInterrupt:
+     pass
+Socket Demo2: Echo Client
+import socket
+                                                               A Echo Client is built to communicate
+def echo_client():                                             with the Echo Server.
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.settimeout(0.5)
+    try:
+                                                               Here are the testing results:
+       sock.connect(('127.0.0.1',5555))
+       while True:
+         tx = input("Input here:")
+         if tx and tx != 'exit':
+             sock.send(tx.encode())
+             print("Client tx: ",tx)
+             rx = sock.recv(2048)
+             print("Client rx: " ,rx.decode())
+         else:
+             sock.close()
+             break
+    except socket.timeout:
+       sock.close()
+if __name__ == "__main__":
+    try:
+       echo_client()
+    except KeyboardInterrupt:
+       pass
+Socket Demo3: Multithreading Echo Server
+  import socket, threading                                   def echo():
+                                                               sock = socket.socket(socket.AF_INET,
+  class Echo(threading.Thread):                                                     socket.SOCK_STREAM)
+    def __init__(self, conn, address):                         sock.bind(('127.0.0.1', 5555))
+      threading.Thread.__init__(self)                          sock.listen(10)
+      self.conn = conn
+                                                               while True:
+      self.address = address
+                                                                 conn, address = sock.accept()
+    def run(self):                                               Echo(conn, address).start()
+      while True:
+        data = self.conn.recv(2048)
+        if data and data != b'exit':                         if __name__ == "__main__":
+           self.conn.send(data)                                 try:
+           print('{} sent: {}'.format(self.address, data))        echo()
+        else:                                                   except KeyboardInterrupt:
+           self.conn.close()                                      pass
+           return
+
+Start multiple Echo Client to communicate with the Multithreading Echo Server.
+Check if the server can provide services to multiple clients simultaneously.
+Socket Demo4: Mimic a Simple Web Server (1)
+ import socket                                      def web():
+ hello = [b'HTTP/1.0 200 OK\r\n',                     sock = socket.socket(socket.AF_INET,
+   b'Connection: close\r\n',                        socket.SOCK_STREAM)
+   b'Content-Type:text/html; charset=utf-8\r\n',      sock.bind(('127.0.0.1', 8080))
+   b'\r\n',                                           sock.listen(10)
+   b'<html><body>Hello World!<body></html>\r\n',      while True:
+   b'\r\n']                                             conn, address = sock.accept()
+                                                        data = conn.recv(2048).decode().split('\r\n')
+ err404 = [b'HTTP/1.0 404 Not Found\r\n',               print(data[0].split(' '))
+   b'Connection: close\r\n',                            res = err404
+   b'Content-Type:text/html; charset=utf-8\r\n',        if data[0].split(' ')[1] == '/':
+   b'\r\n',                                                res = hello
+   b'<html><body>404 Not Found<body></html>\r\n',       for line in res :
+   b'\r\n']                                                conn.send(line)
+                                                        conn.close()
+
+                                                    if __name__ == "__main__":
+                                                       try:
+                                                         web()
+                                                       except KeyboardInterrupt:
+                                                         pass
+Socket Demo4:
+Mimic a Simple Web Server (tests)
+ Practices2/3(using socket)
+• P2: Upgrade the mimc Web Server(Socket Demo4 on page 27) and do the
+  testing. The Server is expect to:
+   – Hander HTTP request(GET or Head)
+   – Support responses of type 200 and 404.
+   – Support responses of types 206 and 416(Partial reference to Practice1).
+
+• P3. Build a command web client in Python(socket required) and do the
+  testing. The client is expect to:
+   – Initiate connection to server
+   – build and send the HTTP request(GET or Head)
+   – receive and analysis the HTTP response(show the status code and the
+      status info).
+Tips: capture loopback traffic
+

@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "id": "RP01",
+      "group": "D06",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=20-10",
+      "expected": {
+        "status": 200,
+        "content_length": 16,
+        "content_range": null,
+        "content_type": "text/plain",
+        "body_hex": "30313233343536373839616263646566"
+      },
+      "purpose": "Both conditions true: original reversed endpoints must be ignored before start/L check."
+    },
+    {
+      "id": "RP03",
+      "group": "D04",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=20-30",
+      "expected": {
+        "status": 416,
+        "content_length": 0,
+        "content_range": "bytes */16",
+        "content_type": null,
+        "body_hex": ""
+      },
+      "purpose": "Ordered endpoints; start exceeds L."
+    },
+    {
+      "id": "RP07",
+      "group": "D01",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=3-7",
+      "expected": {
+        "status": 206,
+        "content_length": 5,
+        "content_range": "bytes 3-7/16",
+        "content_type": "text/plain",
+        "body_hex": "3334353637"
+      },
+      "purpose": "Normal bounded range."
+    },
+    {
+      "id": "RP08",
+      "group": "D02",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=12-",
+      "expected": {
+        "status": 206,
+        "content_length": 4,
+        "content_range": "bytes 12-15/16",
+        "content_type": "text/plain",
+        "body_hex": "63646566"
+      },
+      "purpose": "Normal open-ended range."
+    },
+    {
+      "id": "RP09",
+      "group": "D03",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=14-99",
+      "expected": {
+        "status": 206,
+        "content_length": 2,
+        "content_range": "bytes 14-15/16",
+        "content_type": "text/plain",
+        "body_hex": "6566"
+      },
+      "purpose": "End clipped after validity and satisfiability checks."
+    },
+    {
+      "id": "RP11",
+      "group": "D05",
+      "method": "HEAD",
+      "path": "/data/sample.txt",
+      "range": "bytes=20-10",
+      "expected": {
+        "status": 200,
+        "content_length": 16,
+        "content_range": null,
+        "content_type": "text/plain",
+        "body_hex": ""
+      },
+      "purpose": "HEAD ignores Range and sends no body bytes."
+    },
+    {
+      "id": "RP13",
+      "group": "D05",
+      "method": "GET",
+      "path": "/data/missing_priority.txt",
+      "range": "bytes=20-10",
+      "expected": {
+        "status": 404,
+        "content_length": 0,
+        "content_range": null,
+        "content_type": null,
+        "body_hex": ""
+      },
+      "purpose": "Missing resource takes precedence over reversed endpoints."
+    },
+    {
+      "id": "RP15",
+      "group": "D06",
+      "method": "GET",
+      "path": "/data/empty.bin",
+      "range": "bytes=1-0",
+      "expected": {
+        "status": 200,
+        "content_length": 0,
+        "content_range": null,
+        "content_type": "application/octet-stream",
+        "body_hex": ""
+      },
+      "purpose": "Empty file with reversed endpoints returns ordinary 200."
+    },
+    {
+      "id": "RP16",
+      "group": "D04",
+      "method": "GET",
+      "path": "/data/empty.bin",
+      "range": "bytes=0-0",
+      "expected": {
+        "status": 416,
+        "content_length": 0,
+        "content_range": "bytes */0",
+        "content_type": null,
+        "body_hex": ""
+      },
+      "purpose": "Empty file with ordered endpoints returns 416."
+    },
+    {
+      "id": "RP20",
+      "group": "D05",
+      "method": "GET",
+      "path": "/data/sample.txt",
+      "range": "bytes=-5",
+      "expected": {
+        "status": 200,
+        "content_length": 16,
+        "content_range": null,
+        "content_type": "text/plain",
+        "body_hex": "30313233343536373839616263646566"
+      },
+      "purpose": "Unsupported suffix range is ignored."
+    },
+    {
+      "id": "head_0",
+      "group": "D07",
+      "method": "HEAD",
+      "path": "/data/sample.txt",
+      "range": "bytes=3-7",
+      "expected": {
+        "status": 200,
+        "content_length": 16,
+        "content_range": null,
+        "content_type": "text/plain",
+        "body_hex": ""
+      },
+      "purpose": "HEAD ignores a Range that GET would answer with 206."
+    }
+  ]
+}

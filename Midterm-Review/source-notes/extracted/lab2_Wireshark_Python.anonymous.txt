@@ -1,0 +1,463 @@
+CS305 Lab2
+Wireshark & Python(1)
+
+Dept. Computer Science and Engineering
+Southern University of Science and Technology
+
+ example.invalid;
+ example.invalid;
+Topics
+• Wireshark
+  – Capture and help to analysis packets
+
+• Python
+   – Baric syntax of Python (1)
+Part. A
+
+Packet Capture and Analysis
+Wireshark
+•   Wireshark is a free and open-source packet analyzer.
+    It is used for network trouble shooting, analysis, software and communications
+    protocol development, and education.
+
+•   Official Website: http://www.wireshark.org/
+
+•   Alternative utilities:
+     – Tcpdump
+     – Tshark
+•   Tip: new version of Wireshark uses Npcap instead of Winpcap.
+
+•   Wireshark User’s Guide:
+     – file:///C:/Program%20Files/Wireshark/Wireshark%20User‘s%20Guide/index.html (may
+       varies in different PCs, depending on the Wireshark installation location on your PC)
+     – https://gitlab.com/wireshark/wireshark/-/wikis/home
+1st Interface
+
+                We can open the recently-opened file directly
+
+
+
+
+                      Enter capture filter here if needed
+
+
+
+
+                            Choose the proper NIC
+Capture Filter (1)
+• Capture filter allows you to select the packets you want from all the
+  packets captured by Wireshark.
+
+• A proper capture filter can reduce the workload of Wireshark and the
+  size of raw packets.
+
+• Wireshark capture filters are written in libpcap filter language.
+• Basic syntax: [not] primitive [and|or [not] primitive ...]
+    – Green: valid capture filter
+    – Red: invalid capture filter
+ Capture Filter (2)
+• Capture Filter example:
+   – host 172.18.5.4: captures traffic to and from the host 172.18.5.4
+   – port 53: captures DNS traffic
+   – tcp port 23 and host 10.0.0.5: captures telnet traffic to and from the
+     host 10.0.0.5
+   – dst net 192.168.0.0/24: captures traffic to a range of destination IP
+     address from 192.168.0.0 to 192.168.0.255
+
+• More syntax explanation and examples:
+   – https://gitlab.com/wireshark/wireshark/-/wikis/CaptureFilters
+   – http://www.tcpdump.org/manpages/pcap-filter.7.html
+Capture Filter (3)
+• Set capture
+  filters after
+  starting
+
+• Capture ->
+  Options
+Main Interface
+1.Menu           2.Display filter
+
+3.Packet
+     list
+
+
+4.Packet
+  details
+
+
+5.Packet
+   bytes
+Display Filter
+•   After the capture starts, the display filter can be set to accurately hide the packet you
+    don’t care.
+
+•   Display filter can be change at anytime on the fly.
+•   Filters are evaluated against each individual packet.
+
+•   Boolean expressions dealing with packet properties.
+
+•   Supports regular expressions. Can either be manually constructed, composed via the
+    expressions menu or composed based on a selected packet's properties.
+     – Green: valid capture filter
+     – Red: invalid capture filter
+   Display Filter Expressions (1)
+                                                     Table 1. Display Filter Comparison Operators
+   • Uses Perl regex syntax
+                                             English     C-like Description
+   • Comparing Values
+                                               eq          ==    Equal
+   • Compound Filters                          ne          !=    Not equal
+
+Table 2. Display Filter Logical Operations      gt         >     Greater than
+
+English   C-like   Description                  lt         <     Less than
+
+ and       &&      Logical AND                 ge          >=    Greater than or equal to
+
+  or       ||      Logical OR                   le         <=    Less than or equal to
+
+ xor       ^^      Logical XOR               contains            Protocol, field or slice contains a value
+
+ not        !      Logical NOT               matches       ~     Protocol or text field matches a Perl-
+                                                                 compatible regular expression
+ […]               Subsequence
+                                             Bitwise_      &     Bitwise AND is non-zero
+  in               Set Membership               and
+    Display Filter Expressions (2)
+•   Display Filter Expressions Examples:
+     –   tcp.port eq 25 or icmp: Shows only SMTP (port 25) and ICMP traffic.
+
+     –   ip.len le 1500:     Shows the IP packets whose length field is less than or equal to 1500 bytes.
+
+     –   ip.src != xxx.xxx.xxx.xxx && ip.dst != xxx.xxx.xxx.xxx && sip :      Filter by a protocol ( e.g. SIP ) and
+         filter out unwanted IPs.
+
+
+•   More examples:
+     –   file:///C:/Program%20Files/Wireshark/Wireshark%20User's%20Guide/ChWorkBuildDisplayFilterS
+         ection.html (may varies in different PCs, depending on the Wireshark installation location on your PC)
+
+     –   https://gitlab.com/wireshark/wireshark/-/wikis/DisplayFilters
+    Capture Filter VS. Display Filter
+•   Usage
+     – Capture filters are much more limited and are used to reduce the size of a raw packet capture.
+     – Display filters are used to hide some packets from the packet list.
+
+•   Syntax
+     – tcp port 80
+     – tcp.port == 80
+
+•   Setting
+     – Capture filters are set before starting a packet capture and cannot be modified during the
+       capture.
+     – Display filters on the other hand do not have this limitation and you can change them on the fly.
+    Packet List Pane
+•   Displays all of the packets in the trace in the order they were recorded.
+
+•   Columns
+     –   Time: the timestamp at which the packet crossed the interface.
+     –   Source: the originating host of the packet.
+     –   Destination: the host to which the packet was sent.
+     –   Protocol: the highest level protocol that Wireshark can detect.
+     –   Length: the length in bytes of the packet on the wire.
+     –   Info: an informational message pertaining to the protocol in the protocol column.
+
+     –   Default Coloring
+           •   Green:      HTTP Packets
+           •   Light Blue: UDP Packets
+           •   Pale Blue: ARP Packets
+           •   Lavender: ICMP Packets
+           •   Gray:       TCP packets
+           •   Black with red letters:
+                   – TCP Packets with errors
+           •   Black with green letters:
+                  –   ICMP Packets with errors
+           •   Colorings can be changed under
+                  –   View -> Coloring Rules
+Packet Details Pane
+•   Display detailed information about the currently selected packet.
+
+•   All packet layers are displayed in the tree menu.
+
+•   Any portion of any layer can be exported via a right click and selecting Export
+    Selected Packet Bytes.
+Packet Bytes Pane
+•    Displays the raw packet bytes.
+•    The selected packet layer is highlighted.
+•    Network byte order verification: big end mode.
+    ü The lowest byte data is at the highest address.
+   Practice1
+• 1. Execute the ping/tracert, and nslookup commands, Using Wireshark to perform
+  synchronous packet capture. Extract the following key information from the
+  relevant packets in the capture file to fill out the following table.
+   command   source       destination   source        destination   transmission   Receiving     RTT (Roud     Protocol
+             IP address   IP address    MAC address   MAC address   time of PKT    time of PKT   Trip Time)   (the highest level
+                                                                                                              protocol that
+                                                                                                              Wireshark can
+                                                                                                              detect)
+
+
+
+
+• Tips: 1)The command needs to be written completely, 2) with IP addresses
+  represented in dotted decimal and 3) MAC addresses represented in hexadecimal.
+Part. B
+
+Introduction to Python(1)
+
+
+
+
+                       Thanks to HHQ. Zhang
+Python
+• Python is an interpreted high-level object-oriented
+  programming language.
+• First release in 1991.
+• Official Tutorial: https://docs.python.org/3/tutorial/
+Install python(1)
+•   The installation package can be got from https://www.python.org/downloads/
+•   You can choose install it by default settings or customize installation.
+•   It is highly recommend that choose ‘Add python.exe to PATH’, or you need to set
+    PATH by hand as next page shows.
+Install python(2) - set path
+•   If the ‘Add python.exe to PATH’ is not set while installing, configure ‘Path’
+    manually according to the following steps after the installation.
+      – Right click ‘my computer’ on the desktop
+      – select ‘attribute’-> ‘advanced attribute’->environment variable
+      – configure ‘Path’ with the path where python.exe belongs and its
+         subdirectory ‘Scripts’
+Read-Eval-Print Loop
+• Python has an REPL playground.
+• Type and get feedback.
+Basic Types and Operations
+• The following standard types are built in the interpreter:
+   – Numeric Types — int, float, complex
+   – Boolean Type — True, False
+   – Text Sequence Type — str
+   – Sequence Types — list, tuple, range
+   – Set Type & Dict Type
+   – Binary Sequence Types — bytes, byte array
+• There are predefined operations on each type
+
+• Ref: https://docs.python.org/3/library/stdtypes.html
+Sequence Types
+• List
+         animals = ['dog', 'cat', 'bird']
+         animals[0] # => 'dog'
+         animals[0] = 'puppy'
+• Tuple
+         animals = ('dog', 'cat', 'bird')
+         animals[0] # => 'dog'
+         animals[0] = 'puppy'
+         Traceback (most recent call last):
+             File "<stdin>", line 1, in <module>
+         TypeError: 'tuple' object does not support item assignment
+Unpacking from Sequence Types
+• List
+         foo, bar = ['dog', 'cat']
+         foo # => 'dog'
+         bar # => 'cat'
+• Tuple
+         foo, bar = ('dog', 'cat')
+         foo # => 'dog'
+         bar # => 'cat'
+Set & Dict
+• Set
+         animals = set()
+         animals.add('dog')
+         animals # => {'dog'}
+• Dict
+         alias = dict()
+         alias['dog'] = 'puppy'
+         alias[['pig']] = ['hog']
+         Traceback (most recent call last):
+              File "<stdin>", line 1, in <module>
+         TypeError: unhashable type: 'list'
+Immutable & Mutable
+•   Mutable: it is possible to change its content
+•   Immutable Type: Numeric, Boolean, str, tuple, bytes, etc.
+•   Mutable Type: list, dict, set, etc.
+•   Example:
+    >>> cubes = [1, 8, 27, 65, 125] # cubes here is a list
+    >>> cubes[3] = 64               # replace the item whose index is 3
+    >>> cubes
+    [1, 8, 27, 64, 125]
+
+• ONLY Immutable types can be key of dict or member of set.
+Basic Types and Operations
+
+• The following standard types are built in the interpreter:
+    – Numeric Types — int, float, complex
+    – Boolean Type — True, False
+    – Text Sequence Type — str
+    – Sequence Types — list, tuple, range
+    – Set Type & Dict Type
+    – Binary Sequence Types — bytes, byte array
+• There are predefined operations on each type
+
+• Ref:
+  https://docs.python.org/3/library/stdtypes.html#binary-
+  sequence-types-bytes-bytearray-memoryview
+    bytes(1)
+•   Bytes : Bytes objects are immutable sequences of single bytes. Since many major
+    binary protocols are based on the ASCII text encoding, bytes objects offer several
+    methods that are only valid when working with ASCII compatible data and are
+    closely related to string objects in a variety of other ways.
+
+
+
+ASCII character ‘1’, it’s ascii
+code value in decimal is 49
+
+
+
+                                                             Hexdecimal data ‘01’, it’s
+                                                             value in decimal is 1
+   bytes(2)
+• Bytes : immutable sequences of single bytes
+
+   bx=b’12’
+   Big-Endian(BE)
+       12594 = 49*256+50
+            = bx[0]*256 + bx[1]
+
+   Little-Endian(LE)
+       12849 = 50*256+49
+            = bx[1]*256 + bx[0]
+bytes vs bytearray
+• Bytes
+   – bytes objects
+     are immutable
+     sequences of
+     single bytes;
+
+
+
+• Bytearray
+   – bytearray
+     objects are a
+     mutable
+     counterpart to
+     bytes objects.
+
+
+
+                      https://docs.python.org/3/library/stdtypes.html#bytes
+struct(1)                  https://docs.python.org/3/library/struct.html
+
+• struct.pack(format, v1, v2, ...)
+    – Return a bytes object containing the values v1, v2, … packed according
+      to the format string format. The arguments must match the values
+      required by the format exactly.
+ struct(2)
+ •   struct.pack(format, v1, v2, ...)
+      –   Return a bytes object containing the values v1,
+          v2, … packed according to the format string
+          format.
+ •   struct.unpack(format, buffer)
+      –   Unpack from the buffer buffer (presumably
+          packed by pack(format, ...)) according to the
+          format string format.
+
+
+
+
+                                                            The format used for grouping packets before
+                                                            sending messages in the network should be
+https://docs.python.org/3/library/struct.html               consistent with the format used for analyzing
+                                                            packets when receiving packets.
+Boolean Values
+• Following values are treated as False:
+   – None, False
+   – 0, 0.0, 0j, Decimal(0), Fraction(0, 1)
+   – '', (), [], {}, set(), range(0)
+
+• Otherwise they are True
+    Flow Control — if
+•   Example1:                            •   Example2:
+     foo = []                                 foo = [1, 2, 3, 4]
+     if foo:                                  if foo:
+           print(foo)                               print(foo)
+     else:                                    else:
+           if foo == []:                            if foo == []:
+                 print('foo is empty')                    print('foo is empty')
+           else:                                    else:
+                 print('what hell?')                      print('what hell?')
+    Flow Control — for, while
+• Example1:
+
+   foo = ['dog', 'cat', 'bird']                  • Example2:
+
+   for bar in foo:                                  foo = 10
+       print(bar)                                   while foo > 0:
+                                                        print(foo, end=” ”)
+   for index, value in enumerate(foo):
+                                                        foo -= 1
+        print('%d: %4s' % (index, value))
+        print('{0}: {1}'.format(index, value))
+
+   for i in range(10):
+        print(i,end=” ”)
+Defining Functions
+• Example:
+# write Fibonacci series up to n
+
+   def fib(n):                     def fib2(n):
+       a, b = 0, 1                     result = []
+       while a < n:                    a, b = 0, 1
+                                       while a < n:
+           print(a, end=' ')
+                                            result.append(a)
+           a, b = b, a+b                    a, b = b, a+b
+       print( )                        return result
+   Module
+   • Save our fib functions(fib and fib2) into fibs.py
+
+        import fibs
+        fibs.fib(4) # => 0 1 1 2 3
+        result = fibs.fib2(4) # => [0, 1, 1, 2, 3]
+
+Practice2-1:
+Add two functions fib3 and fib4 to fibs.py, the parameter of these two function is the number
+of first items of fibonacci sequence. fib3 print the specified number of first items of fibonacci
+sequence, fib4 returen a list which includes the specified number of first items of fibonacci
+sequence.
+            for example:              fibs.fib3(10) # => 0 1 1 2 3 5 8 13 21 34
+                                      result = fibs.fib3(10) # => [0, 1, 1, 2, 3,5,8,13,21,34]
+  Practice2-2
+– Choose a suitable standard
+types in Python to store the
+information of IP MAC address
+pairs, to efficiently implement
+management functions for the
+address pairs, including adding,
+searching, updating, and
+deleting.
+ü TIPS: The search and
+ update are based on IP
+ addresses.
+
+– Demonstrate the
+corresponding operations with
+code or complete them based
+on framework code.
+Practice 2-3
+ •   Initiate a ping test to the local loopback
+     interface, and the following is an IP
+     header (displayed in hexadecimal
+     format) in this test:
+     0x4500003c9fa60000800100007f00
+     00017f000001
+
+ •   Get and show(in hexdecimal) the data
+     of following fileds by Python:
+      – the value(in decimal) of TTL filed
+      – the source IP address and the
+           destination IP address
+
+      – Show the TTL values in decimal
+        format and IP addresses in dotted
+        decimal format(optional)
+
+ https://www.rfc-editor.org/info/rfc791/
+

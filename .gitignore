@@ -101,3 +101,31 @@ temp/
 *.pth
 *.safetensors
 *.lnk
+
+# Local originals containing personal information
+/Assignments/CS305 - 2026Fall - Written Assignment - 1.md
+/Assignments/CS305 - 2026Fall - Written Assignment - 1.pdf
+/Assignments/CS305 - 2026Fall - Written Assignment - 2.md
+/Assignments/CS305 - 2026Fall - Written Assignment - 2.pdf
+/Assignments/CS305 - 2026Fall - Written Assignment - 3.md
+/Assignments/CS305 - 2026Fall - Written Assignment - 3.pdf
+/Assignments/Lab - Assignments/CS305 2026 Fall Lab Assignment 2.pdf
+/Assignments/cs305_homework2_2026.pdf
+/Midterm-Review/source-notes/extracted/Week1-Introduction.txt
+/Midterm-Review/source-notes/extracted/lab1_commands for network detection(1).txt
+/Midterm-Review/source-notes/extracted/lab2_Wireshark_Python.txt
+/Midterm-Review/source-notes/extracted/lab4_http2_socket1.txt
+/Midterm-Review/source-notes/extracted/lab5_DNS_socket2.txt
+/Project/CS305_Group18_Project_Defense.pdf
+/Project/CS305_Pre/CS305_original_notes_zh.md
+/Project/CS305_Pre/CS305_pre_script_en.md
+/Project/CS305_Pre/CS305_slides.pdf
+/Project/CS305_Pre/CS305_slides.tex
+/Project/CS305_Pre/CS305_summary_zh.md
+/labs/lab14/01-基础配置指导-整本手册.pdf
+/labs/lab1_commands for network detection(1).pdf
+/labs/lab2_Wireshark_Python.pdf
+/labs/lab4_http2_socket1.pdf
+/labs/lab5_DNS_socket2.pdf
+/labs/lab8_TLS_QUIC.pdf
+/lecs/Week4-Application(1).pdf

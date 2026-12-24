@@ -1,0 +1,19 @@
+# Midterm webpage coverage and mathematics audit
+
+Checked on 2026-10-30 against the available course lecture slides and written assignments. The controlling notice ends at section 3.4, Principles of Reliable Data Transfer: Week 7 physical PDF page 49 concludes the required material, page 50 is the roadmap and page 51 begins detailed TCP. Page references below are physical PDF pages; printed slide numbers are used only where verified.
+
+| Area | Content added or expanded | Course basis |
+| --- | --- | --- |
+| Introduction | Circuit setup and TDM transfer delay; statistical multiplexing example and its activity assumptions; explicit link/switch delay counts; traceroute interpretation; shared bottleneck throughput; protocol standards, layering tradeoffs and introductory defenses. | Week 1 pp.31–38; Week 2 pp.6–7, 28–33, 39, 49–55; Assignment 1 Q1–2(i), Q4–5. |
+| Application | Service requirements and TLS context; HTTP fields, conditional GET and complete timing assumptions; SMTP message exchange, POP3/IMAP; DNS messages, registration and threats; distribution schedules; video encoding, manifest and CDN selection. | Week 3 pp.24–40, 43–67; Week 4 pp.3–23, 31–47; Week 5 pp.5–29, 34–54; Week 6 pp.4–20; Assignment 1 Q2(ii), Q3, Q6–9. |
+| Transport through 3.4 | Port and UDP-header limits; checksum arithmetic and undetected-error example; end-to-end checking; reliable-transfer interfaces and finite-state machine reading; rdt3.0 feedback rules; pipelining utilization; GBN/SR window and timer operations. | Week 6 pp.26–67; Week 7 pp.5–49; Assignment 2 Q1 and Q2 GBN/SR portions. |
+
+Authored mathematical expressions, worked calculations, inequalities, mathematical self-check choices and dynamic calculator results use local KaTeX rendering from LaTeX. Protocol messages, code, addresses, status codes and packet labels retain their protocol notation. Original lecture and assignment screenshots preserve the source typography. The renderer, fonts and license are packaged locally for offline and website use.
+
+Three source differences are documented beside the relevant explanation. Week 2 p.7 states a probability below 0.0004; the explicitly supplementary independent-user binomial model gives about 0.0004243. Week 7 p.36 prints three-packet utilization as 0.00081; its stated inputs give about 0.0007998. Week 7 p.46 has an ambiguous inclusive window endpoint; the explanation uses exactly the stated number of slots and identifies the issue. The GBN summary on p.49 is interpreted together with the detailed cumulative-ACK rules on pp.39 and 41.
+
+No further missing major topic group was identified within the available lecture and written-assignment scope after these additions. This does not establish examination weights or convert every supplementary derivation into a required method. Detailed TCP, congestion-control chapters, and later network/link chapters remain beyond the cutoff. Lab-command syntax, Python implementation requirements, exam format, formula sheets and permitted tools are not settled by the available notice. Existing [lab and historical-material notes](source-notes/labs-and-historical-sources.en-US.md) record that boundary.
+
+Detailed working evidence is in the [introduction audit](source-notes/introduction-completeness-20261030.md), [application audit](source-notes/application-completeness-20261030.md), and [transport audit](source-notes/transport-completeness-20261030.md).
+
+Verification: 231 static and quiz-feedback expressions pass strict KaTeX parsing; 896 local references have no missing target. Desktop, tablet and narrow-screen checks confirm formula rendering and dynamic results without page-level horizontal overflow. Release `20261030-v4` passes server-side checksums and all 215 unique referenced HTTPS URLs return 200. The live application calculator and mathematical feedback were also checked in the browser.

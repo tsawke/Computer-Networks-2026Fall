@@ -1,0 +1,320 @@
+CS 305 Lab Tutorial
+Lab 5 DNS
+& Socket Programming(2)
+
+Dept. Computer Science and Engineering
+Southern University of Science and Technology
+
+example.invalid;
+example.invalid;
+Topic
+•   DNS
+     –    Recursive & Iterative Query
+     –    DNS Message Structure
+            •   DNS Message head
+            •   RR in DNS
+     –    EDNS (aka. Extension mechanisms for DNS)
+            •   DNSSEC
+
+
+•   Tool : nslookup, dig, Wireshark
+
+•   Socket Programming(2)
+     – SOCK_DGRAM (based on UDP)
+     – Demos
+
+•   Practices
+     – P1 on page 10, P2 on page 16, P3 on page 26
+Part A.1 Domain Name System
+• DNS is a distributed database.
+Recursive & Iterative Query
+Part A.2
+DNS Message Structure
+
+
+
+
+                   https://www.nslookuptool.com/chs/
+ A query message of DNS
+nslookup www.baidu.com
+
+TIPS:
+“udp port 53”
+could be used as
+a capture filter.
+ A response message of DNS
+nslookup www.baidu.com
+
+TIPS:
+“udp port 53”
+could be used as
+a capture filter.
+  IANA Reference: https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml
+
+
+  RFC 2929 DNS Message Headers
+  Domain Name System (DNS) IANA Considerations
+• Set QR bit to 0 indicates the header is a query, otherwise is a response.
+• OpCode 0 indicates this is a standard query.
+• AA, TC, RD, RA, AD, CD stands for Authoritative Answer, Truncated,
+  Recursion Desired, Recursion Available, Authentic Data, Checking Disabled.
+• Z is a reserved flag.
+Example Structure Code in C
+struct DNS_HEADER {        //DNS header structure
+  unsigned short id;       // identification number
+
+     unsigned char qr :1;   // query/response flag
+     unsigned char opcode :4; // purpose of message
+     unsigned char aa :1;   // authoritive answer
+     unsigned char tc :1;   // truncated message
+     unsigned char rd :1;   // recursion desired
+     unsigned char ra :1;   // recursion available
+     unsigned char z :1;   // its z reserved
+     unsigned char ad :1;    // authenticated data
+     unsigned char cd :1;   // checking disabled
+     unsigned char rcode :4; // response code
+
+     unsigned short q_count; // number of question entries
+     unsigned short ans_count; // number of answer entries
+     unsigned short auth_count; // number of authority entries
+     unsigned short add_count; // number of resource entries
+};
+    Practise 5.1-1
+Complete the following code for the      #piece of code 1/3
+current page and the next page and fix   if __name__ == '__main__':
+any potential bugs.                             input_hex = input("input Hexadecimal of DNS message: ").strip()
+                                                dns_raw_bytes = bytes.fromhex(input_hex)
+                                                if len(dns_raw_bytes) < 12:
+ü   This program reads the DNS                  print("error：data len is less than 12 bytes")
+    header data (in hexadecimal string          exit()
+    format), analyzes the header, and
+    outputs the key information of             header = DNSHeader()
+    each field in the DNS header               header.parse_header(dns_raw_bytes)
+    according to the specified format:         print("\n DNS header fields：")
+    Field Name: Hexadecimal Field              print(header.format_output())
+    Data (Decimal Value)
+
+ü   Initiate DNS queries and capture
+    packets. Use the captured packet
+    data (at least the messages of one
+    DNS session) and the analysis
+    results of the packets by
+    Wireshark to verify the
+    functionality of the code in this
+    question.
+Practise 5.1-2                                                            #piece of code 2/3
+#piece of code 2/3
+class DNSHeader:                                                            def __str__(self):
+                                                                              return '<DNSHeader {}>'.format(str(self.__dict__))
+  Struct = struct.Struct('!6H’)
+                                                                            def format_output(self):
+  def __init__(self):                                                           output_lines = []
+    self.__dict__ = {                                                           for field in ['ID', 'QR', 'OpCode', 'AA', 'TC', 'RD', 'RA',
+       field: None                                                        'Z', 'RCode', 'QDCount', 'ANCount', 'NSCount',
+       for field in ('ID', 'QR', 'OpCode’, 'AA', 'TC', 'RD', 'RA', 'Z’,   'ARCount']:
+       'RCode', 'QDCount', 'ANCount', 'NSCount', 'ARCount’)}                      val = self.__dict__[field]
+                                                                                  if isinstance(val, bool):
+  def parse_header(self, data):                                                      val = 1 if val else 0
+     self.ID, misc, self.QDCount, self.ANcount, self.NScount,                     output_lines.append(f"{field}: 0x{val:04X}
+self.ARcount = DNSHeader.Struct.unpack_from(data)                         ({val})")
+     self.QR = (misc & 0x8000) != 0                                             return '\n'.join(output_lines)
+     self.OpCode = #complete the piece of code#
+     self.AA = (misc & 0x0400) != 0
+     self.TC = (misc & 0x800) != 0
+     self.RD = (misc & 0x40) != 0
+     self.RA = (misc & 0x2) != 0
+     self.Z = (misc & 0x70) >> 4 # Never used
+     self.RCode = misc & 0xF
+RR in DNS
+RRs of Answers
+nslookup www.baidu.com
+RRs of Authoritative name servers
+nslookup www.baidu.com
+RRs of Additional records
+nslookup www.baidu.com
+    Practise 5.2
+•   Suppose you are an application on the client/server
+    side of DNS. After receiving a DNS message, how
+    can you accurately extract the data of the 'name'
+    field in the RR (Resource Record)?
+
+•   Search for relevant information online and
+    conduct packet capture verification.
+     – Find the encoding of the "name" field in each
+        RR and explain it.
+                                                          •   Tips:
+     – The capture file should contain a single DNS
+                                                                – There are multiple RRs in a DNS
+        session, and the DNS response message within                message.
+        it should include at least one CNAME and A              – The lengths of the type, class, and ttl
+        type resource record.                                       fields in each RRs are fixed, while the
+                                                                    length of the rdata is described by
+                                                                    the rdlength.
+                                                                – The length of the name field is
+                                                                    variable.
+Part A.3
+EDNS (aka. Extension mechanisms for DNS)
+EDNS:
+a backward compatible mechanisms for allowing the DNS protocol to grow.
+
+    – The Domain Name System's wire protocol includes a number of fixed fields
+      whose range has been or soon will be exhausted and does not allow clients to
+      advertise their capabilities to servers
+
+    – DNS (see [RFC1035]) specifies a Message Format and within such messages
+      there are standard formats for encoding options, errors, and name
+      compression. The maximum allowable size of a DNS Message is fixed.
+
+    – Many of DNS's protocol limits are too small for uses which are or which are
+      desired to become common. There is no way for implementations to advertise
+      their capabilities.
+
+
+
+                                                  https://tools.ietf.org/html/rfc2671
+EDNS
+One OPT pseudo-RR can be added to the additional data section of either a request
+or a response. An OPT is called a pseudo-RR because it pertains to a particular
+transport level message and not to any actual DNS data.
+EDNS query
+EDNS response
+Part B. dig
+• dig is a flexible tool for interrogating DNS name servers.
+   – It performs DNS lookups and displays the answers that are returned
+     from the name server(s) that were queried.
+   – Most DNS administrators use dig to troubleshoot DNS problems
+     because of its flexibility, ease of use and clarity of output.
+
+
+
+
+              Bind is a Toolset which includes dig as a component
+              Bind could be get from https://www.isc.org/bind/
+ Using dig
+• A typical invocation of dig looks like: dig @server name type
+    ‒ server: the name or IP address of the name server to query.
+        ‒   This can be an IPv4 address or an IPv6 address. When the supplied server argument is a
+            hostname, dig resolves that name before querying that name server.
+    ‒ name: the name of the resource record that is to be looked up.
+    ‒ type: indicates what type of query is required: ANY, A, MX, SIG, etc. and A
+      record is default when using dig.
+    ‒ Some useful options: -h, +tcp, +noedns, +bufsize,+trace, .etc.
+   Part C. Socket (1)
+    Application
+                  User Process 1      User Process 2         User Process 3   ... ...     User Process n
+          Layer
+
+
+                                                  Socket Abstraction Layer
+
+
+
+
+Transport Layer                       TCP                                     UDP
+
+
+
+
+ Network Layer                 ICMP                            IP                       IGMP
+
+
+
+                               ARP                     Hardware Interface               RARP
+     Link Layer
+
+
+                                                             Media
+ SOCK_STREAM                                     vs SOCK_DGRAM
+  SOCK_STREAM                                                             SOCK_DGRAM
+ CLIENT                      SERVER
+                                                              CLIENT                         SERVER
+socket( )                    socket( )
+
+                              bind( )                        socket( )                       socket( )
+connect( )
+              Establish      listen( )
+             connection                                      sendto( )                        bind( )
+ write( )                    accept( )
+                                   Block until a client                    Request data
+             Request data          connection established                                   recvfrom( )
+                              read( )                                                        Deal with
+                             Deal with                                                        request
+                              request                                       Response data
+                                                            recvfrom( )                      sendto( )
+ read( )     Response data    write( )
+
+                              read( )
+                Close
+                                                              close( )                        close( )
+ close( )    connection
+                              close( )
+Demo: UDP socket progamming
+Practise 5.3implement a DNS client(1)
+ Use the dgram socket to implement a mimic-DNS-client in Python.
+                  •    This tool only supports sending DNS requests and does not need to parse the received messages.
+                  •    It can query the corresponding A and AAAA types.
+                  •    It supports the transport layer using UDP and supports EDNS.
+                  •    It prints the raw data of both DNS query and response in hex
+
+                                                                          dns_packet = build_dns_query(args.domain, qtype)
+def main():
+                                                                          print(f"build DNS request message, total length: {len(dns_packet)} Bytes")
+  parser = argparse.ArgumentParser(description="mimic-DNS client")
+                                                                          print(f"raw data in hex: {dns_packet.hex(' ')}")
+  parser.add_argument("domain", help="Domain name to be
+queried, .e.g. www.baidu.com")
+                                                                          with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+  parser.add_argument("-t", "--type", choices=["A", "AAAA"],
+default="A", help="query type, default A")                                  sock.settimeout(5)
+  parser.add_argument("-s", "--server", default="114.114.114.114",          sock.sendto(dns_packet, (args.server, args.port))
+help="Specified DNS server IP, default 114")                                print(f"send UDP request to DNS server {args.server}:{args.port}")
+  parser.add_argument("-p", "--port", type=int, default=53, help="DNS
+server port, default 53")                                                   try:
+                                                                              resp_raw, addr = sock.recvfrom(4096)
+  args = parser.parse_args()                                                  print(f"\nrecv from {addr[0]}:{addr[1]} , message length: {len(resp_raw)}
+                                                                        Bytes")
+  qtype_map = {"A": 1, "AAAA": 28}                                            print(f"raw data in hex: {resp_raw.hex(' ')}")
+  qtype = qtype_map[args.type]                                              except socket.timeout:
+                                                                              print("time out, not recv DNS response from server")
+
+                                                                        if __name__ == "__main__":
+                                                                           main()
+Practise 5.3implement a DNS client(2)
+Tips：
+     •   using dig to learn about EDNS
+     •   using Wireshark to capture and do the function verified.
+Tips: Using dns.resolver of python(1)
+Using pip to install dnspython
+      –   pip is the package installer for Python. You can use pip to install packages from the Python
+          Package Index and other indexes.
+
+
+
+
+A demo of using query of dns.resolver
+
+
+If ‘pip’ is not installed on your computer, get it from
+https://pypi.org/project/pip/
+
+Get more infor about dnspython, get it from
+https://pypi.org/project/dnspython/
+    Tips: Using dns.resolver of python(2)
+query in dns.resolver of python
+
+•   query(self, qname, rdtype=1, rdclass=1, tcp=False, source=None,
+    raise_on_no_answer=True, source_port=0)
+     – Query nameservers to find the answer to the question.
+     – The qname, rdtype, and rdclass parameters may be objects of the appropriate type, or
+       strings that can be converted into objects of the appropriate type. E.g. For rdtype the
+       integer 2 and the the string 'NS' both mean to query for records with DNS rdata type NS.
+•   Parameters:
+     – qname (dns.name.Name object or string) - the query name
+     – rdtype (int or string) - the query type
+     – rdclass (int or string) - the query class
+     – tcp (bool) - use TCP to make the query (default is False).
+     – source (IP address in dotted quad notation) - bind to this IP address (defaults to
+       machine default IP).
+     – raise_on_no_answer (bool) - raise NoAnswer if there's no answer (defaults is True).
+     – source_port (int) - The port from which to send the message. The default is 0.
+

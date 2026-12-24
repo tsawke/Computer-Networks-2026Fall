@@ -1,0 +1,66 @@
+[
+  {
+    "text": "CS305 Midterm Review",
+    "context": "html/head/title"
+  },
+  {
+    "text": "Computer Networks · Midterm Review",
+    "context": "html/body/header/a"
+  },
+  {
+    "text": "Computer Networks",
+    "context": "html/body/main/h1"
+  },
+  {
+    "text": "Midterm Review.",
+    "context": "body/main/h1/span"
+  },
+  {
+    "text": "Follow the course from foundations through reliable data transfer. Read each concept, explore the original slides, and check your understanding.",
+    "context": "html/body/main/p"
+  },
+  {
+    "text": "Through section 3.4",
+    "context": "body/main/div/strong"
+  },
+  {
+    "text": "Latest notice: Monday of Week 9 during course time. The detailed TCP chapter and congestion control are beyond this cutoff.",
+    "context": "body/main/div/p"
+  },
+  {
+    "text": "Choose a chapter.",
+    "context": "html/body/main/h2"
+  },
+  {
+    "text": "Introduction",
+    "context": "div/a/div/h2"
+  },
+  {
+    "text": "5 guided topics · original slides · worked examples and self-checks",
+    "context": "div/a/div/p"
+  },
+  {
+    "text": "Open chapter →",
+    "context": "div/a/div/strong"
+  },
+  {
+    "text": "Application layer",
+    "context": "div/a/div/h2"
+  },
+  {
+    "text": "9 guided topics · original slides · worked examples and self-checks",
+    "context": "div/a/div/p"
+  },
+  {
+    "text": "Transport layer",
+    "context": "div/a/div/h2"
+  },
+  {
+    "text": "10 guided topics · original slides · worked examples and self-checks",
+    "context": "div/a/div/p"
+  },
+  {
+    "text": "Source page numbers refer to PDF physical pages. Printed slide numbers are provided when verified. Assignment screenshots open at full size.",
+    "context": "html/body/main/p"
+  }
+]

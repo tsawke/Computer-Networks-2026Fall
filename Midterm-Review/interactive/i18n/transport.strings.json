@@ -1,0 +1,1822 @@
+[
+  {
+    "text": "Transport layer · CS305 Review",
+    "context": "html/head/title"
+  },
+  {
+    "text": "Skip to the lesson",
+    "context": "html/body/a"
+  },
+  {
+    "text": "Computer Networks · Midterm Review",
+    "context": "html/body/header/a"
+  },
+  {
+    "text": "Chapter navigation",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "Overview",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Introduction",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Application layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Transport layer",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "01. Transport services and midterm cutoff",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "02. Multiplexing and demultiplexing",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "03. UDP and the checksum",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "04. Build reliable transfer step by step",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "05. Why the reliable-transfer versions differ",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "06. Follow stop-and-wait state changes",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "07. Why pipelining helps",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "08. Go-Back-N and Selective Repeat",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "09. Trace Assignment 2 Q2 step by step",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "10. Sequence-number wraparound",
+    "context": "body/header/nav/a"
+  },
+  {
+    "text": "Computer",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "Networks",
+    "context": "body/div/aside/a"
+  },
+  {
+    "text": "CS305 · Midterm Review",
+    "context": "div/aside/a/small"
+  },
+  {
+    "text": "On this page",
+    "context": "nav @aria-label"
+  },
+  {
+    "text": "A course-aligned study guide.",
+    "context": "body/div/aside/p"
+  },
+  {
+    "text": "All chapters",
+    "context": "div/aside/p/a"
+  },
+  {
+    "text": "Computer Networks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Study guide / Transport layer",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Make delivery reliable.",
+    "context": "header/div/div/h1"
+  },
+  {
+    "text": "Understand the protocol.",
+    "context": "div/div/h1/span"
+  },
+  {
+    "text": "Build reliable transfer from checksums and acknowledgments to pipelining and sliding windows. The current midterm includes content through section 3.4.",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "Start the lesson →",
+    "context": "div/div/div/a"
+  },
+  {
+    "text": "For equal Selective Repeat windows",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "in a sequence space of size",
+    "context": "header/div/div/p"
+  },
+  {
+    "text": "guided topics",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Original lecture pages and questions",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Self-checks",
+    "context": "div/header/div/span"
+  },
+  {
+    "text": "Key terminology",
+    "context": "main/div/details/summary"
+  },
+  {
+    "text": "Internet Protocol (IP); Transmission Control Protocol (TCP); User Datagram Protocol (UDP); Hypertext Transfer Protocol (HTTP); Domain Name System (DNS); round-trip time (RTT); acknowledgment (ACK); Frequency Division Multiplexing (FDM); Time Division Multiplexing (TDM); peer-to-peer (P2P); Go-Back-N (GBN); Selective Repeat (SR); Simple Mail Transfer Protocol (SMTP); top-level domain (TLD); Content Delivery Network (CDN); Dynamic Adaptive Streaming over HTTP (DASH). QUIC is the protocol name; “Quick UDP Internet Connections” is its historical expansion.; Hypertext Markup Language (HTML); Internet Message Access Protocol (IMAP); Post Office Protocol version 3 (POP3); time to live (TTL); Digital Subscriber Line (DSL); Internet Service Provider (ISP); Internet Exchange Point (IXP); Open Systems Interconnection (OSI); negative acknowledgment (NAK); reliable data transfer (rdt); local area network (LAN); distributed denial of service (DDoS); Uniform Resource Locator (URL).",
+    "context": "main/div/details/p"
+  },
+  {
+    "text": "Transport services and midterm cutoff",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "The latest midterm notice covers material up to and including section 3.4, Principles of Reliable Data Transfer. In Week 7 this includes reliable-transfer models and GBN/SR through physical PDF page 49. Page 50 is a chapter roadmap and section 3.5 starts on page 51. Detailed TCP, TCP congestion control and later chapters are beyond the cutoff.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Earlier application-layer and section 3.2 material still includes basic TCP services, its role in HTTP and TCP socket demultiplexing. A transport protocol provides logical communication between application processes on different hosts.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 6 · transport services original slide, physical PDF page 26",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 6 · transport services · PDF physical page 26. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · transport services",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 26; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Open the original PDF at this page ↗",
+    "context": "div/details/p/a"
+  },
+  {
+    "text": "Original source · Week 7 · chapter roadmap and cutoff",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 50; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · chapter roadmap and cutoff original slide, physical PDF page 50",
+    "context": "img @alt"
+  },
+  {
+    "text": "Hosts, processes and the service boundary",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "The network layer connects hosts; transport extends that service to the processes using sockets. Transport protocols run in the end systems, where they construct and interpret segments. They can implement reliability over best-effort IP, while a delay or bandwidth guarantee depends on the underlying network service.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 6 · transport versus network",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 27; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · transport versus network original slide, physical PDF page 27",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · services and underlying network",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 31; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · services and underlying network original slide, physical PDF page 31",
+    "context": "img @alt"
+  },
+  {
+    "text": "Multiplexing and demultiplexing",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "At the sending host, multiplexing gathers application data from sockets and adds transport headers. At the destination, demultiplexing uses header fields to deliver each segment to its socket. In the lecture's UDP example, the destination IP address and port identify the receiving socket, so datagrams from different sources can arrive at the same socket.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "TCP connection demultiplexing distinguishes source IP address, source port, destination IP address and destination port. A server may have multiple connection sockets associated with one listening port. This is covered in section 3.2; the later TCP mechanics in section 3.5 are outside the cutoff.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Applications → source sockets → transport headers → network → destination socket",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Week 6 · demultiplexing original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 6 · demultiplexing · PDF physical page 34. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · demultiplexing",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 34; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 6 · UDP socket demultiplexing",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 46; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · UDP socket demultiplexing original slide, physical PDF page 46",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · TCP four-tuple",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 6 · TCP four-tuple original slide, physical PDF page 50",
+    "context": "img @alt"
+  },
+  {
+    "text": "A TCP connection is identified by its source and destination addresses and ports.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Check your understanding",
+    "context": "section/div/form/h3"
+  },
+  {
+    "text": "Which fields distinguish TCP connections in the section 3.2 lecture model?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Source IP, source port, destination IP, destination port",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Destination port alone",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Packet length alone",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Check answer",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "Reset",
+    "context": "section/div/form/button"
+  },
+  {
+    "text": "Port fields and a concrete demultiplexing test",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "A port field is 16 bits, giving the numerical range",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The lecture labels",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "as well-known ports. In its example, segments from host A, port 9157 and host C, ports 5775 and 9157 all target host B, port 80. TCP sends these to distinct connection sockets because their source address/port pairs differ; in the stated UDP two-tuple model, a common destination address/port can lead to one socket.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 6 · port field and well-known ports",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 44; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · port field and well-known ports original slide, physical PDF page 44",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · three connections to one server port",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 51; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · three connections to one server port original slide, physical PDF page 51",
+    "context": "img @alt"
+  },
+  {
+    "text": "UDP and the checksum",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "The User Datagram Protocol (UDP) supplies a connectionless datagram service. Its header includes source and destination ports, length and checksum. A checksum detects many transmission errors, but some changes cancel. The receiver adds the words and checksum using one's-complement arithmetic; an all-ones sum passes this test.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Adapted from Assignment 2 Q1:",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "add 8-bit words",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Wrap the carry around to obtain",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; invert the bits to get",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The question explicitly chooses 8-bit words; TCP and UDP use 16-bit words. A passing checksum does not prove that the data is unchanged.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 6 · UDP service original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 6 · UDP service · PDF physical page 55. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 6 · UDP service",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 55; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 6 · UDP segment format",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 61; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · UDP segment format original slide, physical PDF page 61",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · checksum example",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 64; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · checksum example original slide, physical PDF page 64",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · checksum reception",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 65; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · checksum reception original slide, physical PDF page 65",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 2, Q1",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Tap the image to enlarge. The image reproduces the question; explanations on this page are study notes.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original assignment 2 question 1",
+    "context": "img @alt"
+  },
+  {
+    "text": "Opposite changes can leave the sum unchanged.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Can a checksum detect every possible two-bit error?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Yes",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "No",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Read the UDP header and its service tradeoff",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "The four header fields each occupy 16 bits, so the UDP header is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The length field counts the header and payload together:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". UDP has no connection handshake or per-connection reliability state and supplies no congestion control by itself. An application choosing UDP must decide whether to add loss recovery or congestion control above it, as HTTP/3 does. The lecture lists streaming, DNS and Simple Network Management Protocol (SNMP) as examples.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 6 · UDP tradeoffs",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 6 · UDP tradeoffs original slide, physical PDF page 55",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · UDP applications",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 56; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · UDP applications original slide, physical PDF page 56",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · UDP header length",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 6 · UDP header length original slide, physical PDF page 61",
+    "context": "img @alt"
+  },
+  {
+    "text": "Work through the checksum",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Assignment 2 Q1, using its 8-bit word convention.",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "Add the words, fold the overflow back into the low byte, then invert all eight bits:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "The receiver adds the three original words and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "using the same end-around carry; the result is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". A single flipped bit changes this result, while suitable compensating flips can preserve it. For example, in the first input change its final bit from one to zero and in the second change its final bit from zero to one: the changes",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "cancel. This gives an explicit two-bit error that this checksum misses.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Why check again at transport?",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "The lecture notes that link-level error detection is not guaranteed on every link, and bit errors can also occur in memory. Transport therefore still checks at the endpoints. Passing the checksum means",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "no error detected by this test",
+    "context": "section/div/p/em"
+  },
+  {
+    "text": ", rather than proof of unchanged data.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 6 · checksum limitations",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 66; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · checksum limitations original slide, physical PDF page 66",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 6 · why UDP also checks",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 67; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 6 · why UDP also checks original slide, physical PDF page 67",
+    "context": "img @alt"
+  },
+  {
+    "text": "Build reliable transfer step by step",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "The course builds reliable data transfer (rdt) by changing the channel assumptions.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "rdt1.0",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "assumes no bit errors and no packet loss.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "rdt2.0",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "adds detection, positive and negative acknowledgments, and retransmission for bit errors. But a corrupted acknowledgment leaves the sender uncertain whether the data arrived.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "rdt2.1",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "adds alternating sequence numbers and duplicate detection;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "rdt2.2",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "uses an acknowledgment of the last correctly received packet in place of a negative acknowledgment.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "rdt3.0",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "also handles loss with a timer and retransmission. A delayed acknowledgment can cause a duplicate, so the receiver must still recognize duplicates.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Reliable channel → bit errors → corrupted feedback → packet loss",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "rdt1.0 → rdt2.0 → rdt2.1 / rdt2.2 → rdt3.0",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "For stop-and-wait with no loss and negligible acknowledgment transmission, processing and queueing delays, let",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "be packet bits,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "the link rate, and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "the round-trip propagation time. The sender utilization is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". For",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", the send time is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "and utilization is about",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 7 · rdt roadmap original slide, physical PDF page 11",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 7 · rdt roadmap · PDF physical page 11. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 7 · rdt roadmap",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 11; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 7 · corrupted feedback",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 20; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · corrupted feedback original slide, physical PDF page 20",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · rdt2.2",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 25; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · rdt2.2 original slide, physical PDF page 25",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · loss and timeout",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · loss and timeout original slide, physical PDF page 27",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · stop-and-wait utilization",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · stop-and-wait utilization original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "A timeout causes the sender to retry when data or its acknowledgment is lost.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Which additional mechanism addresses packet loss in rdt3.0?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "A timer and retransmission",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Removing sequence numbers",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Sending negative acknowledgments only",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Read the model before tracing events",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "The section explicitly assumes that the unreliable channel does not reorder packets. Data is transferred in one direction in the teaching model, while control messages can travel in the other direction. Keep channel assumptions separate from the mechanisms added to repair corruption and loss.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "A finite-state machine (FSM) records the endpoint state. Read each arrow as",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "triggering event / actions",
+    "context": "section/div/p/em"
+  },
+  {
+    "text": ": identify the event, evaluate its condition, perform the actions, then move to the next state.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "is called by the upper layer,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "sends into the unreliable channel,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "handles an arriving packet, and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "passes accepted data upward.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · channel assumptions",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 5; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · channel assumptions original slide, physical PDF page 5",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · reliable-transfer interfaces",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 9; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · reliable-transfer interfaces original slide, physical PDF page 9",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · finite-state-machine notation",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 10; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · finite-state-machine notation original slide, physical PDF page 10",
+    "context": "img @alt"
+  },
+  {
+    "text": "Why the reliable-transfer versions differ",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "The four failure models introduce different state changes.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "assumes a channel without corruption or loss.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "detects corrupted data, sending ACK for good data and NAK (negative acknowledgment) for damaged data. On NAK the sender retransmits; a corrupted ACK or NAK still leaves the sender uncertain.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Data damaged → NAK → retransmit",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Feedback damaged → receiver may already have delivered → duplicate risk",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "In",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", corrupted feedback causes retransmission; alternating packet numbers 0 and 1 let the receiver discard duplicates. In",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", the receiver sends an ACK for the last correctly received packet instead of a NAK. A duplicate ACK for the previous packet makes the sender retry the current one.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "adds a timer because a lost packet or ACK may generate no feedback at all.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 7 · rdt2.0 sender and receiver original slide, physical PDF page 16",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 7 · rdt2.0 sender and receiver · PDF physical page 16. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 7 · rdt2.0 sender and receiver",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 16; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 7 · duplicate handling after corrupted feedback",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 21; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · duplicate handling after corrupted feedback original slide, physical PDF page 21",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · rdt2.1 receiver states",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 23; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · rdt2.1 receiver states original slide, physical PDF page 23",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · rdt2.2 without NAKs",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · rdt2.2 without NAKs original slide, physical PDF page 25",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · rdt3.0 and loss",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · rdt3.0 and loss original slide, physical PDF page 27",
+    "context": "img @alt"
+  },
+  {
+    "text": "The repeated ACK replaces a NAK for the current packet.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "In rdt2.2, what can a duplicate ACK for the previous packet indicate to the sender?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Retransmit the current packet",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Deliver data a second time",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Remove all sequence numbers",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "A subtle transition: rdt2.2 versus rdt3.0",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "In rdt2.2, corrupted feedback or an ACK for the preceding packet triggers retransmission of the current packet. In the rdt3.0 sender FSM, a corrupted or mismatched ACK is ignored while the sender continues waiting;",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "timeout",
+    "context": "section/div/p/em"
+  },
+  {
+    "text": "triggers the retransmission and restarts the timer. A valid ACK for the current packet stops that timer and advances to the next send state. These versions use different event rules even though both retain sequence numbers.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · rdt2.2 sender fragment",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · rdt2.2 sender fragment original slide, physical PDF page 26",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · rdt3.0 complete sender FSM",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 29; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · rdt3.0 complete sender FSM original slide, physical PDF page 29",
+    "context": "img @alt"
+  },
+  {
+    "text": "Follow stop-and-wait state changes",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "In stop-and-wait, the sender transmits one packet and waits before sending the next. Consider rdt3.0 with expected sequence number 0. This trace explains the course's alternating-bit model:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "The sender sends packet 0 and starts its timer. The receiver accepts 0, delivers the data once, sends ACK 0, and changes its expected number to 1.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "If ACK 0 is lost, the sender still waits. When the timer expires, it retransmits packet 0 and restarts the timer.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "The receiver now expects 1. It recognizes the repeated 0 as a duplicate, does not deliver the data again, and sends ACK 0 again.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "When a valid ACK 0 reaches the sender, the sender stops its timer and may send packet 1. If the data packet was lost, the timeout and retry are similar, but the receiver accepts the retry as its first copy.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "Stop-and-wait: ACK lost and packet retransmitted",
+    "context": "figure/div/svg/title"
+  },
+  {
+    "text": "Sender A sends packet 0. Receiver B delivers it once and sends ACK 0, which is lost. A times out and sends packet 0 again. B discards the duplicate and sends ACK 0 again; A then sends packet 1.",
+    "context": "figure/div/svg/desc"
+  },
+  {
+    "text": "Sender A",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Receiver B",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 0",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 0 lost",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Sender timer expires",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 0 retransmitted",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Receiver discards duplicate 0",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 0 sent again",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 1",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Message-order schematic; propagation time is not to scale. The dashed red line and cross mark the lost ACK. Scroll horizontally if needed.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "A delayed ACK can also trigger a premature retry. Sequence numbers prevent duplicate delivery; timeout alone does not reveal whether the data or the ACK was lost.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · rdt3.0 sender states",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 28; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · rdt3.0 sender states original slide, physical PDF page 28",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · packet-loss trace",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 30; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · packet-loss trace original slide, physical PDF page 30",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · lost and delayed ACK traces",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · lost and delayed ACK traces original slide, physical PDF page 31",
+    "context": "img @alt"
+  },
+  {
+    "text": "The receiver expects 1, so it does not deliver the repeated 0 a second time.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Packet 0 was delivered but ACK 0 was lost. What does the receiver do when packet 0 is retransmitted?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Deliver the data again",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Discard the duplicate and send ACK 0 again",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Treat packet 0 as packet 1",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Why pipelining helps",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Let",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "link rate, and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "(round-trip time) the round-trip propagation time. With no loss and negligible ACK transmission, processing and queueing delays, one stop-and-wait cycle takes",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "seconds; only",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "seconds are spent sending the packet.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "In the lecture example,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "yield",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". A",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "one-way propagation delay gives",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Utilization is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Keep units consistent.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Pipelining",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "permits multiple sent but unacknowledged packets to be in flight. A window limits the outstanding data, while the receiver's policy determines what happens after a gap. A larger window helps use idle time until another capacity limit is reached.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Stop-and-wait: send 1 → wait for ACK 1 → send 2",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Pipelined: send 1 → send 2 → send 3 → process ACKs",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "Week 7 · stop-and-wait timing original slide, physical PDF page 33",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 7 · stop-and-wait timing · PDF physical page 33. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 7 · stop-and-wait timing",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 33; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 7 · utilization calculation",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · utilization calculation original slide, physical PDF page 34",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · pipelined protocols",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 35; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · pipelined protocols original slide, physical PDF page 35",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · pipelining and utilization",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 36; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · pipelining and utilization original slide, physical PDF page 36",
+    "context": "img @alt"
+  },
+  {
+    "text": "The sender can transmit more packets while earlier packets and ACKs travel.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "Why can pipelining improve utilization on a long-delay path?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Several unacknowledged packets can be in flight",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Packets no longer require acknowledgments",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Propagation delay disappears",
+    "context": "section/div/form/label"
+  },
+  {
+    "text": "Three packets, then a general window",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "For the same no-loss model, the slide sends three packets before waiting. The utilization is three times the stop-and-wait value while it remains below full utilization:",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Supplementary derivation from that model:",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "with a window of",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "packets, the sender transmits for at most",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "during each feedback cycle; utilization cannot exceed one. Thus, under the same ideal assumptions,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Here",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "is the smallest integer window that keeps this ideal sender busy. The product",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "is measured in bits. These equations assume equal-length packets, immediate ACKs, negligible ACK serialization/processing/queueing, and no additional bottleneck. They describe link utilization under those assumptions rather than a loss-recovery throughput guarantee.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · three-packet pipelining utilization",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · three-packet pipelining utilization original slide, physical PDF page 36",
+    "context": "img @alt"
+  },
+  {
+    "text": "Numerical note: the slide rounds its stop-and-wait result to about 0.00027 and prints 0.00081 for the three-packet case. Using its stated values without intermediate rounding gives about 0.0002666 and 0.0007998 respectively.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Go-Back-N and Selective Repeat",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Pipelining allows multiple unacknowledged packets in flight. In the course's Go-Back-N (GBN) model, the receiver discards out-of-order packets and sends a cumulative acknowledgment (ACK) for the highest in-order packet; a timeout retransmits the outstanding window. Selective Repeat (SR) acknowledges packets individually, buffers correct out-of-order packets, and retransmits packets whose timers expire.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "With a sequence-number space of size",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "and equal sender and receiver window size",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", the course states",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "for SR. Otherwise, a delayed retransmission may be indistinguishable from a new packet after sequence-number wraparound.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "In-scope portion of Assignment 2 Q2:",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "the original question says packet 2 is lost and the timeout permits five packets and their acknowledgments to arrive. For the worked example, additionally assume each window permits all five sends, all remaining data and ACKs arrive, and GBN discards out-of-order data while SR buffers it. GBN then sends nine data packets, SR six. The original Q2 screenshot also asks about detailed TCP behavior; that part lies beyond section 3.4 and is not included in this review.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Compare recovery",
+    "context": "section/div/div/h3"
+  },
+  {
+    "text": "Five packets are sent before acknowledgments arrive. Select the only lost packet; all other data and ACKs arrive without reordering, and ACKs for earlier packets reach the sender before the timeout. The timeout triggers the retransmission shown.",
+    "context": "section/div/div/p"
+  },
+  {
+    "text": "Lost packet",
+    "context": "section/div/div/label"
+  },
+  {
+    "text": "Week 7 · pipeline protocols original slide, physical PDF page 37",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 7 · pipeline protocols · PDF physical page 37. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 7 · pipeline protocols",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 37; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 7 · GBN ACK convention",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 39; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN ACK convention original slide, physical PDF page 39",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · selective repeat",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · selective repeat original slide, physical PDF page 44",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · sequence-number ambiguity",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 48; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · sequence-number ambiguity original slide, physical PDF page 48",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Assignment 2, Q2",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Original assignment 2 question 2",
+    "context": "img @alt"
+  },
+  {
+    "text": "The window is at most half the sequence-number space.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "With an SR sequence-number space of 8 and equal sender/receiver windows, what is the largest safe window in the course model?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "What slides the window?",
+    "context": "div/section/div/h3"
+  },
+  {
+    "text": "Mechanism",
+    "context": "table/thead/tr/th"
+  },
+  {
+    "text": "GBN",
+    "context": "table/thead/tr/th"
+  },
+  {
+    "text": "SR",
+    "context": "table/thead/tr/th"
+  },
+  {
+    "text": "Sender state",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "One base, next unsent sequence number and one timer for the oldest unacknowledged packet",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Track individual ACKs and one timer per unacknowledged packet",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "ACK effect",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "A new cumulative ACK advances the base past all packets it covers",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Mark that packet; advance the base only when the oldest outstanding gap is filled",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Receiver after a gap",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Discard out-of-order data and repeat the highest in-order ACK",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "ACK and buffer valid data within its receive window; deliver only a contiguous prefix",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Timeout",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Retransmit all sent, unacknowledged packets",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "Retransmit the packet whose timer expired",
+    "context": "table/tbody/tr/td"
+  },
+  {
+    "text": "For an unwrapped GBN sender, write",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "for the base,",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "for the next sequence number, and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "for the window size. New data may be sent if",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". An advancing cumulative ACK for",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "moves the base to",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Stop the timer if",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; otherwise time the oldest outstanding packet.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "For SR, acknowledge a correctly received packet in the preceding receive window again, so a lost ACK can be recovered, while preventing duplicate delivery. A received ACK for a later packet can be recorded without freeing the slot at the window base. For example, with base 2 and ACKs for 3, 4 and 5 recorded, the base stays at 2 until ACK 2 arrives; it can then advance past the contiguous acknowledged range.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · GBN sender window",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 38; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN sender window original slide, physical PDF page 38",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · GBN sender FSM",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 40; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN sender FSM original slide, physical PDF page 40",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · GBN receiver FSM",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 41; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN receiver FSM original slide, physical PDF page 41",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · SR sender and receiver rules",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · SR sender and receiver rules original slide, physical PDF page 46",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · GBN and SR comparison",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 49; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN and SR comparison original slide, physical PDF page 49",
+    "context": "img @alt"
+  },
+  {
+    "text": "The comparison slide’s short phrase “doesn’t ack packet if there’s a gap” means no individual acknowledgment of that out-of-order packet in GBN. The detailed receiver FSM still repeats the ACK for the highest in-order packet. Also, for exactly",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "window slots, use the half-open unwrapped interval",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "; the printed sender ACK range on p.46 uses an inclusive-looking upper endpoint and is ambiguous. Window membership uses the stated number of slots and sequence arithmetic wraps modulo",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Trace Assignment 2 Q2 step by step",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Adapted from Assignment 2 Q2(a):",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "sender A sends packets 1–5 and packet 2 is lost. As in the original, timeout is long enough for the initial transmissions and acknowledgments. For this trace, additionally assume windows permit all five sends, only packet 2 is lost, data and ACKs are not reordered, and ACK 1 reaches the sender before timeout. In the course convention, GBN ACK",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "acknowledges all packets through",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Both senders transmit",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": ". B receives 1 and sends ACK 1; packet 2 is lost.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "GBN:",
+    "context": "div/ol/li/strong"
+  },
+  {
+    "text": "B discards packets 3, 4 and 5 and sends ACK 1 for each. After timeout, A retransmits 2, 3, 4 and 5. B accepts them in order and sends ACK 2, 3, 4 and 5.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "SR:",
+    "context": "div/ol/li/strong"
+  },
+  {
+    "text": "B buffers 3, 4 and 5, sending ACK 3, 4 and 5. When packet 2's timer expires, A retransmits only 2. B sends ACK 2 and can deliver 2–5 in order.",
+    "context": "section/div/ol/li"
+  },
+  {
+    "text": "Go-Back-N: packet 2 lost",
+    "context": "figure/div/svg/title"
+  },
+  {
+    "text": "A sends packet 1 and B acknowledges 1. Packet 2 is lost. B discards each of packets 3, 4, and 5 and repeats ACK 1 after each. Once the oldest unacknowledged packet 2 times out, A retransmits 2, 3, 4, and 5, which B acknowledges in order.",
+    "context": "figure/div/svg/desc"
+  },
+  {
+    "text": "ACK 1",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 2 lost",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 3 — discarded",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 1 repeated",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 4 — discarded",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 5 — discarded",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Oldest unacknowledged packet 2 times out",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 2 retransmitted",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 2",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 3 retransmitted",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 3",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 4 retransmitted",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 4",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 5 retransmitted",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "ACK 5",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Causal-order schematic: each ACK is placed next to the data receipt that generates it. Event spacing and propagation time are not to scale; A retransmits all outstanding GBN packets after timeout without waiting for each ACK. The red cross marks the lost packet. This adapted Assignment 2 example uses packets 1–5; the Week 7 slide trace also includes packet 0.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Selective Repeat: packet 2 lost",
+    "context": "figure/div/svg/title"
+  },
+  {
+    "text": "A sends packet 1 and B acknowledges 1. Packet 2 is lost. B buffers each of packets 3, 4, and 5 and sends the corresponding individual acknowledgment. When packet 2 times out, A retransmits it; B acknowledges 2 and delivers packets 2 through 5 in order.",
+    "context": "figure/div/svg/desc"
+  },
+  {
+    "text": "Packet 3 — buffered",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 4 — buffered",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 5 — buffered",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Packet 2 timer expires",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Receiver delivers packets 2 through 5 in order",
+    "context": "figure/div/svg/text"
+  },
+  {
+    "text": "Causal-order schematic: each ACK is placed next to the data receipt that generates it. Event spacing and propagation time are not to scale. The red cross marks the lost packet. This adapted Assignment 2 example uses packets 1–5; the Week 7 slide trace also includes packet 0.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "GBN data: 1, 2, 3, 4, 5, 2, 3, 4, 5 · 9 transmissions",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "GBN ACKs: 1, 1, 1, 1, 2, 3, 4, 5 · 8 ACKs",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "SR data: 1, 2, 3, 4, 5, 2 · 6 transmissions",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "SR ACKs: 1, 3, 4, 5, 2 · 5 ACKs",
+    "context": "div/section/div/div"
+  },
+  {
+    "text": "These exact sequences depend on the stated window, no-reordering, delivery and timing assumptions. The original question also asks about TCP and a three-protocol comparison; those parts are outside section 3.4.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Original source · Week 7 · GBN trace with a missing packet",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 42; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · GBN trace with a missing packet original slide, physical PDF page 42",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original source · Week 7 · SR trace with a missing packet",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 47; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Week 7 · SR trace with a missing packet original slide, physical PDF page 47",
+    "context": "img @alt"
+  },
+  {
+    "text": "It sends five originals and retransmits only packet 2.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "In this trace with packet 2 lost, how many data transmissions does SR make?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "Sequence-number wraparound",
+    "context": "div/section/div/h2"
+  },
+  {
+    "text": "Sequence numbers form a finite space: after the largest value, the next wraps to zero. For SR, let",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "be the number of distinct sequence values and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "the equal sender and receiver window size. The course states",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". Otherwise, an old retransmission can fall inside the receiver's window for the next cycle.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Course example, explained:",
+    "context": "section/div/p/strong"
+  },
+  {
+    "text": "numbers are 0, 1, 2, 3, so",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ", and",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". The receiver accepts 0, 1 and 2 and advances its window to accept 3, 0 and 1. If their ACKs are lost, the sender may time out and retransmit old packet 0. Because 0 now lies inside the new receive window, that old copy is indistinguishable from a new-cycle 0 and may be buffered as new data.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Reducing both windows to at most 2 prevents that overlap in this model. With",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "the largest integer window is",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": ". This rule is for the stated equal-window SR model.",
+    "context": "div/section/div/p"
+  },
+  {
+    "text": "Week 7 · SR sender and receiver windows original slide, physical PDF page 45",
+    "context": "img @alt"
+  },
+  {
+    "text": "Original lecture slide: Week 7 · SR sender and receiver windows · PDF physical page 45. Open the image to zoom; see the source below for the original PDF.",
+    "context": "section/div/figure/figcaption"
+  },
+  {
+    "text": "Original source · Week 7 · SR sender and receiver windows",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "PDF physical page 45; printed slide not verified. Tap the slide to enlarge.",
+    "context": "section/div/details/p"
+  },
+  {
+    "text": "Original source · Week 7 · SR wraparound ambiguity",
+    "context": "section/div/details/summary"
+  },
+  {
+    "text": "Week 7 · SR wraparound ambiguity original slide, physical PDF page 48",
+    "context": "img @alt"
+  },
+  {
+    "text": "Each window must be at most half the sequence-number space.",
+    "context": "form @data-explanation"
+  },
+  {
+    "text": "For SR with eight sequence numbers and equal sender and receiver windows, what is the largest safe window in the course model?",
+    "context": "section/div/form/p"
+  },
+  {
+    "text": "← Return to chapter overview",
+    "context": "main/div/div/a"
+  }
+]

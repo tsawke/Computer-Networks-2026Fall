@@ -1,0 +1,381 @@
+CS 305 Lab Tutorial
+Lab 7 UDP&TCP
+
+Dept. Computer Science and Engineering
+Southern University of Science and Technology
+
+
+
+
+                                  Thanks to Wei WANG & HHQ ZHANG
+Topics
+• UDP
+   – UDP segment structure
+
+• TCP
+   – TCP connection
+   – TCP segment structure
+   – Sliding window system
+   – Retransmission
+
+• Practices
+Part A. UDP
+• UDP: User Datagram Protocol
+• UDP is defined to make available a datagram mode of packet-
+  switched computer communication in the environment of an
+  interconnected set of computer networks.
+• UDP assumes that the Internet Protocol (IP) is used as the
+  underlying protocol.
+• UDP is transaction oriented, and delivery and duplicate
+  protection are NOT guaranteed.
+
+
+
+
+                                     https://tools.ietf.org/html/rfc768
+UDP segment structure
+• Source port: may be zero
+  or indicates the port of the
+  sending process
+• Destination port: an
+  internet destination
+  address
+• Length: in octets of this
+  user datagram including
+  this header and the data.
+  (This means the minimum
+  value of the length is eight.)
+                                   https://tools.ietf.org/html/rfc768
+A UDP segment(1)
+A UDP segment(2)
+
+
+
+
+    While invoke an DNS query, this session is using UDP as transport protocol
+                        You can use ‘nslookup’ or ‘dig’ to invoke an DNS query
+Part B. TCP
+• TCP: Transmission Control Protocol
+• TCP is a highly reliable host-to-host protocol between hosts in
+  packet-switched computer communication networks, and in
+  interconnected systems of such networks.
+• TCP must recover from data that is damaged, lost, duplicated,
+  or delivered out of order by the Internet communication
+  system.
+   – Ports
+   – connections
+   – Flow control
+   – Reliability
+Part B.1 A TCP connection(1)
+
+
+
+
+                                       Source IP:192.168.88.149     port： 60920
+                                       Destination IP:14.215.177.39 port:80
+
+
+
+   Tips: Using command ‘curl’ to invoke a http request which using TCP for transport
+                                                 For example: curl -i www.baidu.com
+Part B.1 A TCP connection(2)
+
+192.168.88.149:60920      14.215.177.39:80   192.168.88.149:60920     14.215.177.39:80
+                                                      FIN,A
+               SYN                                         CK S
+                   Se   q=0                                    eq=7
+                                                                   9 Ac
+                                                                       k=33
+                                                                           3
+                            1
+                        Ack=                                           ck=80
+                      0                                             3A
+                  Seq=                                           33
+             ,AC
+                K                                           Seq=          ck=80
+          SYN
+                                                       ACK           333A
+                                                                   =
+              ACK                                             K Seq
+                    Seq                                   ,AC
+                       =1                              FIN
+                          Ack
+                             =1                           ACK
+                                                                Seq
+                                                                   =80
+                                                                       Ack
+                                                                          =33
+                                                                             4
+   Establishing a TCP connection
+                                                   Closing a TCP connection
+Part B.2 TCP segment structure
+'Sequence number' and 'Ack number'(1)
+Transmission is made reliable via the use of sequence numbers and acknowledgments.
+• The sequence number of the first octet of data in a segment is transmitted with that
+   segment and is called the segment sequence number.
+• Segments also carry an acknowledgment number which is the sequence number of the
+   next expected data octet of transmissions in the reverse direction.
+
+When the TCP transmits a segment containing data, it puts a copy on a retransmission queue
+and starts a timer;
+•   when the acknowledgment for that data is received, the segment is deleted from the queue.
+•   If the acknowledgment is not received before the timer runs out, the segment is
+   retransmitted.
+
+An acknowledgment by TCP does not guarantee that the data has been delivered to the end
+user, but only that the receiving TCP has taken the responsibility to do so.
+'Sequence number' and 'Ack number'(2)
+
+
+
+
+     54861->80: seq = 333 len=0
+     80->54861: ack=333+0 seq = 81761 len=1460
+     80->54861: ack=333+0 seq = 83221(81761+1460) len=1460
+     54861->80: seq = 333(333+0) ack=84681(83221+1460) len=0
+  'Header len'/'offset' field in TCP header
+
+
+
+
+Data Offset: 4 bits
+• The number of 32 bit words in the TCP
+  Header. This indicates where the data
+  begins.
+• The TCP header (even one including
+  options) is an integral number of 32 bits
+  long.
+   'Flags' in TCP header
+                                    Control Bits:
+                                    URG: Urgent Pointer field significant
+                                    ACK: Acknowledgment field significant
+                                    PSH: Push Function
+                                    RST: Reset the connection
+                                    SYN: Synchronize sequence numbers
+                                    FIN: No more data from sender
+
+
+
+
+Tips in Wireshark: Using ‘tcp.flags.xxx==1’ as filter to view the corresponding package
+                                 While xxx is the name of the flag, such as tcp.flags.syn==1
+'Window' field in TCP header
+•   TCP provides a means for the receiver to govern the amount of data sent by the sender.
+    This is achieved by returning a "window" with every ACK indicating a range of
+    acceptable sequence numbers beyond the last segment successfully received.
+•   The window indicates an allowed number of octets that the sender may transmit
+    before receiving further permission.
+'Options'(variable) in TCP header
+ • May occupy space at the end of the TCP header
+ • a multiple of 8 bits in length.
+ • No-operation may be used between options, for example, to align the
+   beginning of a subsequent option on a word boundary.
+  Part B.3 Sliding window system(1)
+
+
+
+
+The send window is the key to the entire TCP sliding window system: it represents the maximum number
+of unacknowledged bytes a device is allowed to have outstanding at once.
+The usable window is the number of bytes that the sender is still allowed to send at any point in time; it is
+equal to the size of the send window less the number of unacknowledged bytes already transmitted.
+
+
+
+
+http://www.TCPipguide.com/free/t_TCPSlidingWindowAcknowledgmentSystemForDataTranspo-6.htm
+    Sliding window system(2)
+
+
+
+
+  When the sending device receives new acknowledgment, it will be able to transfer some of the bytes from
+  Category #2 to Category #1, since they have now been acknowledged. When it does so, something
+  interesting will happen. Since five bytes have been acknowledged, and the window size didn't change, the
+  sender is allowed to send five more bytes. In effect, the window shifts, or slides, over to the right in the
+  timeline.
+  At the same time five bytes move from Category #2 to Category #1, five bytes move from Category #4 to
+  Category #3, creating a new usable window for subsequent transmission.
+
+
+
+
+http://www.TCPipguide.com/free/t_TCPSlidingWindowAcknowledgmentSystemForDataTranspo-6.htm
+ACK number, Sequence number, len
+Changes of window
+While the size of usable window turn to be 0, it means the sender will not send any
+segment at this moment. Wireshark mark the segment with “[Tcp Window Full]”
+Seq（135781）+ len（1280） – ack（135781） = win（1280）
+
+
+
+While the recv window turn to be zero, sender will stop to send packet, it will
+send “[TCP Keep-Alive]” to keep the TCP connection, waiting for the changing of
+recv window.
+Part B.4 Retransmission
+GBN(Go Back N)
+SR (Selective Repeat)
+TCP SACK
+•   A Selective Acknowledgment (SACK) mechanism, combined with a selective
+    repeat retransmission policy, can help the sender retransmit only the missing
+    data segments.
+     – The receiving TCP sends back SACK packets to the sender informing the
+         sender of data that has been received.
+     – With selective acknowledgments, the data receiver can inform the sender
+         about all segments that have arrived successfully, so the sender need
+         retransmit only the segments that have actually been lost.
+
+•   The selective acknowledgment extension uses two TCP options:
+     –   SACK-permitted option
+     –   SACK option
+
+
+
+
+                                        https://tools.ietf.org/html/rfc2018
+SACK-permitted option
+•   "SACK-permitted", which may be sent in a SYN segment to indicate that the SACK
+    option can be used once the connection is established.
+
+
+
+
+                                                 Wireshark tips: TCP.option_kind==4
+SACK option(1)
+The SACK option is to be sent by a data receiver to inform the data sender of non-contiguous blocks
+of data that have been received and queued.
+The data receiver awaits the receipt of data (perhaps by means of retransmissions) to fill the gaps in
+sequence space between received blocks.
+When missing segments are received, the data receiver acknowledges the data normally by advancing
+the left window edge in the Acknowledgement Number Field of the TCP header.
+The SACK option does not change the meaning of the Acknowledgement Number field.
+This option contains a list of some of the blocks of contiguous sequence space occupied by data that
+has been received and queued within the window.
+Each contiguous block of data queued at the data receiver is defined in the SACK option by two 32-bit
+unsigned integers in network byte order:
+• Left Edge of Block This is the first sequence number of this block.
+• Right Edge of Block This is the sequence number immediately following the last sequence number of
+  this block.
+Each block represents received bytes of data that are contiguous and isolated; that is, the bytes just
+below the block, (Left Edge of Block - 1), and just above the block, (Right Edge of Block), have NOT
+been received.
+SACK option(2)
+•   SACK option , which may be sent over an established connection once permission
+    has been given by SACK-permitted.
+
+
+
+
+                                              Wireshark tips: TCP.option_kind==5
+SACK option(3)
+
+
+
+#203 and #204 are SACK
+#203 tells that 156221~157681 are contiguous and isolated
+#204 tells that 156221~159141 are contiguous and isolated
+#200 tells that the block before 153301 are acked
+So
+#205 retransmit 153301 ~ 153301+ 1460 -1 ,#206 ack it with 154761
+#207 retransmit 154761 ~ 154761+1460 -1
+#208 ack it with 159141 (for 157681~159140 are contiguous but NOT isolated)
+   SACK option(4)
+
+
+
+153300      153301     …      154761     …     156221     …     157681    …     159141
+#200 ACK
+                                               #201 Transmit
+                                                               #202 Transmit
+                                               #203 ACK        #204 ACK
+           #205 Retransmit
+           #206 ACK
+                             #207 Retransmit
+                             #208 ACK
+                                                                               #209 Transmit
+Retransmission(1)
+
+
+
+
+           While RTO timeout , retransmission is triggered
+Retransmission(2)
+Fast retransmission
+•   TCP may generate an immediate acknowledgment (a duplicate ACK) when an out-of-order
+    segment is received. This duplicate ACK should not be delayed. The purpose of this
+    duplicate ACK is to let the other end know that a segment was received out of order, and
+    to tell it what sequence number is expected.
+•   Since TCP does not know whether a duplicate ACK is caused by a lost segment or just a
+    reordering of segments, it waits for a small number of duplicate ACKs to be received.
+     ‒   It is assumed that if there is just a reordering of the segments, there will be only one or two
+         duplicate ACKs before the reordered segment is processed, which will then generate a new ACK.
+     ‒   If three or more duplicate ACKs are received in a row, it is a strong indication that a segment has
+         been lost.
+•   TCP then performs a retransmission of what appears to be the missing segment, without
+    waiting for a retransmission timer to expire.
+
+
+
+
+                                                             https://tools.ietf.org/html/rfc2001
+Practice 7.1
+7.1 Select one UDP packet from your trace. From this packet,
+• determine
+    – Q1) how many fields are there in the UDP header.
+    – Q2) what are the name and value of each field in the UDP header.
+    – Q3) the length (in bytes) of each fields in the UDP header.
+    – Q4) What is the maximum number of bytes of a UDP packet ? (Hint:
+      the answer can be determined by your answer to Q3 above)
+    – Q5) What is the largest possible destination port number? (Hint: same
+      as the hint in Q4 above.)
+    – Q6) What is the protocol ID for UDP in IP protocol?( Give your answer
+      in both hexadecimal and decimal notation. )
+Practice 7.2
+• Finish the question 1, 2, 4, 5, 6, 11, 12 of
+  Wireshark_TCP_v8.0.pdf
+• Tips: To calculate the throughput for the TCP connection,
+  we can use following formula:
+   Throughput (Bytes/s) = Total data(Bytes) / Total time(s)
+• Tips: It’s convenient to use
+  “seconds since first
+  captured packet” time
+  format.
+ Practice 7.3
+• Using Wireshark to capture and analysis the TCP stream.
+• Invoke a HTTP request to get
+  http://gaia.cs.umass.edu/wiresharklabs/alice.txt
+• Analysis the TCP stream
+   – Any duplicate ack, what's the possible reason?
+   – Any TCP segment with sack permit option and sack option
+       • select a tcp package which contained a sack option, find the segment ranges
+         which is acked in this sack option
+   – Any TCP retransmission? Is it retransmission or fast retransmission？
+   – Any window size 0 segment, what does it mean? If the window size is 0,
+     what would happened next on this tcp connection?
+   – Any TCP window full segment, what does it mean?
+Tips (1)
+• How to cause congestion on your network.
+   ‒ You can use some tools, such as clumsy-0.2-win64, or Burp
+     Suite, …
+   ‒ You can make your browser work in a slow mode.
+Tips (2)
+•   How to get all the TCP segments of the TCP stream related to a http
+    session in Wireshark:
+     – 1st step: Find a HTTP packet in the HTTP session
+     – 2nd step: right click the packet which will invoke a shortcut menu, then
+       choose “follow ->TCP” in the shortcut menu
+•   How to find a special segment in a TCP stream
+     – Using view filter in Wireshark
+     – 1st step: if a TCP stream is filted, then a description such as “TCP.stream eq
+       xx” (xx here is the id of this TCP stream) could be found in the view filter
+     – 2nd step: in the same view filter, make a new filter rule description along
+       with the original one,then press “Enter” key in your keyboard to make the
+       new filter run
+          • such as :
+          TCP.stream eq 1 is the original one, to find a TCP zero window in this TCP stream,
+          TCP.stream eq 1 && TCP.window_size_value==0 is the new view filter description
+Tips (3)
+
+• Analysis -> expert info
+• Statistic->TCP stream graphs
+

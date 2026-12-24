@@ -1,0 +1,916 @@
+CS 305: Computer Networks
+                     Fall 2026
+            Lecture 5： Application Layer
+
+
+                      Ming Tang
+
+    Department of Computer Science and Engineering
+Southern University of Science and Technology (SUSTech)
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+     SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+DNS: domain name system
+People: many identifiers:     Domain Name System (DNS):
+     SSN, name, passport #    distributed database
+Internet hosts, routers:        implemented in hierarchy of
+     hostname, e.g.,           many name servers
+      www.yahoo.com -          application-layer protocol: hosts
+      used by humans            and name servers communicate
+     IP address (32 bit) -     to resolve names (address/name
+      used for addressing       translation)
+      datagrams
+Q: how to map between IP
+   address and name, and
+   vice versa ?
+DNS Overview
+ DNS Services
+ DNS Structure
+    Hierarchical structure
+    Iterated and recursive query
+ DNS protocol
+    DNS Records
+    Query and reply messages
+ Inserting records into DNS
+DNS Services
+ hostname to IP address translation
+ host aliasing
+     canonical, alias hostnames
+     www.ibm.com (alias) is really servereast.backup2.ibm.com
+      (canonical)
+     From supplied alias hostname to canonical hostname
+ mail server aliasing
+ load distribution
+     replicated Web servers: many IP addresses correspond to one name
+     rotation distributes the traffic (rotate the ordering of IP addresses)
+                                                          10.10.10.10
+                                                        10.10.10.20
+                                www.ibm.com            10.10.10.30
+DNS Services
+1.   An application invokes the client side of DNS
+     • specifying the hostname that needs to be translated
+2.   DNS in the user’s host takes over, sending a query message into the network.
+     • DNS query and reply messages
+     • UDP datagrams to port 53.
+3.   After a delay, ranging from milliseconds to seconds, DNS in the user’s host
+     receives a DNS reply message that provides the desired mapping.
+4.   The mapping (hostname - IP) is then passed to the invoking application.
+
+
+
+Why UDP?
+• fast speed
+• smaller data packets
+DNS Services
+From the perspective of the invoking application in the user’s host, DNS is a
+black box providing a simple, straightforward translation service.
+DNS Overview
+ DNS Services
+ DNS Structure
+    Hierarchical structure
+    Iterated and recursive query
+ DNS protocol
+    DNS Records
+    Query and reply messages
+ Inserting records into DNS
+DNS Structure
+Centralized DNS：
+Clients simply direct all queries to the single DNS server, and the DNS
+server responds directly to the querying clients.
+
+Why not centralize DNS?
+   Single point of failure
+   Traffic volume
+   Distant centralized database
+   Maintenance: huge database, update frequently
+
+
+A: doesn‘t scale!
+Thinking about the DNS
+humongous distributed database:
+  ~ billion records, each simple
+
+handles many trillions of queries/day:
+  many more reads than writes
+  performance matters: almost every
+   Internet transaction interacts with DNS -
+   msecs count!
+
+organizationally, physically decentralized:
+   millions of different organizations
+    responsible for their records
+“bulletproof”: reliability, security
+DNS: a distributed, hierarchical database
+
+
+                            Root DNS Servers                                    Root
+                             …          …
+   .com DNS servers          .org DNS servers     .edu DNS servers          Top Level Domain
+         …                       … …                    …
+yahoo.com     amazon.com        pbs.org         nyu.edu       umass.edu
+DNS servers   DNS servers       DNS servers     DNS servers   DNS servers    Authoritative
+
+
+Client wants IP address for www.amazon.com; 1st approximation:
+  client queries root server to find .com DNS server
+  client queries .com DNS server to get amazon.com DNS server
+  client queries amazon.com DNS server to get IP address for
+    www.amazon.com
+DNS: root name servers
+
+
+ official, contact-of-last-resort
+  by name servers that can not
+  resolve name
+DNS: root name servers
+
+
+ official, contact-of-last-resort by          ICANN (Internet
+  name servers that can not                     Corporation for Assigned
+  resolve name                                  Names and Numbers)
+                                                manages root DNS domain
+ incredibly important Internet
+  function                                     ICANN (Internet Corporation for
+ •   Internet couldn’t function without it!     Assigned Names and Numbers)
+ •   DNSSEC – provides security                 manages root DNS domain
+     (authentication, message integrity)
+
+
+
+                                                13 logical root name “servers”
+                                                worldwide; each “server,”
+                                                replicated many times
+Top-Level Domain, and authoritative servers
+
+
+Top-Level Domain (TLD) servers:
+  responsible for .com, .org, .net, .edu, .aero, .jobs, .museums, and all top-
+   level country domains, e.g.: .cn, .uk, .fr, .ca, .jp
+  Network Solutions: authoritative registry for .com, .net TLD
+  Educause: .edu TLD
+
+
+
+
+authoritative DNS servers:
+ organization’s own DNS server(s), providing authoritative hostname to
+  IP mappings for organization’s named hosts
+ can be maintained by organization or service provider
+Local DNS name servers
+
+
+ when host makes DNS query, it is sent to its local DNS
+  server
+   • Local DNS server returns reply, answering:
+      • from its local cache of recent name-to-address translation pairs
+        (possibly out of date!)
+      • forwarding request into DNS hierarchy for resolution
+   • each ISP has local DNS name server; to find yours:
+      • MacOS: % scutil --dns
+      • Windows: >ipconfig /all
+ local DNS server doesn’t strictly belong to hierarchy
+DNS name                                          root DNS server
+resolution example                                              Take note of .edu
+
+                                              2
+                                                  3
+   host at cis.poly.edu                                  TLD DNS server
+    wants IP address for                              4
+                                                                     Take note of
+    gaia.cs.umass.edu                                 5               umass.edu
+
+                             local DNS server
+Iterated query:                dns.poly.edu
+                                                      7     6
+ contacted server replies           1        8
+  with the name of another
+  server to contact                                   authoritative DNS server
+ “I don’t know this         requesting host
+                                                          dns.umass.edu
+  name, but ask this           cis.poly.edu
+  server”
+                                                          gaia.cs.umass.edu
+DNS name                                         root DNS server
+resolution example                                           Take note of .edu
+
+                                             2                   3
+Recursive query:                                 7
+                                                         6
+ puts burden of name                                                    TLD DNS
+                                                                         server
+  resolution on contacted
+                                                                         Take note of
+  name server               local DNS server                              umass.edu
+                              dns.poly.edu                   5       4
+ heavy load at upper
+  levels of hierarchy?              1        8
+
+                                                     authoritative DNS server
+                                                         dns.umass.edu
+                            requesting host
+                              cis.poly.edu
+
+
+                                                        gaia.cs.umass.edu
+ DNS: caching, updating records
+
+ Once (any) name server learns mapping, it caches mapping
+    TLD servers typically cached in local name servers
+    thus root DNS servers not often visited
+ Cached entries may be out-of-date
+    cache entries timeout (disappear) after some time (e.g., two days)
+ Update/notify mechanisms proposed IETF standard
+    RFC 2136
+DNS Overview
+ DNS Services
+ DNS Structure
+    Hierarchical structure
+    Iterated and recursive query
+ DNS protocol
+    DNS Records
+    Query and reply messages
+ Inserting records into DNS
+DNS records
+DNS: distributed database storing resource records (RR)
+            RR format: (name, value, type, ttl)
+
+type=A                          type=CNAME
+    name is hostname              name is alias name for some
+    value is IP address               “canonical” (the real) name
+type=NS                               www.ibm.com is really
+    name is domain                   servereast.backup2.ibm.com
+     (e.g., foo.com)               value is canonical name
+    value is hostname of
+     authoritative server for   type=MX
+     this domain                   value is canonical name of the
+     (e.g., dns.foo.com)               mailserver with name (alias name)
+DNS records
+If a DNS server is authoritative for a particular hostname
+• the DNS server will contain a Type A record for the hostname
+• (Even if the DNS server is not authoritative, it may contain a Type A
+    record in its cache.)
+
+If a server is not authoritative for a hostname
+• the server will contain a Type NS record for the domain that includes
+    the hostname
+• it will also contain a Type A record that provides the IP address of
+    the DNS server in the Value field of the NS record.
+
+Example: an .edu TLD server is not authoritative for gaia.cs.umass.edu
+   • (umass.edu, dns.umass.edu, NS) .
+   • (dns.umass.edu, 128.119.40.111, A)
+DNS protocol, messages
+Query and reply messages, both with same message format
+                                    2 bytes             2 bytes
+
+
+message header                   identification          flags
+
+ identification: 16 bit         # of questions     # of answer RRs     Header
+  number for query, reply to                                            section
+                               # of authority RRs # of additional RRs
+  query uses same number
+ flags:                        questions (variable # of questions)
+    query or reply
+    recursion desired             answers (variable # of RRs)
+    recursion available
+    reply is authoritative         authority (variable # of RRs)
+
+
+                                additional info (variable # of RRs)
+  DNS protocol, messages
+   Name & type fields         2 bytes             2 bytes
+ (e.g., Type A or Type
+                   MX)     identification          flags
+
+                           # questions        # answer RRs
+      RRs in response
+               to query   # authority RRs    # additional RRs
+    (a reply can return
+         multiple RRs)    questions (variable # of questions)
+
+
+  records of (other)         answers (variable # of RRs)
+authoritative servers
+                              authority (variable # of RRs)
+ additional “helpful”
+info that may be used
+                          additional info (variable # of RRs)
+Example: example.com A
+Reply is authoritative：AA=1
+answers:
+   www.example.com A 198.51.100.5
+authority:
+   example.com NS ns1.example.com
+   example.com NS ns2.example.com
+additional:
+   ns1.example.com A     203.0.113.10
+
+Reply is not authoritative：AA=0
+answers:
+   (empty)
+authority:
+   example.com NS ns1.example.com
+   example.com NS ns2.example.com
+additional:
+   ns1.example.com A      203.0.113.10
+ DNS protocol, messages
+                                     2 bytes             2 bytes
+ For example, a reply to an MX
+ query                            identification          flags
+
+                                  # questions        # answer RRs
+ Answer section: Type MX
+ • an RR providing the           # authority RRs    # additional RRs
+   canonical hostname of a
+                                 questions (variable # of questions)
+   mail server.
+
+                                    answers (variable # of RRs)
+ Additional section: Type A
+ • the IP address for the
+                                     authority (variable # of RRs)
+   canonical hostname of the
+   mail server.
+                                 additional info (variable # of RRs)
+
+ additional “helpful”
+info that may be used
+DNS Overview
+ DNS Services
+ DNS Structure
+    Hierarchical structure
+    Iterated and recursive query
+ DNS protocol
+    DNS Records
+    Query and reply messages
+ Inserting records into DNS server
+    Inserting records into DNS
+
+                          DNS query       TLD DNS server
+
+                     Type NS and Type A RRs         (networkutopia.com,
+                                                    dns1.networkutopia.com, NS)
+  local DNS server                                  (dns1.networkutopia.com,
+                             DNS query              212.212.212.1, A)
+
+
+                          Type A RR
+
+
+                                      authoritative DNS server
+   requesting host TCP connection     dns1.networkutopia.com
+                                           212.212.212.1
+Wants the IP address of
+www.networkutopia.com
+
+                                       www.networkutopia.com
+                                           212.212.71.4
+Getting your info into the DNS
+
+example: new startup “Network Utopia”
+ register name networkuptopia.com at DNS registrar (e.g.,
+  Network Solutions)
+   • provide names, IP addresses of authoritative name server (primary
+     and secondary)
+   • registrar inserts NS, A RRs into .com TLD server:
+    (networkutopia.com, dns1.networkutopia.com, NS)
+    (dns1.networkutopia.com, 212.212.212.1, A)
+
+ create authoritative server locally with IP address 212.212.212.1
+   • type A record for www.networkuptopia.com
+Attacking DNS
+Distributed denial-of-service   Redirect attacks
+（DDoS） attacks                   man-in-middle
+ bombard root servers with        • Intercept queries；fake
+   traffic                            reply
+    not successful to date      DNS poisoning
+    traffic filtering              Insert fake DNS record to
+    local DNS servers cache          server
+     IPs of TLD servers,
+     allowing root server       Exploit DNS for DDoS
+     bypass
+                                 target IP
+ bombard TLD servers
+                                 Redirect an unsuspecting
+    potentially more             Web user to attack Web site
+     dangerous
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+Pure P2P architecture
+ no always-on server
+ arbitrary end systems
+  directly communicate
+ peers are intermittently
+  connected and change
+  IP addresses
+Examples:
+   • file distribution
+     (BitTorrent)
+   • Streaming (KanKan)
+   • VoIP (Skype)
+DNS Overview
+ P2P vs Client Server
+ BitTorrent
+File distribution: client-server vs P2P
+Question: How much time to distribute file (size F)
+ from one server to N peers?
+      • peer upload/download capacity is limited resource
+      • Distribution time: the time it takes to get a copy of the file
+        to all N peers.
+
+                 us: server upload
+                 capacity
+
+                                                            di: peer i download
+ file, size F            us             d1                  capacity
+                                                  d2
+                server
+                                                       di
+                   uN         network (with abundant
+                                    bandwidth)
+File distribution time: client-server
+ Server transmission: must
+  sequentially send (upload) N
+  file copies:                           F
+                                              us
+   • time to send one copy: F/us
+                                                                         di
+   • time to send N copies: NF/us                     network
+
+
+ Client: each client must download file copy
+   •   dmin = min client download rate
+   •   maximum client download time: F/dmin
+
+
+              time to distribute F
+                to N clients using   Dc-s > max{NF/us,,F/dmin}
+          client-server approach
+
+                                               increases linearly in N
+File distribution time: P2P
+
+In P2P model, clients are both downloaders and uploaders.
+
+
+                us: server upload
+                capacity
+
+                                                             di: peer i download
+file, size F                        u1   d1                  capacity
+                        us                    u2   d2
+               server
+                                                        di
+                  uN         network (with abundant
+                                   bandwidth)           ui
+                  dN
+                                                         ui: peer i upload
+                                                         capacity
+  File distribution time: P2P
+   Server transmission: must
+    upload at least one copy                         F
+                                                           us
+        • time to send one copy: F/us
+                                                                                   di
+   Client downloading: each client                                network
+    must download file copy                                                        ui
+        • maximum client download time: F/dmin
+   Clients and server: delivering a total of NF bits
+        • max upload rate (limiting max download rate) is us + ui
+
+
+     time to distribute F
+       to N clients using      DP2P > max{F/us,,F/dmin,,NF/(us + ui)}
+           P2P approach
+
+If each peer can redistribute a bit as soon as it    increases linearly in N …
+receives the bit, then there is a scheme that
+actually achieves this lower bound                  … but so does this, as each peer brings
+                                                      service capacity
+Client-server vs. P2P: example
+client upload rate = u, F/u = 1 hour, us = 10u, dmin ≥ us
+
+                                   3.5
+                                             P2P
+       Minimum Distribution Time
+
+
+
+                                    3
+                                             Client-Server
+                                   2.5
+
+                                    2
+
+                                   1.5
+
+                                    1
+
+                                   0.5
+
+                                    0
+                                         0    5      10      15       20   25   30   35
+
+                                                                  N
+DNS Overview
+ P2P vs Client Server
+ BitTorrent
+  P2P file distribution: BitTorrent
+   File divided into 256Kb chunks
+   Peers in BitTorrent send/receive file chunks
+   tracker: tracks peers                 torrent: group of peers exchanging
+   participating in BitTorrent           chunks of a file
+
+
+
+
+Alice arrives …
+… obtains list of peers from tracker
+(randomly selected)
+… and begins exchanging
+file chunks with peers in BitTorrent
+P2P file distribution: BitTorrent
+ Peer joining BitTorrent:
+   • has no chunks, but will accumulate
+     them over time from other peers
+   • registers with tracker to get list of peers
+   • TCP connections with subset of peers
+     (“neighbors”)
+
+
+ While downloading, peer uploads chunks to other peers
+   • Peers may leave
+   • Peers may come, initiating connections with Alice
+
+ Once peer has entire file, it may (selfishly) leave or
+  (altruistically) remain in BitTorrent
+BitTorrent: requesting, sending file chunks
+Q1： which chunks should she request first from her neighbors?
+Q2: to which of her neighbors should she send requested chunks?
+
+requesting chunks:                sending chunks: tit-for-tat
+ at any given time, different  Alice sends chunks to those four
+  peers have different subsets    peers currently sending her
+  of file chunks                  chunks at highest rate
+ periodically, Alice asks each    • other peers are choked by Alice (do
+  “neighbor” for list of chunks      not receive chunks from her)
+  that they have                   • re-evaluate every 10 secs
+
+ Alice requests missing         every 30 secs: randomly select
+  chunks from peers, rarest       one additional peer, starts
+  first                           sending chunks
+                                      • “optimistically unchoke” this
+                                        peer
+                                      • newly chosen peer may join top 4
+BitTorrent: tit-for-tat
+ (1) Alice “optimistically unchokes” Bob
+ (2) Alice becomes one of Bob’s top-four providers; Bob reciprocates
+ (3) Bob becomes one of Alice’s top-four providers
+
+
+
+
+                                         higher upload rate: find better
+                                         trading partners, get file faster!
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+Video Streaming and CDNs: context
+
+ stream video traffic: major consumer of Internet bandwidth
+   • Netflix, YouTube, Amazon Prime: 80% of residential ISP traffic (2020)
+ challenge: scale - how to reach ~1B users?
+ challenge: heterogeneity
+    different users have different capabilities (e.g., wired
+     versus mobile; bandwidth rich versus bandwidth poor)
+ solution: distributed, application-level infrastructure
+Multimedia: video
+ Video: sequence of images displayed at constant rate
+   • e.g., 24 images/sec
+ Digital image: array of pixels
+   • each pixel represented by bits
+Multimedia: video
+                                                     spatial coding example: instead
+ video: sequence of images                          of sending N values of same
+                                                     color (all purple), send only two
+  displayed at constant rate                         values: color value (purple)
+                                                     and number of repeated values
+
+   • e.g., 24 images/sec
+                                                     (N)
+                                                  ……………………..
+                                                  ……………….…….
+
+ digital image: array of pixels
+   • each pixel represented by bits
+ coding: use redundancy within and
+  between images to decrease # bits              frame i
+
+  used to encode image
+   • spatial (within image)         temporal coding
+
+   • temporal (from one image to example:     instead of
+                                    sending complete frame
+
+     next)                          at i+1, send only
+                                    differences from frame i frame i+1
+Multimedia: video
+
+ CBR: (constant bit rate): video
+                                                                spatial coding example: instead
+                                                     of sending N values of same
+
+  encoding rate fixed                                color (all purple), send only two
+                                                     values: color value (purple)
+                                                     and number of repeated values
+ VBR: (variable bit rate): video                    (N)
+                                                ……………………..
+  encoding rate changes as amount               ……………….…….
+
+  of spatial, temporal coding
+  changes
+ examples:
+   • MPEG 1 (CD-ROM) 1.5                       frame i
+
+      Mbps
+   • MPEG2 (DVD) 3-6 Mbps         temporal coding
+                                  example: instead of
+   • MPEG4 (often used in         sending complete frame
+                                  at i+1, send only
+                                                                      frame i+1
+      Internet, 64Kbps – 12 Mbps) differences from frame i
+Streaming stored video
+
+simple scenario:
+
+
+
+                 Internet
+ video server
+                            client
+(stored video)
+
+
+
+Main challenges:
+  server-to-client bandwidth will vary over time, with
+   changing network congestion levels (in house, access
+   network, network core, video server)
+  packet loss, delay due to congestion will delay playout, or
+   result in poor video quality
+Streaming stored video
+Cumulative data
+
+
+
+
+                                  2. video
+                                  sent
+                  1. video                                     3. video received, played out at client
+                  recorded                                     (30 frames/sec)
+                  (e.g., 30                                                    time
+                                             network delay
+                  frames/sec)                 (fixed in this
+                                                example)
+
+
+
+
+                                streaming: at this time, client playing out early part
+                                of video, while server still sending later part of video
+Streaming stored video: challenges
+
+ continuous playout constraint: during client
+  video playout, playout timing must match
+  original timing
+    • … but network delays are variable (jitter), so will
+      need client-side buffer to match continuous playout
+      constraint
+
+
+ other challenges:
+   • client interactivity: pause, fast-forward, rewind, jump through video
+   • video packets may be lost, retransmitted
+Streaming stored video: playout buffering
+
+                            constant bit
+                  10       rate video        client video                  constant bit
+                   9
+                       transmission             reception                 rate video
+     Cumulative data
+
+
+
+                   8
+                   7                                                   playout at client
+                   6              variable
+                                  network
+
+
+
+
+                                                 buffered
+                   5
+
+
+
+
+                                                  video
+                                   delay
+     (chunks)
+
+
+
+
+                   4
+                   3
+                   2
+                   1
+                                                                                               time
+                                        client       t0
+                                                     at t0, 6 chunks have arrived, 2 chunks
+                                       playout       have been played out, so the buffer has
+                                        delay        4 chunks
+
+
+  client-side buffering and playout delay: compensate for
+   network-added delay, delay jitter
+  Tradeoff：high quality vs rebuffering？
+     challenges：client hetergeneity and varying bandwidth
+     let client-side to handle
+Streaming multimedia: DASH
+ DASH: Dynamic, Adaptive Streaming over HTTP
+ Server:
+   • divides video file into multiple chunks
+   • each chunk stored, encoded at different rates
+   • manifest file: provides URLs for different chunks encoded at
+     different rates
+ Client:
+   • periodically measures server-to-client bandwidth
+   • consulting manifest, requests one chunk at a time
+       • chooses maximum coding rate sustainable given current
+          bandwidth
+       • can choose different coding rates at different points in
+          time (depending on available bandwidth at time)
+Streaming multimedia: DASH
+Streaming multimedia: DASH
+ “intelligence” at client: client
+  determines
+  • when to request chunk (so that buffer
+    starvation, or overflow does not               ...
+                                            ...
+    occur)
+  • what encoding rate to request                        ?
+    (higher quality when more                     ...
+                                                             client
+    bandwidth available)
+  • where to request chunk (can request
+    from URL server that is “close” to
+    client or has high available
+    bandwidth)
+
+
+  Streaming video = encoding + DASH + playout buffering
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+Content distribution networks
+ Challenge: how to stream content (selected from millions
+  of videos) to hundreds of thousands of simultaneous users?
+
+ Option 1: single, large “mega-server”
+   • single point of failure
+   • huge traffic
+   • long path to distant clients
+   • multiple copies of video sent over outgoing link
+
+….quite simply: this solution doesn’t scale
+Content distribution networks
+ Challenge: how to stream content (selected from millions of
+  videos) to hundreds of thousands of simultaneous users?
+
+ Option 2: Content distribution networks (CDN) store/serve
+  multiple copies of videos at multiple geographically
+  distributed sites
+   • Enter deep: push CDN servers deep into many access
+      networks; inside ISPs
+       • close to users
+       • used by Akamai, 1700 locations
+   • Bring home: smaller number (10’s) of larger clusters in
+      Internet Exchange Point (IXP); outside ISPs
+       • used by Limelight
+A CDN Company：Akamai
+
+
+
+
+    Source: https://networkingchannel.eu/living-on-the-edge-for-a-quarter-century-an-akamai-retrospective-downloads/
+
+
+
+
+                                                                                                              Transport
+                                                                                                               Layer: 3-
+    Content Distribution Networks (CDNs)
+      CDN: stores copies of content at CDN nodes
+        • e.g. Netflix stores copies of MadMen
+      subscriber requests content from CDN
+        • directed to nearby copy, retrieves content
+        • may choose different copy if network path congested
+
+
+
+
+                        …                  …
+
+                                                            manifest file
+         …
+
+
+
+
+                                                          …
+where’s Madmen?
+
+
+                    …                            …
+Content Distribution Networks (CDNs)
+
+ Challenges: Coping with a congested Internet
+     what content to place in CDN node?
+       • Simple pull strategy: request, then store
+     from which CDN node to retrieve content?
+       • Cluster selection strategy
+     the operation for retrieving content?
+  CDN Operation
+   Bob (client) requests video http://netcinema.com/6Y7B23V
+       video stored in CDN at http://KingCDN.com/NetC6y&B23V
+
+1. Bob gets URL for video
+http://netcinema.com/6Y7B23V
+from netcinema.com web page                   2. resolve
+                                              http://netcinema.com/6Y7B23V
+                                           2
+                     1                        via Bob’s local DNS
+                      6. request video from 5         Bob’s
+                      KINGCDN server,                 local DNS
+                      streamed via HTTP               server
+                3. netcinema’s DNS returns URL             4&5. Resolve
+netcinema.com
+                http://KingCDN.com/NetC6y&B23V 4           http://KingCDN.com/NetC6y&B23
+                                                           via KingCDN’s authoritative DNS,
+                 3                                         which returns IP address of KingCDN
+                                                           server with video
+    netcinema’s
+ authoratative DNS          KingCDN.com             KingCDN
+                                                authoritative DNS
+CDN: Cluster Selection Strategy
+One simple strategy is to assign the client to the cluster that is
+geographically closest:
+• When a DNS request is received from a particular LDNS, the CDN
+   authoritative DNS chooses the geographically closest cluster (i.e., content
+   server)
+• may not be the closest cluster in terms of the length or number of hops
+• ignore the variation in delay and available bandwidth over time
+
+Periodic real-time measurements of delay and loss performance between
+their clusters and clients:
+• a CDN can have each of its clusters periodically send probes to all of the
+   LDNSs around the world.
+• many LDNSs are configured to not respond to such probes.
+Chapter 2: outline
+2.1 principles of network applications
+2.2 Web and HTTP
+2.3 electronic mail
+    • SMTP, POP3, IMAP
+2.4 DNS
+2.5 P2P applications
+2.6 video streaming and content distribution networks
+2.7 socket programming with UDP and TCP
+

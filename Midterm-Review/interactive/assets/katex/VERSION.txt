@@ -1,0 +1,2 @@
+KaTeX 0.19.1
+Bundled from the existing local npm package; CSS uses WOFF2 fonts only.

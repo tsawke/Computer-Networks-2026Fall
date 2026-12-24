@@ -1,0 +1,454 @@
+{
+    "auto_close": true,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "grid_size": 75,
+    "name": "lab12-practice1",
+    "project_id": "bfb12b43-74d6-4227-af78-6ced70609e0d",
+    "revision": 9,
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": false,
+    "show_interface_labels": true,
+    "show_layers": false,
+    "snap_to_grid": false,
+    "supplier": null,
+    "topology": {
+        "computes": [],
+        "drawings": [],
+        "links": [
+            {
+                "filters": {},
+                "link_id": "02abec58-d391-4a78-b3d6-9b64b1b28374",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f0/0  192.168.12.254/24",
+                            "x": -188,
+                            "y": -1
+                        },
+                        "node_id": "39dfa678-6f02-4344-aa89-e98107d7bf32",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f0/0  192.168.12.1/24",
+                            "x": 19,
+                            "y": -61
+                        },
+                        "node_id": "c94f5916-bc71-4de0-9533-2d5b639a1691",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "c6dac5ac-00d3-45ed-9b2d-32105d51e665",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "s1/0  192.168.13.254/24",
+                            "x": 66,
+                            "y": -5
+                        },
+                        "node_id": "39dfa678-6f02-4344-aa89-e98107d7bf32",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "s1/0  192.168.13.1/24",
+                            "x": -148,
+                            "y": -65
+                        },
+                        "node_id": "bbc51852-c5f7-44e9-858d-5f71e0efdba9",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "993e879a-7b7d-410a-ae67-3ad30bd58209",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f0/1  192.168.23.1/24",
+                            "x": 84,
+                            "y": 32
+                        },
+                        "node_id": "c94f5916-bc71-4de0-9533-2d5b639a1691",
+                        "port_number": 1
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f0/1  192.168.23.254/24",
+                            "x": -183,
+                            "y": 33
+                        },
+                        "node_id": "bbc51852-c5f7-44e9-858d-5f71e0efdba9",
+                        "port_number": 1
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "ad990a1c-d9c5-4680-99b3-f98b9e3e223d",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 2,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f2/0  192.168.1.1/24",
+                            "x": -138,
+                            "y": 62
+                        },
+                        "node_id": "c94f5916-bc71-4de0-9533-2d5b639a1691",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "e0  192.168.1.101/24",
+                            "x": 66,
+                            "y": -30
+                        },
+                        "node_id": "d9321930-dd75-4a55-81b5-b1b9e2eb54d5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "ce4992c9-ae18-4b71-94e7-aeb1a9b64205",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "f0/0  192.168.2.1/24",
+                            "x": 60,
+                            "y": 57
+                        },
+                        "node_id": "bbc51852-c5f7-44e9-858d-5f71e0efdba9",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: Arial;font-size: 11.0;font-weight: bold;fill: #247f95;fill-opacity: 1.0;",
+                            "text": "e0  192.168.2.101/24",
+                            "x": -155,
+                            "y": -33
+                        },
+                        "node_id": "12d0350c-9b39-47f3-879d-3946ba2dd0f4",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            }
+        ],
+        "nodes": [
+            {
+                "compute_id": "local",
+                "console": 5000,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "R1",
+                    "x": 20,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "R1",
+                "node_id": "39dfa678-6f02-4344-aa89-e98107d7bf32",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": true,
+                    "aux": null,
+                    "clock_divisor": 4,
+                    "disk0": 0,
+                    "disk1": 0,
+                    "dynamips_id": 1,
+                    "exec_area": 64,
+                    "idlemax": 500,
+                    "idlepc": "0x60a38ca0",
+                    "idlesleep": 30,
+                    "image": "D:/workspace/Computer-Networks-2026Fall/labs/c7200-is-mz.123-14.T1.image",
+                    "image_md5sum": "1f5d3f1566c2b3dd36f009a3c2be526c",
+                    "mac_addr": "ca01.5048.0000",
+                    "midplane": "vxr",
+                    "mmap": true,
+                    "npe": "npe-400",
+                    "nvram": 512,
+                    "platform": "c7200",
+                    "power_supplies": [
+                        1,
+                        1
+                    ],
+                    "ram": 256,
+                    "sensors": [
+                        22,
+                        22,
+                        22,
+                        22
+                    ],
+                    "slot0": "C7200-IO-2FE",
+                    "slot1": "PA-4T+",
+                    "slot2": null,
+                    "slot3": null,
+                    "slot4": null,
+                    "slot5": null,
+                    "slot6": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": ""
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "5fd7fe9e-abf1-46f7-b40f-9a3aa3b75904",
+                "width": 66,
+                "x": -65,
+                "y": -285,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5001,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "R2",
+                    "x": 20,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "R2",
+                "node_id": "c94f5916-bc71-4de0-9533-2d5b639a1691",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": true,
+                    "aux": null,
+                    "clock_divisor": 4,
+                    "disk0": 0,
+                    "disk1": 0,
+                    "dynamips_id": 2,
+                    "exec_area": 64,
+                    "idlemax": 500,
+                    "idlepc": "0x60a38ca0",
+                    "idlesleep": 30,
+                    "image": "D:/workspace/Computer-Networks-2026Fall/labs/c7200-is-mz.123-14.T1.image",
+                    "image_md5sum": "1f5d3f1566c2b3dd36f009a3c2be526c",
+                    "mac_addr": "ca02.9084.0000",
+                    "midplane": "vxr",
+                    "mmap": true,
+                    "npe": "npe-400",
+                    "nvram": 512,
+                    "platform": "c7200",
+                    "power_supplies": [
+                        1,
+                        1
+                    ],
+                    "ram": 256,
+                    "sensors": [
+                        22,
+                        22,
+                        22,
+                        22
+                    ],
+                    "slot0": "C7200-IO-2FE",
+                    "slot1": null,
+                    "slot2": "PA-FE-TX",
+                    "slot3": null,
+                    "slot4": null,
+                    "slot5": null,
+                    "slot6": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": ""
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "5fd7fe9e-abf1-46f7-b40f-9a3aa3b75904",
+                "width": 66,
+                "x": -411,
+                "y": -147,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5002,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "R3",
+                    "x": 20,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "R3",
+                "node_id": "bbc51852-c5f7-44e9-858d-5f71e0efdba9",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": true,
+                    "aux": null,
+                    "clock_divisor": 4,
+                    "disk0": 0,
+                    "disk1": 0,
+                    "dynamips_id": 3,
+                    "exec_area": 64,
+                    "idlemax": 500,
+                    "idlepc": "0x60a38ca0",
+                    "idlesleep": 30,
+                    "image": "D:/workspace/Computer-Networks-2026Fall/labs/c7200-is-mz.123-14.T1.image",
+                    "image_md5sum": "1f5d3f1566c2b3dd36f009a3c2be526c",
+                    "mac_addr": "ca03.a770.0000",
+                    "midplane": "vxr",
+                    "mmap": true,
+                    "npe": "npe-400",
+                    "nvram": 512,
+                    "platform": "c7200",
+                    "power_supplies": [
+                        1,
+                        1
+                    ],
+                    "ram": 256,
+                    "sensors": [
+                        22,
+                        22,
+                        22,
+                        22
+                    ],
+                    "slot0": "C7200-IO-2FE",
+                    "slot1": "PA-4T+",
+                    "slot2": null,
+                    "slot3": null,
+                    "slot4": null,
+                    "slot5": null,
+                    "slot6": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": ""
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": "5fd7fe9e-abf1-46f7-b40f-9a3aa3b75904",
+                "width": 66,
+                "x": 436,
+                "y": -148,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5003,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "PC1",
+                    "x": 15,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "PC1",
+                "node_id": "d9321930-dd75-4a55-81b5-b1b9e2eb54d5",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": -207,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5005,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "PC2",
+                    "x": 15,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "PC2",
+                "node_id": "12d0350c-9b39-47f3-879d-3946ba2dd0f4",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+                "width": 65,
+                "x": 265,
+                "y": 161,
+                "z": 1
+            }
+        ]
+    },
+    "type": "topology",
+    "variables": null,
+    "version": "2.2.61",
+    "zoom": 100
+}
