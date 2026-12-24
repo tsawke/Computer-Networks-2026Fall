@@ -1,3 +1,5 @@
+[English](README.en.md)
+
 # Computer-Networks-2026Fall
 
 2026 年秋季计算机网络课程的个人学习资料。
